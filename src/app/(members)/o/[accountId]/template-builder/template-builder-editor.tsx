@@ -54,6 +54,7 @@ import {
   getLegacyBackgroundMigrationMessage,
   getSavedUseBackgroundRequiresMigration,
 } from "./_utils/template-builder-legacy-background-migration";
+import { visibleLuminanceItemsForAccount } from "./_utils/template-builder-luminance-items";
 import {
   clearUnavailableImageBackground,
   type TemplateBuilderMediaPreviewState,
@@ -383,6 +384,15 @@ export function TemplateBuilderEditor({
     [categoryOptions, payload.categories],
   );
 
+  const luminanceItems = useMemo(
+    () =>
+      visibleLuminanceItemsForAccount({
+        items: payload.luminances ?? [],
+        accountId,
+      }),
+    [accountId, payload.luminances],
+  );
+
   const textureCatalogItems = useMemo(() => textureCatalog ?? [], [textureCatalog]);
   const textureCategoryGroups = useMemo(
     () => groupTemplateTexturesByCategory(textureCatalogItems),
@@ -525,7 +535,7 @@ export function TemplateBuilderEditor({
           return (
             <TemplateBuilderLuminanceCardPicker
               key={field}
-              items={payload.luminances ?? []}
+              items={luminanceItems}
               selectedId={draftState.templateLuminanceId}
               onSelect={(id) => updateField("templateLuminanceId", id)}
             />
@@ -638,6 +648,7 @@ export function TemplateBuilderEditor({
     [
       branding,
       categoryItems,
+      luminanceItems,
       changedFieldSet,
       draftState,
       onTexturesRetry,
