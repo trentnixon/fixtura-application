@@ -77,6 +77,7 @@ import {
 } from "./_utils/template-builder-select-value";
 import {
   groupTemplateTexturesByCategory,
+  visibleTextureItemsForAccount,
   type TemplateBuilderTexturePickerItem,
 } from "./_utils/template-builder-texture-catalog";
 
@@ -393,7 +394,14 @@ export function TemplateBuilderEditor({
     [accountId, payload.luminances],
   );
 
-  const textureCatalogItems = useMemo(() => textureCatalog ?? [], [textureCatalog]);
+  const textureCatalogItems = useMemo(
+    () =>
+      visibleTextureItemsForAccount({
+        items: textureCatalog ?? [],
+        accountId,
+      }),
+    [accountId, textureCatalog],
+  );
   const textureCategoryGroups = useMemo(
     () => groupTemplateTexturesByCategory(textureCatalogItems),
     [textureCatalogItems],

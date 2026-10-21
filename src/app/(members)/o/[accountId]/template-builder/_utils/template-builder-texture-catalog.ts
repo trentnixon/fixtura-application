@@ -26,6 +26,32 @@ const TEMPLATE_TEXTURE_CATEGORY_ORDER: TemplateTextureCategory[] = [
 const UNCategorized_TEXTURE_GROUP_KEY = "uncategorized";
 const UNCategorized_TEXTURE_GROUP_LABEL = "Other";
 
+function textureOwnershipFields(item: {
+  isPrivate?: boolean;
+  acc_client_account?: { id: number } | null;
+}): Pick<TemplateBuilderTexturePickerItem, "isPrivate" | "acc_client_account"> {
+  return {
+    ...(item.isPrivate === undefined ? {} : { isPrivate: item.isPrivate }),
+    ...(item.acc_client_account === undefined
+      ? {}
+      : { acc_client_account: item.acc_client_account }),
+  };
+}
+
+export function visibleTextureItemsForAccount({
+  items,
+  accountId,
+}: {
+  items: TemplateBuilderTexturePickerItem[];
+  accountId: string;
+}): TemplateBuilderTexturePickerItem[] {
+  const accountNumericId = Number(accountId);
+  return items.filter((item) => {
+    if (item.isPrivate !== true) return true;
+    return item.acc_client_account?.id === accountNumericId;
+  });
+}
+
 export function mapTemplateTextureUiItemToPickerItem(
   item: TemplateTextureUiItem,
 ): TemplateBuilderTexturePickerItem {
@@ -38,6 +64,7 @@ export function mapTemplateTextureUiItemToPickerItem(
     category: item.category ?? null,
     opacity: toNumberOrNull(item.opacity),
     blendMode: item.blendMode,
+    ...textureOwnershipFields(item),
     texture:
       media === null
         ? null
@@ -66,6 +93,7 @@ export function mapCatalogTextureToPickerItem(
     category: null,
     opacity: item.opacity,
     blendMode: item.blendMode,
+    ...textureOwnershipFields(item),
     texture:
       media === null
         ? null

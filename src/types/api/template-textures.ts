@@ -18,6 +18,10 @@ export type TemplateTextureUiItem = {
   category: TemplateTextureCategory | null;
   opacity: string | number | null;
   blendMode: TemplateTextureBlendMode | null;
+  /** Absent on older catalog payloads; treat missing as public. */
+  isPrivate?: boolean;
+  /** Owning account when the texture is private. Null or absent for shared textures. */
+  acc_client_account?: { id: number } | null;
   texture: TextureMedia | null;
 };
 

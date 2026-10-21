@@ -6,6 +6,7 @@ import { ApiError } from "@/lib/api/client/api-error";
 
 import { CreateSubscriptionWizard } from "./create-subscription-wizard";
 
+import type * as UseAccountBillingModule from "@/lib/api/hooks/account/useAccountBilling";
 import type { AvailableBillingTier, AccountBillingSummaryV1 } from "@/types/api/account";
 
 const replace = vi.fn();
@@ -29,7 +30,7 @@ const usePostAccountBillingInvoiceRequest = vi.hoisted(() => vi.fn());
 const useAccountMe = vi.hoisted(() => vi.fn());
 
 vi.mock("@/lib/api/hooks/account/useAccountBilling", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/api/hooks/account/useAccountBilling")>();
+  const actual = (await importOriginal()) as typeof UseAccountBillingModule;
   return {
     ...actual,
     useAccountBilling,

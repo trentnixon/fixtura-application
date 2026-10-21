@@ -24,7 +24,7 @@ export default function HelpPage() {
       title: "Email Support",
       description: "Get in touch via email.",
       icon: Mail,
-      href: "mailto:support@fixtura.com.au",
+      href: "mailto:admin@fixtura.com.au",
     },
     {
       title: "Live Chat",

@@ -20,6 +20,10 @@ function mapTextureUiItem(item: TemplateTextureUiItem): RemotionPreviewTextureCa
     opacity: toNumberOrNull(item.opacity),
     blendMode: item.blendMode,
     category: item.category ?? null,
+    ...(item.isPrivate === undefined ? {} : { isPrivate: item.isPrivate }),
+    ...(item.acc_client_account === undefined
+      ? {}
+      : { acc_client_account: item.acc_client_account }),
     texture:
       media === null
         ? null

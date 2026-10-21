@@ -8,7 +8,9 @@ import { resolveSelectedTemplateTextureIdString } from "../_utils";
 import { useTemplateTexturePickerSelection } from "./use-template-texture-picker-selection";
 
 export function useTemplateTexturePickerList(accountId: string) {
-  const { data, refetch, isFetching, isPending, isError, error } = useTemplateTexturesUi();
+  const { data, refetch, isFetching, isPending, isError, error } = useTemplateTexturesUi({
+    accountId,
+  });
   const { selectedId, setSelectedId } = useTemplateTexturePickerSelection(accountId);
   const textures = useMemo(() => data?.data ?? [], [data]);
 
