@@ -18066,11 +18066,8 @@ var SHALLOW_DIVIDER_RIGHT = softenPolygon(
   r,
 );
 var PADDING_SHALLOW_LEFT = "pl-4 pr-10";
-var PADDING_SHALLOW_RIGHT = "pl-12 pr-3";
 var PADDING_SHALLOW_ROW_LOGO_FLUSH = "pl-0 pr-10";
 var PADDING_SHALLOW_ROW_LOGO_FLUSH_COMPACT = "pl-0 pr-6";
-var getShallowColumnPadding = (isLeftColumn) =>
-  isLeftColumn ? PADDING_SHALLOW_LEFT : PADDING_SHALLOW_RIGHT;
 var getShallowEdgeStrip = (isLeftColumn) =>
   isLeftColumn ? SHALLOW_EDGE_STRIP_RIGHT : SHALLOW_EDGE_STRIP_LEFT;
 var showAngularEdgeAccents = () => true;
@@ -19891,7 +19888,7 @@ var BroadcastProGlassPanel = ({
 import { Fragment as Fragment8, jsx as jsx135, jsxs as jsxs56 } from "react/jsx-runtime";
 var SINGLE_CELL_CLASS = "!flex !flex-col !items-start !justify-start gap-0 !px-3 !py-2";
 var SINGLE_PLAYER_NAME_CLASS =
-  "font-rajdhani !text-4xl font-normal !leading-none tracking-wide !opacity-100 -mt-1.5";
+  "font-rajdhani !text-4xl !font-bold !leading-none tracking-wide !opacity-100 -mt-1.5";
 var SINGLE_STAT_PRIMARY_CLASS = "font-teko !text-6xl font-normal !tracking-wide !leading-none";
 var SINGLE_STAT_SUFFIX_CLASS = "font-teko !text-3xl font-normal !tracking-wider !leading-none";
 var LIST_STAT_PRIMARY_CLASS = "font-teko !text-3xl font-normal !tracking-tight !leading-tight";
@@ -21327,15 +21324,16 @@ var BroadcastProMatchupSide = ({
   );
   const teamNameBaseClass = csClass(componentStyles, "broadcastProMatchupFixtureTeamName");
   const upcomingTeamNameClass = csClass(componentStyles, "upcomingTeamName");
+  const isHome = side === "home";
   const densityClass =
     fixtureDensity === "featured"
       ? "!text-4xl"
       : fixtureDensity === "compact" || compact
         ? "!text-2xl"
         : "!text-3xl";
+  const alignClass = isHome ? "w-full !text-right" : "w-full !text-left";
   const teamNameClass =
-    `${upcomingTeamNameClass || teamNameBaseClass} line-clamp-2 !leading-[0.92] ${densityClass}`.trim();
-  const isHome = side === "home";
+    `${upcomingTeamNameClass || teamNameBaseClass} line-clamp-2 !leading-[0.92] ${densityClass} ${alignClass}`.trim();
   const crestDelay = delay + 6;
   const nameDelay = delay + 10;
   return /* @__PURE__ */ jsxs64("div", {
@@ -21352,7 +21350,7 @@ var BroadcastProMatchupSide = ({
           animate: animateContent,
         }),
       /* @__PURE__ */ jsx149("div", {
-        className: `flex min-w-0 flex-col ${isHome ? "items-end" : "items-start"}`.trim(),
+        className: `flex min-w-0 flex-1 flex-col ${isHome ? "items-end" : "items-start"}`.trim(),
         children: /* @__PURE__ */ jsx149(ladderTeamName_default, {
           value: input.teamName,
           variant: labelVariant,
@@ -22079,7 +22077,7 @@ var BroadcastProLadderRow = ({
               textAlign: "left",
               delay,
               letterAnimation: "none",
-              className: "truncate font-normal uppercase tracking-wide leading-none",
+              className: "truncate font-bold uppercase tracking-wide leading-none",
               fontFamily: copyFont,
               style: {
                 ...ladderCellTextStyle(typography.nameFontPx),
@@ -23292,14 +23290,14 @@ var BroadcastProRoundedGlassPanel = ({
 import { Fragment as Fragment11, jsx as jsx167, jsxs as jsxs73 } from "react/jsx-runtime";
 var SINGLE_CELL_CLASS2 = "!flex !flex-col !items-start !justify-start gap-0 !px-3 !py-2";
 var SINGLE_PLAYER_NAME_CLASS2 =
-  "font-rajdhani !text-4xl font-normal !leading-none tracking-wide !opacity-100 -mt-1.5";
+  "font-rajdhani !text-4xl !font-bold !leading-none tracking-wide !opacity-100 -mt-1.5";
 var SINGLE_STAT_PRIMARY_CLASS2 = "font-teko !text-6xl font-normal !tracking-wide !leading-none";
 var SINGLE_STAT_SUFFIX_CLASS2 = "font-teko !text-3xl font-normal !tracking-wider !leading-none";
 var LIST_STAT_PRIMARY_CLASS2 = "font-teko !text-3xl font-normal !tracking-tight !leading-tight";
 var LIST_STAT_SUFFIX_CLASS2 = "font-teko !text-2xl font-normal !tracking-tight !leading-tight";
 var EMBEDDED_CELL_CLASS =
   "flex min-w-0 items-center justify-between gap-2 border-l border-white/20 px-3 py-1 first:border-l-0";
-var EMBEDDED_PLAYER_NAME_CLASS = "font-rajdhani !text-[18px] !font-normal !leading-none uppercase";
+var EMBEDDED_PLAYER_NAME_CLASS = "font-rajdhani !text-[18px] !font-bold !leading-none uppercase";
 var BroadcastProRoundedStatMatrixResultCell = ({
   playerName,
   statValue,
@@ -24572,15 +24570,16 @@ var BroadcastProRoundedMatchupSide = ({
   );
   const teamNameBaseClass = csClass2(componentStyles, "broadcastProRoundedMatchupFixtureTeamName");
   const upcomingTeamNameClass = csClass2(componentStyles, "upcomingTeamName");
+  const isHome = side === "home";
   const densityClass =
     fixtureDensity === "featured"
       ? "!text-4xl"
       : fixtureDensity === "compact" || compact
         ? "!text-2xl"
         : "!text-3xl";
+  const alignClass = isHome ? "w-full !text-right" : "w-full !text-left";
   const teamNameClass =
-    `${upcomingTeamNameClass || teamNameBaseClass} line-clamp-2 !leading-[0.92] ${densityClass}`.trim();
-  const isHome = side === "home";
+    `${upcomingTeamNameClass || teamNameBaseClass} line-clamp-2 !leading-[0.92] ${densityClass} ${alignClass}`.trim();
   const crestDelay = delay + 6;
   const nameDelay = delay + 10;
   return /* @__PURE__ */ jsxs81("div", {
@@ -24597,7 +24596,7 @@ var BroadcastProRoundedMatchupSide = ({
           animate: animateContent,
         }),
       /* @__PURE__ */ jsx179("div", {
-        className: `flex min-w-0 flex-col ${isHome ? "items-end" : "items-start"}`.trim(),
+        className: `flex min-w-0 flex-1 flex-col ${isHome ? "items-end" : "items-start"}`.trim(),
         children: /* @__PURE__ */ jsx179(ladderTeamName_default, {
           value: input.teamName,
           variant: labelVariant,
@@ -25341,7 +25340,7 @@ var BroadcastProRoundedLadderRow = ({
               textAlign: "left",
               delay,
               letterAnimation: "none",
-              className: "truncate font-normal uppercase tracking-wide leading-none",
+              className: "truncate font-bold uppercase tracking-wide leading-none",
               fontFamily: copyFont,
               style: {
                 ...ladderCellTextStyle2(typography.nameFontPx),
@@ -37175,14 +37174,12 @@ var MudgeerabaSingleTeamHeader = ({ team, teamLogo, delay, outerContainer }) => 
               }),
             }),
             /* @__PURE__ */ jsx363("div", {
-              className: "font-bold relative z-20 overflow-hidden h-full flex items-center",
+              className: "relative z-20 flex h-full items-center font-bold",
               style: {
                 backgroundColor: primaryColor,
-                ...clipPathStyle2(STEEP_HERO_TOP_LEFT),
                 marginLeft: "-8px",
-                // Overlap with logo border
-                paddingLeft: "32px",
-                paddingRight: "64px",
+                paddingLeft: "24px",
+                paddingRight: "16px",
               },
               children: /* @__PURE__ */ jsx363(AnimatedText, {
                 type: "ResultScore",
@@ -37212,17 +37209,14 @@ function formatBowlingStat3(p) {
   var _a, _b;
   return `${(_a = p.wickets) != null ? _a : 0}/${p.runs} (${(_b = p.overs) != null ? _b : 0})`;
 }
-var PlayerStatRow = ({ playerName, statValue, delay, index, isLeftColumn }) => {
+var PlayerStatRow = ({ playerName, statValue, delay, index }) => {
   const { animations } = useAnimationContext();
-  const { selectedPalette, colors } = useThemeContext();
+  const { selectedPalette } = useThemeContext();
   const textAnimations = animations.text.main;
   const rowBg = selectedPalette.container.backgroundTransparent.high;
-  return /* @__PURE__ */ jsxs187(LayeredAngularPanel, {
-    clipPath: isLeftColumn ? SHALLOW_COLUMN_LEFT : SHALLOW_COLUMN_RIGHT,
-    surfaceColor: rowBg,
-    underlayColor: getLayeredUnderlayColor(colors.primary),
-    className: "w-full relative",
-    surfaceClassName: `flex justify-between items-center py-2 relative overflow-hidden ${getShallowColumnPadding(isLeftColumn)}`,
+  return /* @__PURE__ */ jsxs187("div", {
+    className: "relative flex w-full items-center justify-between overflow-hidden px-3 py-2",
+    style: { backgroundColor: rowBg },
     children: [
       /* @__PURE__ */ jsx364(ResultPlayerName, {
         className: "whitespace-nowrap",
@@ -37239,7 +37233,7 @@ var PlayerStatRow = ({ playerName, statValue, delay, index, isLeftColumn }) => {
     ],
   });
 };
-var StatsColumn = ({ players, isBatting, delay, isLeftColumn }) => {
+var StatsColumn = ({ players, isBatting, delay }) => {
   const displayPlayers = [
     ...players.slice(0, 2),
     ...Array(Math.max(0, 2 - players.length)).fill(null),
@@ -37254,7 +37248,6 @@ var StatsColumn = ({ players, isBatting, delay, isLeftColumn }) => {
           statValue: formatStat(displayPlayers[0]),
           delay,
           index: 0,
-          isLeftColumn,
         }),
       displayPlayers[1] &&
         /* @__PURE__ */ jsx364(PlayerStatRow, {
@@ -37262,7 +37255,6 @@ var StatsColumn = ({ players, isBatting, delay, isLeftColumn }) => {
           statValue: formatStat(displayPlayers[1]),
           delay,
           index: 1,
-          isLeftColumn,
         }),
     ],
   });
@@ -37290,18 +37282,12 @@ var PlayerStatsSingleTeamOnlyMudgeeraba = ({
         className: "flex w-full relative",
         children: [
           showBatting &&
-            /* @__PURE__ */ jsx364(StatsColumn, {
-              players: batters,
-              isBatting: true,
-              delay,
-              isLeftColumn: true,
-            }),
+            /* @__PURE__ */ jsx364(StatsColumn, { players: batters, isBatting: true, delay }),
           showBowling &&
             /* @__PURE__ */ jsx364(StatsColumn, {
               players: bowlers,
               isBatting: false,
               delay: delay + 5,
-              isLeftColumn: false,
             }),
         ],
       }),
@@ -37322,18 +37308,14 @@ var MudgeerabaStatusFooter = ({ result, delay, outerContainer }) => {
   const resultText = truncateText7(result || "", 50).trim() || "Match Status";
   return /* @__PURE__ */ jsx365(AnimatedContainer, {
     type: "full",
-    className: "w-full flex items-center justify-center mx-20",
+    className: "flex w-full items-center justify-center px-4",
     backgroundColor: "none",
     style: outerContainer,
     animation: ContainerAnimations.containerIn,
     animationDelay: delay,
     children: /* @__PURE__ */ jsx365("div", {
-      className:
-        "w-full px-4 py-2 font-bold flex items-center justify-center relative overflow-hidden",
-      style: {
-        backgroundColor: primaryColor,
-        ...clipPathStyle2(SHALLOW_STATUS_BAR),
-      },
+      className: "relative flex w-full items-center justify-center px-4 py-2 font-bold",
+      style: { backgroundColor: primaryColor },
       children: /* @__PURE__ */ jsx365(AnimatedText, {
         type: "metadataLarge",
         animation: { ...TextAnimations.copyIn, delay: delay + 10 },
@@ -37350,7 +37332,6 @@ var MudgeerabaStatusFooter_default = MudgeerabaStatusFooter;
 // src/compositions/cricket/results/layout/MatchCard/card-Mudgeeraba.tsx
 import { jsx as jsx366, jsxs as jsxs188 } from "react/jsx-runtime";
 var MatchCardMudgeeraba = ({ match, rowHeight, delay }) => {
-  const { colors } = useThemeContext();
   const teamHeaderHeight = 60;
   const teamStatsHeight = (rowHeight - teamHeaderHeight * 2) / 2;
   const { baseDelay } = calculateDelays(delay);
@@ -37367,45 +37348,45 @@ var MatchCardMudgeeraba = ({ match, rowHeight, delay }) => {
     homeBatted,
     awayBatted,
   });
-  return /* @__PURE__ */ jsxs188(LayeredAngularPanel, {
-    clipPath: SHALLOW_ROW_LEFT,
-    surfaceColor: "transparent",
-    underlayColor: getLayeredUnderlayColor(colors.primary),
-    className: "w-auto mx-0 overflow-hidden h-full",
-    surfaceClassName: "h-full",
-    surfaceStyle: { backgroundColor: "transparent" },
+  return /* @__PURE__ */ jsxs188("div", {
+    className: "flex h-full w-full flex-col",
     children: [
-      /* @__PURE__ */ jsx366(MudgeerabaSingleTeamHeader_default, {
-        team: match.homeTeam,
-        teamLogo: match.teamHomeLogo,
-        delay: homeHeaderDelay,
-        outerContainer: {
-          height: teamHeaderHeight,
-        },
-      }),
-      /* @__PURE__ */ jsx366(PlayerStats_SingleTeamOnly_Mudgeeraba_default, {
-        Team: match.homeTeam,
-        height: teamStatsHeight,
-        delay: homeStatsDelay,
-        maxPlayersPerStat: 2,
-        showBatting: visibility.flags.homeShowBatting,
-        showBowling: visibility.flags.homeShowBowling,
-      }),
-      /* @__PURE__ */ jsx366(MudgeerabaSingleTeamHeader_default, {
-        team: match.awayTeam,
-        teamLogo: match.teamAwayLogo,
-        delay: awayHeaderDelay,
-        outerContainer: {
-          height: teamHeaderHeight,
-        },
-      }),
-      /* @__PURE__ */ jsx366(PlayerStats_SingleTeamOnly_Mudgeeraba_default, {
-        Team: match.awayTeam,
-        height: teamStatsHeight,
-        delay: awayStatsDelay,
-        maxPlayersPerStat: 2,
-        showBatting: visibility.flags.awayShowBatting,
-        showBowling: visibility.flags.awayShowBowling,
+      /* @__PURE__ */ jsxs188("div", {
+        className: "flex min-h-0 w-full flex-1 flex-col overflow-hidden",
+        children: [
+          /* @__PURE__ */ jsx366(MudgeerabaSingleTeamHeader_default, {
+            team: match.homeTeam,
+            teamLogo: match.teamHomeLogo,
+            delay: homeHeaderDelay,
+            outerContainer: {
+              height: teamHeaderHeight,
+            },
+          }),
+          /* @__PURE__ */ jsx366(PlayerStats_SingleTeamOnly_Mudgeeraba_default, {
+            Team: match.homeTeam,
+            height: teamStatsHeight,
+            delay: homeStatsDelay,
+            maxPlayersPerStat: 2,
+            showBatting: visibility.flags.homeShowBatting,
+            showBowling: visibility.flags.homeShowBowling,
+          }),
+          /* @__PURE__ */ jsx366(MudgeerabaSingleTeamHeader_default, {
+            team: match.awayTeam,
+            teamLogo: match.teamAwayLogo,
+            delay: awayHeaderDelay,
+            outerContainer: {
+              height: teamHeaderHeight,
+            },
+          }),
+          /* @__PURE__ */ jsx366(PlayerStats_SingleTeamOnly_Mudgeeraba_default, {
+            Team: match.awayTeam,
+            height: teamStatsHeight,
+            delay: awayStatsDelay,
+            maxPlayersPerStat: 2,
+            showBatting: visibility.flags.awayShowBatting,
+            showBowling: visibility.flags.awayShowBowling,
+          }),
+        ],
       }),
       /* @__PURE__ */ jsx366(MudgeerabaStatusFooter_default, {
         result: match.result,
@@ -37428,17 +37409,15 @@ function formatBowlingStat4(p) {
   var _a, _b;
   return `${(_a = p.wickets) != null ? _a : 0}/${p.runs} (${(_b = p.overs) != null ? _b : 0})`;
 }
-var StatCell = ({ playerName, statValue, delay, index, isRight }) => {
+var StatCell = ({ playerName, statValue, delay, index }) => {
   const { animations } = useAnimationContext();
-  const { selectedPalette, colors } = useThemeContext();
+  const { selectedPalette } = useThemeContext();
   const textAnimations = animations.text.main;
   const rowBg = selectedPalette.container.backgroundTransparent.high;
-  return /* @__PURE__ */ jsxs189(LayeredAngularPanel, {
-    clipPath: isRight ? SHALLOW_COLUMN_RIGHT : SHALLOW_COLUMN_LEFT,
-    surfaceColor: rowBg,
-    underlayColor: getLayeredUnderlayColor(colors.primary),
-    className: "flex-1 min-w-0 relative",
-    surfaceClassName: `flex justify-between items-center flex-1 min-w-0 overflow-hidden py-2 ${isRight ? "pl-8 pr-2" : "pl-8 pr-8"}`,
+  return /* @__PURE__ */ jsxs189("div", {
+    className:
+      "relative flex min-w-0 flex-1 items-center justify-between overflow-hidden px-3 py-2",
+    style: { backgroundColor: rowBg },
     children: [
       /* @__PURE__ */ jsx367(ResultPlayerName, {
         className: "whitespace-nowrap truncate",
@@ -37470,7 +37449,6 @@ var StatsRow = ({ players, isBatting, delay }) => {
           statValue: formatStat(displayPlayers[0]),
           delay,
           index: 0,
-          isRight: false,
         }),
       displayPlayers[1] &&
         /* @__PURE__ */ jsx367(StatCell, {
@@ -37478,7 +37456,6 @@ var StatsRow = ({ players, isBatting, delay }) => {
           statValue: formatStat(displayPlayers[1]),
           delay,
           index: 1,
-          isRight: true,
         }),
     ],
   });
@@ -47831,7 +47808,7 @@ var PerformanceGridCard = ({ performance, globalRank, indexOnScreen, exitFrame, 
             },
             children: [
               /* @__PURE__ */ jsx526("h3", {
-                className: `${cs("broadcastProPlayerRankingNameGridTop5")} shrink-0`,
+                className: `${cs("broadcastProPlayerRankingNameGridTop5")} shrink-0 !font-bold`,
                 style: {
                   color: text.copy,
                   fontFamily: copyFont,
@@ -48096,7 +48073,7 @@ var PerformanceGridCard2 = ({ performance, globalRank, indexOnScreen, exitFrame,
             },
             children: [
               /* @__PURE__ */ jsx528("h3", {
-                className: `${cs("broadcastProRoundedPlayerRankingNameGridTop5")} shrink-0`,
+                className: `${cs("broadcastProRoundedPlayerRankingNameGridTop5")} shrink-0 !font-bold`,
                 style: {
                   color: text.copy,
                   fontFamily: copyFont,
@@ -59187,7 +59164,7 @@ var broadcastProCompositionComponentStylesLadder = {
     className: "text-2xl font-bold uppercase tracking-wide leading-snug",
   },
   ladderTeamName: {
-    className: "font-rajdhani text-4xl font-normal uppercase tracking-wide leading-none",
+    className: "font-rajdhani text-4xl font-bold uppercase tracking-wide leading-none",
   },
   ladderTeamPoints: broadcastProComponentStylesShared.broadcastProScoreTablePoints,
   broadcastProLadderZoneRankLeader:
@@ -59202,10 +59179,10 @@ var broadcastProCompositionComponentStylesResults = {
   ResultScoreFirstInnings: broadcastProComponentStylesShared.broadcastProScoreMatchInnings,
   ResultScoreYetToBat: broadcastProComponentStylesShared.broadcastProScoreMatchYetToBat,
   ResultTeamName: {
-    className: "font-rajdhani text-4xl font-normal uppercase tracking-wide leading-none",
+    className: "font-rajdhani text-4xl font-bold uppercase tracking-wide leading-none",
   },
   ResultPlayerName: {
-    className: "font-rajdhani text-2xl font-normal leading-tight",
+    className: "font-rajdhani text-2xl font-bold leading-tight",
   },
   ResultPlayerScore: {
     className: "font-teko text-4xl font-normal tracking-tight leading-tight",
@@ -59350,7 +59327,7 @@ var broadcastProCompositionComponentStylesRoster = {
 // src/templates/variants/broadcastPro/theme/composition/teamOfTheWeek.ts
 var broadcastProCompositionComponentStylesTeamOfTheWeek = {
   TeamOfTheWeekPlayerName: {
-    className: "text-left text-3xl font-normal uppercase tracking-tight leading-none sm:text-4xl",
+    className: "text-left text-3xl font-bold uppercase tracking-tight leading-none sm:text-4xl",
   },
   TeamOfTheWeekTeam: {
     className:
@@ -59436,7 +59413,7 @@ var broadcastProCompositionComponentStylesTeamOfTheWeek = {
     className: "font-teko text-lg uppercase tracking-widest leading-none opacity-40",
   },
   broadcastProTeamOfTheWeekTwelfthName: {
-    className: "font-teko text-3xl font-normal uppercase leading-tight",
+    className: "font-teko text-3xl font-bold uppercase leading-tight",
   },
   broadcastProTeamOfTheWeekTwelfthTeam: {
     className: "text-xs font-bold uppercase tracking-widest opacity-40",
@@ -59570,7 +59547,7 @@ var broadcastProCompositionComponentStylesUpcoming = {
     className: "font-rajdhani text-2xl font-bold uppercase tracking-wider leading-tight",
   },
   upcomingTeamName: {
-    className: "font-rajdhani font-normal uppercase !leading-[0.92] tracking-wide",
+    className: "font-rajdhani font-bold uppercase !leading-[0.92] tracking-wide",
   },
   upcomingVs: broadcastProComponentStylesShared.broadcastProMatchupDividerVs,
 };
@@ -60690,7 +60667,7 @@ var broadcastProRoundedCompositionComponentStylesLadder = {
     className: "text-2xl font-bold uppercase tracking-wide leading-snug",
   },
   ladderTeamName: {
-    className: "font-rajdhani text-4xl font-normal uppercase tracking-wide leading-none",
+    className: "font-rajdhani text-4xl font-bold uppercase tracking-wide leading-none",
   },
   ladderTeamPoints: broadcastProRoundedComponentStylesShared.broadcastProRoundedScoreTablePoints,
   broadcastProRoundedLadderZoneRankLeader:
@@ -60707,10 +60684,10 @@ var broadcastProRoundedCompositionComponentStylesResults = {
   ResultScoreYetToBat:
     broadcastProRoundedComponentStylesShared.broadcastProRoundedScoreMatchYetToBat,
   ResultTeamName: {
-    className: "font-rajdhani text-4xl font-normal uppercase tracking-wide leading-none",
+    className: "font-rajdhani text-4xl font-bold uppercase tracking-wide leading-none",
   },
   ResultPlayerName: {
-    className: "font-rajdhani text-2xl font-normal leading-tight",
+    className: "font-rajdhani text-2xl font-bold leading-tight",
   },
   ResultPlayerScore: {
     className: "font-teko text-4xl font-normal tracking-tight leading-tight",
@@ -60860,7 +60837,7 @@ var broadcastProRoundedCompositionComponentStylesRoster = {
 // src/templates/variants/broadcastProRounded/theme/composition/teamOfTheWeek.ts
 var broadcastProRoundedCompositionComponentStylesTeamOfTheWeek = {
   TeamOfTheWeekPlayerName: {
-    className: "text-left text-3xl font-normal uppercase tracking-tight leading-none sm:text-4xl",
+    className: "text-left text-3xl font-bold uppercase tracking-tight leading-none sm:text-4xl",
   },
   TeamOfTheWeekTeam: {
     className:
@@ -60946,7 +60923,7 @@ var broadcastProRoundedCompositionComponentStylesTeamOfTheWeek = {
     className: "font-teko text-lg uppercase tracking-widest leading-none opacity-40",
   },
   broadcastProRoundedTeamOfTheWeekTwelfthName: {
-    className: "font-teko text-3xl font-normal uppercase leading-tight",
+    className: "font-teko text-3xl font-bold uppercase leading-tight",
   },
   broadcastProRoundedTeamOfTheWeekTwelfthTeam: {
     className: "text-xs font-bold uppercase tracking-widest opacity-40",
@@ -61083,7 +61060,7 @@ var broadcastProRoundedCompositionComponentStylesUpcoming = {
     className: "font-rajdhani text-2xl font-bold uppercase tracking-wider leading-tight",
   },
   upcomingTeamName: {
-    className: "font-rajdhani font-normal uppercase !leading-[0.92] tracking-wide",
+    className: "font-rajdhani font-bold uppercase !leading-[0.92] tracking-wide",
   },
   upcomingVs: broadcastProRoundedComponentStylesShared.broadcastProRoundedMatchupDividerVs,
 };
