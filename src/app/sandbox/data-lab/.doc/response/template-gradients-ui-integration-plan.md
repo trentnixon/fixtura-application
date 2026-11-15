@@ -27,7 +27,7 @@ This endpoint is not account-scoped and is not a generic asset route, so the cle
 - types: `src/types/api/template-gradients.ts`
 - BFF route: `src/app/api/template-gradients/ui/route.ts`
 
-This keeps the domain private, avoids growing `account.api.ts` for unrelated concerns, and matches the layering described in `.skills/api-data-layer-patterns.md`.
+This keeps the domain private, avoids growing `account.api.ts` for unrelated concerns, and matches the layering described in `../../../../../../../../home/.cursor/skills/repos/application/application-api-data-layer-patterns/references/guide.md`.
 
 ---
 

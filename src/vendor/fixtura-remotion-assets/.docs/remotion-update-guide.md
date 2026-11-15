@@ -4,8 +4,8 @@ This application vendors the preview build from `trentnixon/fixtura-remotion-ver
 
 ## Files Updated
 
-- `../preview.mjs`
-- `../preview.d.ts`
+- `preview.mjs` (this directory — not the repository root)
+- `preview.d.ts`
 - `../README.md` when the source commit changes
 - `../../../../package.json` and `../../../../package-lock.json` when the build introduces new external dependencies
 
@@ -15,7 +15,7 @@ This application vendors the preview build from `trentnixon/fixtura-remotion-ver
 2. Install its dependencies and run the package build that produces:
    - `dist/preview.mjs`
    - `dist/preview.d.ts`
-3. Copy those two generated files over `../preview.mjs` and `../preview.d.ts`.
+3. Copy those two generated files into `src/vendor/fixtura-remotion-assets/` as `preview.mjs` and `preview.d.ts`. Do not copy bundles to the repository root.
 4. Update the imported commit recorded in `../README.md`.
 
 ## Check External Dependencies

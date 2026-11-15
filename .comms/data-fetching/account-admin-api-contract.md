@@ -134,6 +134,6 @@ Lightweight shell bootstrap: user context, `accounts[]` summaries, **not** full 
 
 ## Frontend implementation
 
-- Approved pipeline: [`.skills/api-data-layer-patterns.md`](../../.skills/api-data-layer-patterns.md) — route registry → central client → domain service → TanStack Query.
+- Approved pipeline: [`../../../../home/.cursor/skills/repos/application/application-api-data-layer-patterns/references/guide.md`](../../../../home/.cursor/skills/repos/application/application-api-data-layer-patterns/references/guide.md) — route registry → central client → domain service → TanStack Query.
 - Planned route keys for `/api/accounts/...` live in `src/lib/api/routes/route-definitions.ts` (`appRoutes.accounts.*`).
 - HTTP semantics constant: `src/lib/api/account-scoped-http-semantics.ts`.

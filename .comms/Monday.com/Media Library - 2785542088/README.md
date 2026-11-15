@@ -76,18 +76,18 @@ The feature is partially implemented as a read-only gallery. Preserve and extend
 | Upload/crop primitives  | `src/components/media/image-uploader-crop.tsx`, `image-crop-dialog.tsx`   | Reuse only where their behaviour matches the confirmed contract      |
 | Upload proof            | `src/app/sandbox/interaction-lab/upload/image-crop/`                      | Reference multipart/BFF behaviour; do not ship lab code directly     |
 
-Follow the local rules in `.skills/index.md`. At minimum the implementation team must read:
+Follow the local rules in `../../../../../home/.cursor/skills/repos/application/legacy-index.md`. At minimum the implementation team must read:
 
-- `.skills/orchestrator-skill.md`
-- `.skills/api-data-layer-patterns.md`
-- `.skills/add-protected-page.md`
-- `.skills/navigation-route-management.md`
-- `.skills/form-Patterns.md`
-- `.skills/buttons-and-CTA.md`
-- `.skills/ui-State-Patterns.md`
-- `.skills/feedback-and-Notifications.md`
-- `.skills/component-Usage-Patterns.md`
-- `.skills/layout-and-Spacing-System.md`
+- `../../../../../home/.cursor/skills/repos/application/application-orchestrator-skill/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-api-data-layer-patterns/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-add-protected-page/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-navigation-route-management/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-form-patterns/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-buttons-and-cta/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-ui-state-patterns/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-feedback-and-notifications/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-component-usage-patterns/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-layout-and-spacing-system/references/guide.md`
 
 ## Locked security rules
 

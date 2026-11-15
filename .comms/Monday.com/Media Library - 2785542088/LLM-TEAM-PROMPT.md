@@ -12,7 +12,7 @@ Your outcome is to extend the existing account-scoped, read-only Media Gallery i
 
 1. `.comms/Monday.com/Media Library - 2785542088/README.md`
 2. `.comms/Monday.com/Media Library - 2785542088/SIGN-OFF-CHECKLIST.md`
-3. `.skills/index.md` and the relevant local skills named by the delivery guide
+3. `../../../../../home/.cursor/skills/repos/application/legacy-index.md` and the relevant local skills named by the delivery guide
 4. The current Media Gallery route, components, BFF routes, DTOs, services, query keys, and hooks identified in the delivery guide
 5. The CMS implementation and contract for `account-media-library` before defining mutation details
 

@@ -8,6 +8,7 @@ export const REMOTION_SANDBOX_CRICKET_COMPOSITION_IDS = [
   "CricketBattingPerformances",
   "CricketBowlingPerformances",
   "CricketResults",
+  "CricketResultsLite",
   "CricketRoster",
   "CricketResultSingle",
   "CricketTeamOfTheWeek",

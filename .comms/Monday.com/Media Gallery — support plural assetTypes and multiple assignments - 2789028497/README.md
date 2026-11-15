@@ -267,12 +267,12 @@ Use existing UI primitives and local form conventions. The control must:
 
 Read before implementing:
 
-- `.skills/form-Patterns.md`
-- `.skills/component-Usage-Patterns.md`
-- `.skills/ui-State-Patterns.md`
-- `.skills/layout-and-Spacing-System.md`
-- `.skills/buttons-and-CTA.md`
-- `.skills/feedback-and-Notifications.md`
+- `../../../../../home/.cursor/skills/repos/application/application-form-patterns/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-component-usage-patterns/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-ui-state-patterns/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-layout-and-spacing-system/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-buttons-and-cta/references/guide.md`
+- `../../../../../home/.cursor/skills/repos/application/application-feedback-and-notifications/references/guide.md`
 
 ### Phase 6 — Submit flows and errors
 

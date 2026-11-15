@@ -11,6 +11,7 @@ export const REMOTION_SANDBOX_CRICKET_DATASET_PATHS: Record<
   CricketBattingPerformances: "/dummyAssetData/Cricket/Cricket_BattingPerformances.json",
   CricketBowlingPerformances: "/dummyAssetData/Cricket/Cricket_BowlingPerformances.json",
   CricketResults: "/dummyAssetData/Cricket/Cricket_Results.json",
+  CricketResultsLite: "/dummyAssetData/Cricket/Cricket_ResultsLite.json",
   CricketRoster: "/dummyAssetData/Cricket/Cricket_Roster.json",
   CricketResultSingle: "/dummyAssetData/Cricket/Cricket_WeekendResultsSingle.json",
   CricketTeamOfTheWeek: "/dummyAssetData/Cricket/Cricket_TeamOfTheWeek.json",

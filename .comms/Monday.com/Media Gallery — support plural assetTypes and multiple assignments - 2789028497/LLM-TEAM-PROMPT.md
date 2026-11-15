@@ -38,15 +38,15 @@ The finished feature must:
 
 1. `.comms/Monday.com/Media Gallery — support plural assetTypes and multiple assignments - 2789028497/README.md`
 2. `06-FE-IMPLEMENTATION-HANDOFF.md`
-3. `.skills/index.md`
-4. `.skills/orchestrator-skill.md`
-5. `.skills/api-data-layer-patterns.md`
-6. `.skills/form-Patterns.md`
-7. `.skills/component-Usage-Patterns.md`
-8. `.skills/ui-State-Patterns.md`
-9. `.skills/layout-and-Spacing-System.md`
-10. `.skills/buttons-and-CTA.md`
-11. `.skills/feedback-and-Notifications.md`
+3. `../../../../../home/.cursor/skills/repos/application/legacy-index.md`
+4. `../../../../../home/.cursor/skills/repos/application/application-orchestrator-skill/references/guide.md`
+5. `../../../../../home/.cursor/skills/repos/application/application-api-data-layer-patterns/references/guide.md`
+6. `../../../../../home/.cursor/skills/repos/application/application-form-patterns/references/guide.md`
+7. `../../../../../home/.cursor/skills/repos/application/application-component-usage-patterns/references/guide.md`
+8. `../../../../../home/.cursor/skills/repos/application/application-ui-state-patterns/references/guide.md`
+9. `../../../../../home/.cursor/skills/repos/application/application-layout-and-spacing-system/references/guide.md`
+10. `../../../../../home/.cursor/skills/repos/application/application-buttons-and-cta/references/guide.md`
+11. `../../../../../home/.cursor/skills/repos/application/application-feedback-and-notifications/references/guide.md`
 
 Then inspect the current repository. Never assume the handoff's example code has already been applied.
 

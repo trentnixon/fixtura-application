@@ -16,8 +16,6 @@ export default [
       "**/*.md",
       "src/vendor/**",
       "brag-output/**",
-      "preview.mjs",
-      "**/preview.mjs",
     ],
   },
   js.configs.recommended,

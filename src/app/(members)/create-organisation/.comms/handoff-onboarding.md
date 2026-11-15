@@ -376,7 +376,7 @@ Negotiation list until reflected in `route-definitions.ts` and BFF routes.
 
 - Follow **Part 2** v1 route strategy: one layout, internal steps, redirect to scoped app when product + CMS allow.
 - Reuse `queryKeys.account.*`, `accountApi`, hooks under `src/lib/api/hooks/account/`, `route-definitions.ts`.
-- Add mutations and invalidation per `/.skills/api-data-layer-patterns.md` when write contracts exist.
+- Add mutations and invalidation per `../../../../../../../home/.cursor/skills/repos/application/application-api-data-layer-patterns/references/guide.md` when write contracts exist.
 - After mutations, invalidate relevant queries (`account.me`, `account.settings`, `account.organisationContext`, branding, etc.) so reload/resume works.
 
 ---
@@ -458,7 +458,7 @@ Only after backend behaviour is stable enough to integrate:
 - **Polling** for setup status while non-terminal.
 - **Upload handling** where needed (progress, errors, size/type rules).
 
-Follow `/.skills/api-data-layer-patterns.md` and existing account patterns (Part 2, Part 3).
+Follow `../../../../../../../home/.cursor/skills/repos/application/application-api-data-layer-patterns/references/guide.md` and existing account patterns (Part 2, Part 3).
 
 ---
 

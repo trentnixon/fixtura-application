@@ -14,9 +14,9 @@ Use this checklist before staging or production testing. Test with a real local 
 - [x] TypeScript: `npm run typecheck` passes.
 - [x] Automated tests: 282 files, 1,956 passed, 2 skipped.
 - [x] Application source lint: `npx eslint src` passes.
-- [x] Full lint: `npm run lint` fails because the untracked generated root file `preview.mjs` has 98 errors.
-- [x] Prowritten in the restricted environment; an unrestricted rerun did not complete and needs a clean terminal rerun.duction build: compilation completed once, but the build failed when `.next/trace` could not be
-- [x] Test warnings reviewed: nested button markup in a tooltip test, forwarded Radix props in mocks, unavailable jsdom canvas, and a missing `preview.mjs.map` source map.
+- [x] Full lint: root orphan `preview.mjs` removed; vendor bundles remain under `src/vendor/fixtura-remotion-assets/` (eslint-ignored via `src/vendor/**`).
+- [x] Production build: compilation completed once, but the build failed when `.next/trace` could not be written in the restricted environment; an unrestricted rerun did not complete and needs a clean terminal rerun.
+- [x] Test warnings reviewed: nested button markup in a tooltip test, forwarded Radix props in mocks, unavailable jsdom canvas, and vendor bundle source-map noise under `src/vendor/fixtura-remotion-assets/`.
 
 ## Test data needed
 

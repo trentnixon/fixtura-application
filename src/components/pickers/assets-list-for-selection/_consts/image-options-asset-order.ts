@@ -5,6 +5,7 @@
  */
 export const IMAGE_OPTIONS_ASSET_COMPOSITION_ORDER = [
   "CricketResults",
+  "CricketResultsLite",
   "CricketResultSingle",
   "CricketLadder",
   "CricketUpcoming",

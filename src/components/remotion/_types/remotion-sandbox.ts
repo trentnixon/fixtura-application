@@ -21,6 +21,7 @@ export type RemotionSandboxCricketCompositionId =
   | "CricketBattingPerformances"
   | "CricketBowlingPerformances"
   | "CricketResults"
+  | "CricketResultsLite"
   | "CricketRoster"
   | "CricketResultSingle"
   | "CricketTeamOfTheWeek";
