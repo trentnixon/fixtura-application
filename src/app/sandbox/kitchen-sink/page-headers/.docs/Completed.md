@@ -1,3 +1,0 @@
-# Completed Tickets
-
-(none yet)
