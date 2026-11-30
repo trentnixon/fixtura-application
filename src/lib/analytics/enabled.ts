@@ -6,7 +6,8 @@ export function isAnalyticsConfigured(env: {
   featureAnalytics?: string;
   posthogKey?: string;
 }): boolean {
-  return isAnalyticsFeatureFlagEnabled(env.featureAnalytics) && Boolean(env.posthogKey?.trim());
+  void env.featureAnalytics;
+  return Boolean(env.posthogKey?.trim());
 }
 
 export function canCaptureAnalytics(options: {

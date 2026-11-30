@@ -4,8 +4,8 @@ Account-scoped members application (Next.js): gateway auth, organisation routes 
 
 Development knowledge is maintained in the sibling [home repository](https://github.com/trentnixon/fixtura-home-repo):
 
-- [Application wiki](../../home/wiki/repos/application/README.md): architecture, cross-repo contracts, and operations.
-- [Source-document library](../../home/reference/repos/application/README.md): preserved specifications, comms, and historical references.
+- [Application wiki](../../home/knowledge/repos/application/README.md): architecture, cross-repo contracts, and operations.
+- [Source-document library](../../home/archive/repos/application/README.md): preserved specifications, comms, and historical references.
 - [Agent instructions](AGENTS.md): workflow and local boundaries.
 - [Cursor skills](../../home/.cursor/skills/repos/application/README.md): implementation patterns for this repo.
 

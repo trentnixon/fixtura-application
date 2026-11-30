@@ -23,13 +23,11 @@ import {
   resetAnalytics,
 } from "./analytics";
 
-const FEATURE_KEY = "NEXT_PUBLIC_FEATURE_ANALYTICS";
 const POSTHOG_KEY = "NEXT_PUBLIC_POSTHOG_KEY";
 
 describe("analytics capture", () => {
   afterEach(() => {
     __resetAnalyticsForTests();
-    delete process.env[FEATURE_KEY];
     delete process.env[POSTHOG_KEY];
     vi.restoreAllMocks();
   });
@@ -43,7 +41,6 @@ describe("analytics capture", () => {
   });
 
   it("captures events with surface app when ready", () => {
-    process.env[FEATURE_KEY] = "true";
     process.env[POSTHOG_KEY] = "phc_test";
 
     const capture = vi.fn();
@@ -74,7 +71,6 @@ describe("analytics capture", () => {
   });
 
   it("skips capture on excluded paths", () => {
-    process.env[FEATURE_KEY] = "true";
     process.env[POSTHOG_KEY] = "phc_test";
 
     const capture = vi.fn();
@@ -97,7 +93,6 @@ describe("analytics capture", () => {
 describe("groupOrganization", () => {
   afterEach(() => {
     __resetAnalyticsForTests();
-    delete process.env[FEATURE_KEY];
     delete process.env[POSTHOG_KEY];
     vi.restoreAllMocks();
   });
@@ -111,7 +106,6 @@ describe("groupOrganization", () => {
   });
 
   it("passes allowlisted group properties when ready", () => {
-    process.env[FEATURE_KEY] = "true";
     process.env[POSTHOG_KEY] = "phc_test";
 
     const group = vi.fn();
@@ -133,7 +127,6 @@ describe("groupOrganization", () => {
   });
 
   it("calls group without properties when allowlist is empty", () => {
-    process.env[FEATURE_KEY] = "true";
     process.env[POSTHOG_KEY] = "phc_test";
 
     const group = vi.fn();
@@ -145,7 +138,6 @@ describe("groupOrganization", () => {
   });
 
   it("clears organization group via resetGroups", () => {
-    process.env[FEATURE_KEY] = "true";
     process.env[POSTHOG_KEY] = "phc_test";
 
     const resetGroups = vi.fn();
