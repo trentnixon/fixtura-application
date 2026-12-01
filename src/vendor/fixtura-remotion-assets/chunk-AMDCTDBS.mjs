@@ -88,7 +88,10 @@ var BroadcastProOutro = ({ doesAccountHaveSponsors }) => {
   const sequences = groups.map((group) => ({
     content: /* @__PURE__ */ jsx(AbsoluteFill, {
       className: "flex flex-col justify-center items-center",
-      children: /* @__PURE__ */ jsx(SponsorGrid, { sponsors: group, LogoAnimations }),
+      children: /* @__PURE__ */ jsx(SponsorGrid, {
+        sponsors: group,
+        LogoAnimations,
+      }),
     }),
     durationInFrames: GRID_SETTINGS.sequenceDurationInFrames,
   }));

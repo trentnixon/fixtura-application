@@ -687,7 +687,10 @@ var CNSWOutro = ({ doesAccountHaveSponsors }) => {
   const sequences = groups.map((group) => ({
     content: /* @__PURE__ */ jsx2(AbsoluteFill2, {
       className: "flex flex-col justify-center items-center",
-      children: /* @__PURE__ */ jsx2(SponsorGrid, { sponsors: group, LogoAnimations }),
+      children: /* @__PURE__ */ jsx2(SponsorGrid, {
+        sponsors: group,
+        LogoAnimations,
+      }),
     }),
     durationInFrames: OUTRO_PAGE_DURATION_FRAMES,
   }));

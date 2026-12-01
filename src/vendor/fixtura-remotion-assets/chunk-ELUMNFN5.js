@@ -1252,7 +1252,11 @@ var ThemeProvider = ({ children }) => {
         ...settings,
         // User-derived colors - MUST override any settings.colors so score bar,
         // result bar, and other accents use video.appearance.theme from user obj
-        colors: { colorSystem, primary: primaryColor, secondary: secondaryColor },
+        colors: {
+          colorSystem,
+          primary: primaryColor,
+          secondary: secondaryColor,
+        },
         getActivePalette,
         selectedPalette: (() => {
           const palette = getActivePalette();
@@ -6428,7 +6432,9 @@ var ImageBackground = ({ className = "", style = {}, templateDefaults }) => {
           intensity: config.zoomIntensity || 1.2,
         });
       case "pan" /* Pan */:
-        return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, Pan, { ...baseProps });
+        return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, Pan, {
+          ...baseProps,
+        });
       case "kenburns" /* KenBurns */: {
         const panDirection =
           resolvedPanDirection === "right" ||
@@ -6484,7 +6490,9 @@ var ImageBackground = ({ className = "", style = {}, templateDefaults }) => {
       },
       children: [
         renderEffect(),
-        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, OverlayRenderer, { config: overlayConfig }),
+        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, OverlayRenderer, {
+          config: overlayConfig,
+        }),
       ],
     }),
   });
@@ -7493,7 +7501,10 @@ var ShapeNoise = ({ shape, x, y, size, color: color2, opacity }) => {
       });
     case "triangle": {
       const path = `M ${x} ${y - size / 2} L ${x - size / 2} ${y + size / 2} L ${x + size / 2} ${y + size / 2} Z`;
-      return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "path", { d: path, style });
+      return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "path", {
+        d: path,
+        style,
+      });
     }
     case "line":
       return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "rect", {
@@ -8187,7 +8198,9 @@ var DotsPattern = ({
   return /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, _remotion.AbsoluteFill, {
     style: { zIndex: -1 },
     children: [
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", { style: backgroundStyle }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
+        style: backgroundStyle,
+      }),
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
         style: { ...patternStyle, ...animatedStyle },
       }),
@@ -8246,7 +8259,9 @@ var PatternBackground = ({
     style: {
       ...style,
     },
-    children: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, dots_default, { ...patternProps }),
+    children: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, dots_default, {
+      ...patternProps,
+    }),
   });
 };
 
@@ -8424,7 +8439,9 @@ var ParticleBackground = () => {
     animation: particleConfig.animation || "fade",
   };
   const ParticleVariant = particleVariants[particleConfig.type] || particleVariants.lines;
-  return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ParticleVariant, { ...particleProps });
+  return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ParticleVariant, {
+    ...particleProps,
+  });
 };
 var Particles_default = ParticleBackground;
 
@@ -8964,7 +8981,10 @@ var DomNeonBeamsField = ({ palette }) => {
   return /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, _remotion.AbsoluteFill, {
     style: { width, height, overflow: "hidden" },
     children: [
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, DomBaseGradient, { palette, angle: 125 }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, DomBaseGradient, {
+        palette,
+        angle: 125,
+      }),
       beams,
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
         style: {
@@ -9002,7 +9022,10 @@ var DomOrbitRingsField = ({ palette }) => {
   return /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, _remotion.AbsoluteFill, {
     style: { overflow: "hidden" },
     children: [
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, DomBaseGradient, { palette, angle: 160 }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, DomBaseGradient, {
+        palette,
+        angle: 160,
+      }),
       /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, "svg", {
         width,
         height,
@@ -9090,7 +9113,10 @@ var DomScoreboardGridField = ({ palette }) => {
   return /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, _remotion.AbsoluteFill, {
     style: { overflow: "hidden" },
     children: [
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, DomBaseGradient, { palette, angle: 180 }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, DomBaseGradient, {
+        palette,
+        angle: 180,
+      }),
       cells,
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, _remotion.AbsoluteFill, {
         style: {
@@ -9151,7 +9177,9 @@ var DomStudioFallback = ({ palette, settings, Graphic }) =>
           filter:
             settings.blurRadius > 0 ? `blur(${settings.blurRadius}px) saturate(1.08)` : void 0,
         },
-        children: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, Graphic, { palette }),
+        children: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, Graphic, {
+          palette,
+        }),
       }),
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, _remotion.AbsoluteFill, {
         style: {
@@ -9241,7 +9269,9 @@ var HtmlInCanvasPresetBackground = ({ presetId }) => {
           height,
           effects: canvasEffects,
           style: { width, height },
-          children: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, Graphic, { palette }),
+          children: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, Graphic, {
+            palette,
+          }),
         })
       : /* @__PURE__ */ _jsxruntime.jsx.call(void 0, DomStudioFallback, {
           palette,
@@ -9268,7 +9298,9 @@ var createWebGPURenderer = async (props) => {
 var LitAccentLighting = ({ accent }) =>
   /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, _jsxruntime.Fragment, {
     children: [
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "ambientLight", { intensity: 0.25 }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "ambientLight", {
+        intensity: 0.25,
+      }),
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "directionalLight", {
         position: [4, 6, 8],
         intensity: 2.2,
@@ -9420,7 +9452,9 @@ var WebgpuMetalWaveBackground = () => {
           /* @__PURE__ */ _jsxruntime.jsx.call(void 0, LitAccentLighting, {
             accent: palette.accent,
           }),
-          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, MetalWaveMesh, { palette }),
+          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, MetalWaveMesh, {
+            palette,
+          }),
         ],
       }),
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, _remotion.AbsoluteFill, {
@@ -10368,7 +10402,9 @@ var AnimatedBackground = ({
       animationType,
     )
   ) {
-    return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GeneratedNoise, { type: animationType });
+    return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GeneratedNoise, {
+      type: animationType,
+    });
   }
   const resolvedColors = (animationConfig == null ? void 0 : animationConfig.colors)
     ? [...animationConfig.colors]
@@ -10543,7 +10579,9 @@ var GeneratedNoise = ({ type }) => {
     case "pulsing-circles":
       return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, PulsingCircles_default, { ...baseProps });
     case "digital-rain":
-      return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, DigitalRain_default, { ...baseProps });
+      return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, DigitalRain_default, {
+        ...baseProps,
+      });
     case "spokes-field":
       return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, SpokesGraphics_default, {});
     default:
@@ -10583,7 +10621,9 @@ var renderGeneratedNoise = (generated) => {
     case "pulsingCircles":
       return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, PulsingCircles_default, { ...baseProps });
     case "digitalRain":
-      return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, DigitalRain_default, { ...baseProps });
+      return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, DigitalRain_default, {
+        ...baseProps,
+      });
     case "spokes":
       return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, SpokesGraphics_default, {});
     default:
@@ -14161,7 +14201,9 @@ var SponsorFooter = _react2.default.memo(({ sponsors, assignSponsors, primaryFor
     }
     return null;
   }
-  return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, SponsorFooterView, { plan });
+  return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, SponsorFooterView, {
+    plan,
+  });
 });
 
 // src/compositions/cricket/ladder/controller/Display/_utils/calculations.ts
@@ -14611,7 +14653,9 @@ var getCornerSplitEdgeStyle = (corner, colours, tokens = DEFAULT_SPLIT_EDGE_TOKE
 
 var AnimatedRail = ({ style, animation, startFrame, animate }) => {
   const animStyle = useAnimation2(animate ? animation : { type: "none" }, startFrame);
-  return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", { style: { ...style, ...animStyle } });
+  return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
+    style: { ...style, ...animStyle },
+  });
 };
 var SplitColourEdge = ({
   orientation = "vertical",
@@ -15061,7 +15105,11 @@ var ClassicForegroundShell = ({
         placement: "leading",
         animationDelay: delay,
       }),
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ClassicOffsetPanel, { depth, height, children }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ClassicOffsetPanel, {
+        depth,
+        height,
+        children,
+      }),
     ],
   });
 };
@@ -20003,7 +20051,10 @@ var computeFittedTextBoxFontSize = ({
     return maxFontSize;
   }
   const fitsAt = (fontSize) => {
-    const textBox = _layoututils.fillTextBox.call(void 0, { maxBoxWidth: withinWidth, maxLines });
+    const textBox = _layoututils.fillTextBox.call(void 0, {
+      maxBoxWidth: withinWidth,
+      maxLines,
+    });
     return words.every((word, index) => {
       const { exceedsBox } = textBox.add({
         text: `${index === 0 ? "" : " "}${word}`,
@@ -24472,7 +24523,9 @@ var SponsorFooterChrome = ({ height, decoration, sponsorStripClassName, ...spons
       decoration,
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
         className: `sponsor-strip ${sponsorStripClassName}`,
-        children: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, SponsorFooter, { ...sponsorProps }),
+        children: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, SponsorFooter, {
+          ...sponsorProps,
+        }),
       }),
     ],
   });
@@ -25153,7 +25206,10 @@ var NightSessionAnimatedShell = ({ children, className, exitFrame = 0, animateSh
   const { animations } = useAnimationContext();
   const panelAnimation = animations.container.main.itemContainerOuter;
   if (!animateShell) {
-    return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", { className, children });
+    return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
+      className,
+      children,
+    });
   }
   return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, AnimatedContainer, {
     type: "full",
@@ -27185,7 +27241,9 @@ var MudgeerabaFixtureTeamName = ({ name, animation, fitWidth, textAlign }) => {
     animation,
     className: `block w-full text-balance ${alignClass}`,
     variant: "onContainerCopy",
-    style: { fontSize: fittedFontSize != null ? fittedFontSize : TEAM_NAME_MAX_FONT_PX },
+    style: {
+      fontSize: fittedFontSize != null ? fittedFontSize : TEAM_NAME_MAX_FONT_PX,
+    },
   });
 };
 var GameCardMudgeeraba = ({ game, index }) => {
@@ -28250,7 +28308,10 @@ var ScorelineFixtureTeamBand = ({ side, sideLabel, teamName, logoUrl, isClubTeam
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
         className: "team-mark",
         children: logoUrl
-          ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, _remotion.Img, { src: logoUrl, alt: "" })
+          ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, _remotion.Img, {
+              src: logoUrl,
+              alt: "",
+            })
           : /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
               className: "mark-fallback",
               "aria-hidden": true,
@@ -28625,7 +28686,10 @@ var NightSessionOpponentSide = ({ side, sideLabel, teamName, logoUrl, isClubTeam
             "aria-hidden": true,
           }),
           hasCrest
-            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, _remotion.Img, { src: logoUrl, alt: "" })
+            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, _remotion.Img, {
+                src: logoUrl,
+                alt: "",
+              })
             : null,
         ],
       }),
@@ -28757,8 +28821,12 @@ var NightSessionAccentDivider = ({ className = "fixture-close" }) =>
     children: /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, "div", {
       className: "ns-accent-divider",
       children: [
-        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { className: "ns-accent-wedge" }),
-        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { className: "ns-accent-lines" }),
+        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+          className: "ns-accent-wedge",
+        }),
+        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+          className: "ns-accent-lines",
+        }),
       ],
     }),
   });
@@ -32384,9 +32452,13 @@ var NightSessionLeaderRow = ({
                 animationDelay: enterTiming.innerDelay(animationDelay, "stats"),
                 exitFrame: rowExitFrame,
                 children: [
-                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: player.runs }),
+                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                    children: player.runs,
+                  }),
                   player.notOut
-                    ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: "*" })
+                    ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                        children: "*",
+                      })
                     : null,
                   /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, "span", {
                     className: "leader-balls",
@@ -32413,7 +32485,9 @@ var NightSessionLeaderRow = ({
                     children: player.wickets,
                   }),
                   "/",
-                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: player.runs }),
+                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                    children: player.runs,
+                  }),
                   /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, "span", {
                     className: "leader-overs",
                     children: [
@@ -36549,7 +36623,9 @@ var MudgeerabaSingleTeamHeader = ({ team, teamLogo, delay, outerContainer }) => 
             animation: { ...TextAnimations.copyIn, delay: delay + 15 },
             variant: "onContainerCopy",
             className: "truncate",
-            style: { fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family },
+            style: {
+              fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family,
+            },
             children: team.name,
           }),
         }),
@@ -36590,7 +36666,9 @@ var MudgeerabaSingleTeamHeader = ({ team, teamLogo, delay, outerContainer }) => 
                 animation: { ...TextAnimations.copyIn, delay: delay + 25 },
                 variant: "onContainerCopyNoBg",
                 className: "text-3xl font-bold whitespace-nowrap",
-                style: { fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family },
+                style: {
+                  fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family,
+                },
                 children: scoreDisplay,
               }),
             }),
@@ -36729,7 +36807,9 @@ var MudgeerabaStatusFooter = ({ result, delay, outerContainer }) => {
         animation: { ...TextAnimations.copyIn, delay: delay + 10 },
         variant: "onContainerCopyNoBg",
         className: "text-2xl font-bold text-center break-words",
-        style: { fontFamily: (_a = fontClasses.title) == null ? void 0 : _a.family },
+        style: {
+          fontFamily: (_a = fontClasses.title) == null ? void 0 : _a.family,
+        },
         children: resultText,
       }),
     }),
@@ -37696,7 +37776,9 @@ var ScorelineTeamBand = ({
             children: oversValue
               ? /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, _jsxruntime.Fragment, {
                   children: [
-                    /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: oversValue }),
+                    /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                      children: oversValue,
+                    }),
                     " ov",
                   ],
                 })
@@ -37771,8 +37853,12 @@ var ScorelineBattingRow = ({ row, rank }) => {
       className: "performance-row",
       "data-empty": "true",
       children: [
-        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { className: "performance-player" }),
-        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { className: "performance-figure" }),
+        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+          className: "performance-player",
+        }),
+        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+          className: "performance-figure",
+        }),
       ],
     });
   }
@@ -37787,15 +37873,21 @@ var ScorelineBattingRow = ({ row, rank }) => {
       /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, "span", {
         className: "performance-figure",
         children: [
-          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: row.runs }),
+          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+            children: row.runs,
+          }),
           row.notOut
-            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: "*" })
+            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                children: "*",
+              })
             : null,
           /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, "span", {
             className: "performance-balls",
             children: [
               "(",
-              /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: row.balls }),
+              /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                children: row.balls,
+              }),
               ")",
             ],
           }),
@@ -37810,8 +37902,12 @@ var ScorelineBowlingRow = ({ row, rank }) => {
       className: "performance-row",
       "data-empty": "true",
       children: [
-        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { className: "performance-player" }),
-        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { className: "performance-figure" }),
+        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+          className: "performance-player",
+        }),
+        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+          className: "performance-figure",
+        }),
       ],
     });
   }
@@ -37826,14 +37922,20 @@ var ScorelineBowlingRow = ({ row, rank }) => {
       /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, "span", {
         className: "performance-figure",
         children: [
-          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: row.wickets }),
+          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+            children: row.wickets,
+          }),
           "/",
-          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: row.runs }),
+          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+            children: row.runs,
+          }),
           /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, "span", {
             className: "performance-balls",
             children: [
               "(",
-              /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: row.overs }),
+              /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                children: row.overs,
+              }),
               ")",
             ],
           }),
@@ -37914,12 +38016,16 @@ var ScorelineMatchContext = ({ type, round, ground }) => {
       /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, "p", {
         className: "context-left",
         children: [
-          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: type }),
+          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+            children: type,
+          }),
           /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
             className: "context-separator",
             "aria-hidden": true,
           }),
-          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: round }),
+          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+            children: round,
+          }),
         ],
       }),
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "p", {
@@ -38575,12 +38681,16 @@ var NightSessionResultsMatchContent = ({
       /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, "p", {
         className: "context-left",
         children: [
-          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: match.type }),
+          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+            children: match.type,
+          }),
           /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
             className: "context-separator",
             "aria-hidden": true,
           }),
-          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: match.round }),
+          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+            children: match.round,
+          }),
         ],
       }),
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "p", {
@@ -40004,7 +40114,9 @@ var ResultSingleDisplay = ({ match }) => {
           "flex min-h-0 w-full min-w-0 flex-1 flex-col justify-center overflow-hidden px-8",
         children: isAccountClub
           ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_Basic_ClubOnly_default, { match })
-          : /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_default, { match }),
+          : /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_default, {
+              match,
+            }),
       }),
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
         style: { height: `${heights.footer}px` },
@@ -40071,7 +40183,9 @@ var ResultSingle = () => {
   const displayDurationPerMatch = calculateDisplayDurationPerMatch(timings, frameOptions);
   const matchResults = castToMatchResults2(resultData);
   const sequences = matchResults.map((match) => ({
-    content: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, display_default, { match }),
+    content: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, display_default, {
+      match,
+    }),
     durationInFrames: displayDurationPerMatch,
   }));
   return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, TransitionSeriesWrapper, {
@@ -40427,7 +40541,9 @@ var SixersSingleResult = ({ match }) => {
         style: { height: `${availableHeight}px` },
         children: isAccountClub
           ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_sixers_ClubOnly_default, { match })
-          : /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_sixers_default, { match }),
+          : /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_sixers_default, {
+              match,
+            }),
       }),
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
         style: { height: `${heights.footer}px` },
@@ -40509,7 +40625,9 @@ var ClassicSingleResult = ({ match }) => {
         style: { height: `${availableHeight}px` },
         children: isAccountClub
           ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_sixers_ClubOnly_default, { match })
-          : /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_sixers_default, { match }),
+          : /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_sixers_default, {
+              match,
+            }),
       }),
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
         style: { height: `${heights.footer}px` },
@@ -41086,7 +41204,9 @@ var CNSWSingleResult = ({ match }) => {
         style: { height: `${availableHeight}px` },
         children: isAccountClub
           ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_cnsw_ClubOnly_default, { match })
-          : /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_cnsw_default, { match }),
+          : /* @__PURE__ */ _jsxruntime.jsx.call(void 0, card_cnsw_default, {
+              match,
+            }),
       }),
       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
         style: { height: `${heights.footer}px` },
@@ -41622,7 +41742,9 @@ var MudgeerabaSingleTeamHeader2 = ({ team, teamLogo, delay, outerContainer }) =>
             animation: { ...TextAnimations.copyIn, delay: delay + 15 },
             variant: "onContainerCopy",
             className: "truncate",
-            style: { fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family },
+            style: {
+              fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family,
+            },
             children: team.name,
           }),
         }),
@@ -41664,7 +41786,9 @@ var MudgeerabaSingleTeamHeader2 = ({ team, teamLogo, delay, outerContainer }) =>
                 animation: { ...TextAnimations.copyIn, delay: delay + 25 },
                 variant: "onContainerCopyNoBg",
                 className: "text-3xl font-bold whitespace-nowrap",
-                style: { fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family },
+                style: {
+                  fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family,
+                },
                 children: scoreDisplay,
               }),
             }),
@@ -43070,7 +43194,9 @@ var RosterDisplay = ({ roster }) => {
                     logoSize: ACCOUNT_TEAM_LOGO_SIZE,
                     compact: true,
                   }),
-                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, VS, { variant: "onContainerCopy" }),
+                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, VS, {
+                    variant: "onContainerCopy",
+                  }),
                   /* @__PURE__ */ _jsxruntime.jsx.call(void 0, LargeTeamHeader2, {
                     roster,
                     logoSize: AGAINST_TEAM_LOGO_SIZE,
@@ -43178,8 +43304,12 @@ var CricketRosterWithTransitions = () => {
           durationInFrames: calculateRosterDuration(timings),
           className: "flex flex-col justify-center",
           children: [
-            /* @__PURE__ */ _jsxruntime.jsx.call(void 0, display_default2, { roster: rosterItem }),
-            /* @__PURE__ */ _jsxruntime.jsx.call(void 0, sponsors_default, { roster: rosterItem }),
+            /* @__PURE__ */ _jsxruntime.jsx.call(void 0, display_default2, {
+              roster: rosterItem,
+            }),
+            /* @__PURE__ */ _jsxruntime.jsx.call(void 0, sponsors_default, {
+              roster: rosterItem,
+            }),
           ],
         },
         i,
@@ -43234,7 +43364,9 @@ var RosterDisplaySixersThunder = ({ roster }) => {
                     roster,
                     logoSize: ACCOUNT_TEAM_LOGO_SIZE,
                   }),
-                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, VS, { variant: "onContainerCopy" }),
+                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, VS, {
+                    variant: "onContainerCopy",
+                  }),
                   /* @__PURE__ */ _jsxruntime.jsx.call(void 0, LargeTeamHeader2, {
                     roster,
                     logoSize: AGAINST_TEAM_LOGO_SIZE,
@@ -43616,7 +43748,9 @@ var CricketRosterWithTransitionsMudgeeraba = () => {
             /* @__PURE__ */ _jsxruntime.jsx.call(void 0, display_Mudgeeraba_default5, {
               roster: rosterItem,
             }),
-            /* @__PURE__ */ _jsxruntime.jsx.call(void 0, sponsors_default, { roster: rosterItem }),
+            /* @__PURE__ */ _jsxruntime.jsx.call(void 0, sponsors_default, {
+              roster: rosterItem,
+            }),
           ],
         },
         i,
@@ -43810,7 +43944,9 @@ var RosterDisplayBrickWork = ({ roster }) => {
                     variant: "onContainerCopy",
                     compact: true,
                   }),
-                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, VS, { variant: "onContainerCopy" }),
+                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, VS, {
+                    variant: "onContainerCopy",
+                  }),
                   /* @__PURE__ */ _jsxruntime.jsx.call(void 0, AgainstTeamHeaderBrickWork, {
                     roster,
                     logoSize: BRICKWORK_AGAINST_LOGO,
@@ -43873,7 +44009,9 @@ var CricketRosterBrickWork = () => {
             /* @__PURE__ */ _jsxruntime.jsx.call(void 0, display_BrickWork_default4, {
               roster: rosterItem,
             }),
-            /* @__PURE__ */ _jsxruntime.jsx.call(void 0, sponsors_default, { roster: rosterItem }),
+            /* @__PURE__ */ _jsxruntime.jsx.call(void 0, sponsors_default, {
+              roster: rosterItem,
+            }),
           ],
         },
         i,
@@ -45048,7 +45186,10 @@ var NightSessionRosterTeamBlock = ({ side, teamName, logoUrl, isClubTeam }) => {
             "aria-hidden": true,
           }),
           hasCrest
-            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, _remotion.Img, { src: logoUrl, alt: "" })
+            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, _remotion.Img, {
+                src: logoUrl,
+                alt: "",
+              })
             : null,
         ],
       }),
@@ -49087,7 +49228,9 @@ var PlayerRowBasic2 = ({ player, index, rowHeight }) => {
                           batting: player.batting,
                           delay: delay + STAT_DISPLAY_DELAY_OFFSET,
                         }),
-                        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: "&" }),
+                        /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                          children: "&",
+                        }),
                         /* @__PURE__ */ _jsxruntime.jsx.call(void 0, BowlingStatDisplay, {
                           bowling: player.bowling,
                           delay: delay + BOWLING_STAT_DELAY_OFFSET,
@@ -49590,7 +49733,9 @@ var PlayerRowBrickWork2 = ({ player, index, rowHeight }) => {
                             batting: player.batting,
                             delay: delay + STAT_DISPLAY_DELAY_OFFSET,
                           }),
-                          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: "&" }),
+                          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                            children: "&",
+                          }),
                           /* @__PURE__ */ _jsxruntime.jsx.call(void 0, BowlingStatDisplay, {
                             bowling: player.bowling,
                             delay: delay + BOWLING_STAT_DELAY_OFFSET,
@@ -50148,7 +50293,9 @@ var PlayerRowSixersThunder2 = ({ player, index, rowHeight }) => {
                             batting: player.batting,
                             delay: delay + STAT_DISPLAY_DELAY_OFFSET,
                           }),
-                          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: "&" }),
+                          /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                            children: "&",
+                          }),
                           /* @__PURE__ */ _jsxruntime.jsx.call(void 0, BowlingStatDisplay, {
                             bowling: player.bowling,
                             delay: delay + BOWLING_STAT_DELAY_OFFSET,
@@ -50536,7 +50683,9 @@ var PlayerRowMudgeeraba2 = ({ player, index, rowHeight }) => {
                         batting: player.batting,
                         delay: delay + STAT_DISPLAY_DELAY_OFFSET,
                       }),
-                      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: "&" }),
+                      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                        children: "&",
+                      }),
                       /* @__PURE__ */ _jsxruntime.jsx.call(void 0, BowlingStatDisplay, {
                         bowling: player.bowling,
                         delay: delay + BOWLING_STAT_DELAY_OFFSET,
@@ -51326,7 +51475,9 @@ var ScorelineTotwRow = ({ player, animation, animationDelay, exitAnimation, exit
               /* @__PURE__ */ _jsxruntime.jsxs.call(void 0, "p", {
                 className: "totw-figure",
                 children: [
-                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", { children: stats.main }),
+                  /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
+                    children: stats.main,
+                  }),
                   stats.suffix
                     ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "span", {
                         className: "totw-balls",
@@ -51851,7 +52002,9 @@ var ResultsLiteList = ({ Display, fixturesPerScreen = RESULTS_LITE_PER_SCREEN })
     : _c.frames) || [300];
   const displayDurationPerScreen = calculateDisplayDurationPerScreen2(timings, frameOptions);
   const sequences = liteSequences.map((sequence) => ({
-    content: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, Display, { sequence }),
+    content: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, Display, {
+      sequence,
+    }),
     durationInFrames: displayDurationPerScreen,
   }));
   return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, TransitionSeriesWrapper, {
@@ -52142,7 +52295,9 @@ var LiteGradeHeaderMudgeeraba = ({ gradeName, delay = 0 }) => {
       animation: { ...copyIn, delay: delay + 5 },
       variant: "onContainerCopy",
       className: "text-center truncate w-full",
-      style: { fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family },
+      style: {
+        fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family,
+      },
       children: gradeName,
     }),
   });
@@ -52983,7 +53138,9 @@ var ResultsLiteSequenceFooter = ({ sequence, config }) => {
   }
   return /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
     style: { height: `${layout.heights.footer}px` },
-    children: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, SponsorFooter, { sponsors }),
+    children: /* @__PURE__ */ _jsxruntime.jsx.call(void 0, SponsorFooter, {
+      sponsors,
+    }),
   });
 };
 
@@ -53006,7 +53163,9 @@ var StackedGapResultsLiteProfile = ({ sequence, config }) => {
         },
         children: [
           config.gradePlacement === "header" && showGrade && GradeHeader
-            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, { gradeName })
+            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, {
+                gradeName,
+              })
             : null,
           sequence.fixtures.map((match, fixtureIndex) =>
             /* @__PURE__ */ _jsxruntime.jsx.call(
@@ -53025,7 +53184,10 @@ var StackedGapResultsLiteProfile = ({ sequence, config }) => {
           ),
         ],
       }),
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, { sequence, config }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, {
+        sequence,
+        config,
+      }),
     ],
   });
 };
@@ -53042,7 +53204,9 @@ var ClassicSeparatedResultsLiteProfile = ({ sequence, config }) => {
         className: "flex w-full flex-col items-stretch justify-center px-8",
         children: [
           showGrade && GradeHeader
-            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, { gradeName })
+            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, {
+                gradeName,
+              })
             : null,
           sequence.fixtures.map((match, fixtureIndex) =>
             /* @__PURE__ */ _jsxruntime.jsxs.call(
@@ -53066,7 +53230,10 @@ var ClassicSeparatedResultsLiteProfile = ({ sequence, config }) => {
           ),
         ],
       }),
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, { sequence, config }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, {
+        sequence,
+        config,
+      }),
     ],
   });
 };
@@ -53097,7 +53264,9 @@ var ClassicTwoColumnResultsLiteProfile = ({ sequence, config }) => {
           className: "flex h-full w-full flex-1 flex-col justify-center",
           children: [
             showGrade && GradeHeader
-              ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, { gradeName })
+              ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, {
+                  gradeName,
+                })
               : null,
             sequence.fixtures.map((match, fixtureIndex) =>
               /* @__PURE__ */ _jsxruntime.jsxs.call(
@@ -53122,7 +53291,10 @@ var ClassicTwoColumnResultsLiteProfile = ({ sequence, config }) => {
           ],
         }),
       }),
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, { sequence, config }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, {
+        sequence,
+        config,
+      }),
     ],
   });
 };
@@ -53142,7 +53314,9 @@ var MudgeerabaSeparatedResultsLiteProfile = ({ sequence, config }) => {
         style: { height: `${assetHeight}px` },
         children: [
           showGrade && GradeHeader
-            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, { gradeName })
+            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, {
+                gradeName,
+              })
             : null,
           sequence.fixtures.map((match, fixtureIndex) =>
             /* @__PURE__ */ _jsxruntime.jsxs.call(
@@ -53166,7 +53340,10 @@ var MudgeerabaSeparatedResultsLiteProfile = ({ sequence, config }) => {
           ),
         ],
       }),
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, { sequence, config }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, {
+        sequence,
+        config,
+      }),
     ],
   });
 };
@@ -53186,7 +53363,9 @@ var BroadcastProGapResultsLiteProfile = ({ sequence, config }) => {
         style: { height: `${assetHeight}px` },
         children: [
           showGrade && GradeHeader
-            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, { gradeName })
+            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, {
+                gradeName,
+              })
             : null,
           /* @__PURE__ */ _jsxruntime.jsx.call(void 0, "div", {
             className: "flex w-full flex-col",
@@ -53202,7 +53381,10 @@ var BroadcastProGapResultsLiteProfile = ({ sequence, config }) => {
           }),
         ],
       }),
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, { sequence, config }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, {
+        sequence,
+        config,
+      }),
     ],
   });
 };
@@ -53467,7 +53649,9 @@ var CnswRowsResultsLiteProfile = ({ sequence, config }) => {
         style: { height: `${assetHeight}px` },
         children: [
           showGrade && GradeHeader
-            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, { gradeName })
+            ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, {
+                gradeName,
+              })
             : null,
           sequence.fixtures.map((match, index) =>
             /* @__PURE__ */ _jsxruntime.jsx.call(
@@ -53490,7 +53674,10 @@ var CnswRowsResultsLiteProfile = ({ sequence, config }) => {
           ),
         ],
       }),
-      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, { sequence, config }),
+      /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteSequenceFooter, {
+        sequence,
+        config,
+      }),
     ],
   });
 };
@@ -53525,7 +53712,9 @@ var ScorelineLedgerResultsLiteProfile = ({ sequence, config }) => {
           },
           children: [
             showGrade && GradeHeader
-              ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, { gradeName })
+              ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, {
+                  gradeName,
+                })
               : null,
             sequence.fixtures.map((match, fixtureIndex) =>
               /* @__PURE__ */ _jsxruntime.jsx.call(
@@ -53582,7 +53771,9 @@ var NightSessionLedgerResultsLiteProfile = ({ sequence, config }) => {
           },
           children: [
             showGrade && GradeHeader
-              ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, { gradeName })
+              ? /* @__PURE__ */ _jsxruntime.jsx.call(void 0, GradeHeader, {
+                  gradeName,
+                })
               : null,
             /* @__PURE__ */ _jsxruntime.jsx.call(void 0, NightSessionEnterTimingProvider, {
               value: enterTiming,
@@ -53657,7 +53848,10 @@ var createResultsLiteComposition = (compositionKey) => {
   const Display = getResultsLiteDisplayComponent(variantId);
   const fixturesPerScreen = getResultsLiteFixturesPerScreen(variantId);
   const Composition = () =>
-    /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteList, { Display, fixturesPerScreen });
+    /* @__PURE__ */ _jsxruntime.jsx.call(void 0, ResultsLiteList, {
+      Display,
+      fixturesPerScreen,
+    });
   Composition.displayName = `ResultsLite(${compositionKey})`;
   return Composition;
 };

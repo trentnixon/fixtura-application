@@ -241,7 +241,9 @@ var NightSessionIntro = () => {
                   /* @__PURE__ */ jsx("div", {
                     className: "ns-header__accent",
                     "aria-hidden": true,
-                    children: /* @__PURE__ */ jsx("span", { className: "ns-accent-lines" }),
+                    children: /* @__PURE__ */ jsx("span", {
+                      className: "ns-accent-lines",
+                    }),
                   }),
                   /* @__PURE__ */ jsxs("div", {
                     className: "ns-header__row",
@@ -296,9 +298,14 @@ var NightSessionIntro = () => {
                   /* @__PURE__ */ jsx("div", {
                     className: "ns-header__wedge",
                     "aria-hidden": true,
-                    children: /* @__PURE__ */ jsx("span", { className: "ns-accent-wedge" }),
+                    children: /* @__PURE__ */ jsx("span", {
+                      className: "ns-accent-wedge",
+                    }),
                   }),
-                  /* @__PURE__ */ jsx("p", { className: "sr-only", children: club.name }),
+                  /* @__PURE__ */ jsx("p", {
+                    className: "sr-only",
+                    children: club.name,
+                  }),
                 ],
               }),
             }),
@@ -342,7 +349,9 @@ var NightSessionMainHeader = () => {
       /* @__PURE__ */ jsx3("div", {
         className: "ns-header__accent",
         "aria-hidden": true,
-        children: /* @__PURE__ */ jsx3("span", { className: "ns-accent-lines" }),
+        children: /* @__PURE__ */ jsx3("span", {
+          className: "ns-accent-lines",
+        }),
       }),
       /* @__PURE__ */ jsxs2("div", {
         className: "ns-header__row gap-8",
@@ -351,7 +360,10 @@ var NightSessionMainHeader = () => {
             className: "organisation-mark ns-header__mark",
             "data-has-crest": hasCrest ? "true" : "false",
             children: [
-              /* @__PURE__ */ jsx3("span", { className: "mark-fallback", "aria-hidden": true }),
+              /* @__PURE__ */ jsx3("span", {
+                className: "mark-fallback",
+                "aria-hidden": true,
+              }),
               hasCrest ? /* @__PURE__ */ jsx3(Img, { src: logoUrl, alt: "" }) : null,
             ],
           }),
@@ -369,7 +381,9 @@ var NightSessionMainHeader = () => {
       /* @__PURE__ */ jsx3("div", {
         className: "ns-header__wedge",
         "aria-hidden": true,
-        children: /* @__PURE__ */ jsx3("span", { className: "ns-accent-wedge" }),
+        children: /* @__PURE__ */ jsx3("span", {
+          className: "ns-accent-wedge",
+        }),
       }),
       /* @__PURE__ */ jsx3("p", { className: "sr-only", children: club.name }),
     ],

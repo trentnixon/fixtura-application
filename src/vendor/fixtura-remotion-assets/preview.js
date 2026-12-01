@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 
-var _chunk5SPIO5GPjs = require("./chunk-5SPIO5GP.js");
+var _chunkTDILRZLFjs = require("./chunk-TDILRZLF.js");
 
 var _chunk4ZWYGOV4js = require("./chunk-4ZWYGOV4.js");
 
@@ -20,7 +20,7 @@ function getLazyTemplate(templateId) {
   let existing = lazyByTemplate.get(templateId);
   if (!existing) {
     existing = _react.lazy.call(void 0, () =>
-      _chunk5SPIO5GPjs.loadPreviewTemplateComponent
+      _chunkTDILRZLFjs.loadPreviewTemplateComponent
         .call(void 0, templateId)
         .then((defaultExport) => ({
           default: defaultExport,
@@ -48,7 +48,7 @@ function createPreviewTemplateComponent(templateId) {
 
 // src/package/getProductionCompositionFromData.ts
 function getProductionCompositionFromData(data) {
-  const meta = _chunk5SPIO5GPjs.getProductionCompositionMeta.call(void 0, data);
+  const meta = _chunkTDILRZLFjs.getProductionCompositionMeta.call(void 0, data);
   const TemplateComponent = createPreviewTemplateComponent(meta.templateId);
   return {
     TemplateComponent,
@@ -67,7 +67,7 @@ var FixturaTemplateScene = ({ data }) => {
     void 0,
     () => {
       if (_chunk5UQ3UXFZjs.isTemplateId.call(void 0, templateId)) {
-        void _chunk5SPIO5GPjs.loadPreviewTemplateComponent.call(void 0, templateId);
+        void _chunkTDILRZLFjs.loadPreviewTemplateComponent.call(void 0, templateId);
       }
     },
     [templateId],
@@ -92,7 +92,7 @@ var FixturaTemplateScene = ({ data }) => {
 exports.FixturaTemplateScene = FixturaTemplateScene;
 exports.TEMPLATE_IDS = _chunk5UQ3UXFZjs.TEMPLATE_IDS;
 exports.getProductionCompositionFromData = getProductionCompositionFromData;
-exports.getProductionCompositionMeta = _chunk5SPIO5GPjs.getProductionCompositionMeta;
+exports.getProductionCompositionMeta = _chunkTDILRZLFjs.getProductionCompositionMeta;
 exports.isTemplateId = _chunk5UQ3UXFZjs.isTemplateId;
-exports.loadPreviewTemplateComponent = _chunk5SPIO5GPjs.loadPreviewTemplateComponent;
+exports.loadPreviewTemplateComponent = _chunkTDILRZLFjs.loadPreviewTemplateComponent;
 //# sourceMappingURL=preview.js.map

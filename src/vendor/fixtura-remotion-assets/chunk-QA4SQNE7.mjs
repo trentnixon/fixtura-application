@@ -31,7 +31,10 @@ var GlobalProvider = ({ children, settings, data }) => {
     settings,
     data,
   };
-  return /* @__PURE__ */ jsx(GlobalContext.Provider, { value: contextValue, children });
+  return /* @__PURE__ */ jsx(GlobalContext.Provider, {
+    value: contextValue,
+    children,
+  });
 };
 var useGlobalContext = () => {
   const context = useContext(GlobalContext);
@@ -88,7 +91,10 @@ var VideoDataProvider = ({ children }) => {
       ? void 0
       : _d.IsAccountClub),
   };
-  return /* @__PURE__ */ jsx2(VideoDataContext.Provider, { value: contextValue, children });
+  return /* @__PURE__ */ jsx2(VideoDataContext.Provider, {
+    value: contextValue,
+    children,
+  });
 };
 var useVideoDataContext = () => {
   const context = useContext2(VideoDataContext);
@@ -1178,7 +1184,10 @@ var ThemeProvider = ({ children }) => {
     };
     return themeObject;
   }, [settings, video.appearance.theme, video.templateVariation]);
-  return /* @__PURE__ */ jsx3(ThemeContext.Provider, { value: theme, children });
+  return /* @__PURE__ */ jsx3(ThemeContext.Provider, {
+    value: theme,
+    children,
+  });
 };
 var useThemeContext = () => {
   const context = useContext3(ThemeContext);
@@ -1218,7 +1227,10 @@ var StyleProvider = ({ children }) => {
     getActivePalette: createdTheme.getActivePalette,
     selectedPalette: createdTheme.selectedPalette,
   };
-  return /* @__PURE__ */ jsx4(StyleContext.Provider, { value: contextValue, children });
+  return /* @__PURE__ */ jsx4(StyleContext.Provider, {
+    value: contextValue,
+    children,
+  });
 };
 var useStylesContext = () => {
   const context = useContext4(StyleContext);
@@ -1241,7 +1253,10 @@ var LayoutProvider = ({ children }) => {
   const contextValue = {
     doesAccountHaveSponsors,
   };
-  return /* @__PURE__ */ jsx5(LayoutContext.Provider, { value: contextValue, children });
+  return /* @__PURE__ */ jsx5(LayoutContext.Provider, {
+    value: contextValue,
+    children,
+  });
 };
 var useLayoutContext = () => {
   const context = useContext5(LayoutContext);
@@ -1735,7 +1750,10 @@ var FontProvider = ({ children }) => {
     loadFont,
     availableFonts,
   };
-  return /* @__PURE__ */ jsx6(FontContext.Provider, { value: contextValue, children });
+  return /* @__PURE__ */ jsx6(FontContext.Provider, {
+    value: contextValue,
+    children,
+  });
 };
 var useFontContext = () => {
   const context = useContext6(FontContext);
@@ -1852,7 +1870,10 @@ import { createContext as createContext7, useContext as useContext7 } from "reac
 import { jsx as jsx10 } from "react/jsx-runtime";
 var AnimationContext = createContext7(null);
 var AnimationProvider = ({ children, animations }) => {
-  return /* @__PURE__ */ jsx10(AnimationContext.Provider, { value: { animations }, children });
+  return /* @__PURE__ */ jsx10(AnimationContext.Provider, {
+    value: { animations },
+    children,
+  });
 };
 var useAnimationContext = () => {
   const context = useContext7(AnimationContext);
@@ -6838,7 +6859,9 @@ var SupersampledLuminanceMappedImage = ({
     };
   }, [brightness, contrast, handle, lut, outputHeight, outputWidth, protectedMattes, scale, src]);
   if (!dataUrl) {
-    return /* @__PURE__ */ jsx27(AbsoluteFill11, { style: { backgroundColor: "#000" } });
+    return /* @__PURE__ */ jsx27(AbsoluteFill11, {
+      style: { backgroundColor: "#000" },
+    });
   }
   return /* @__PURE__ */ jsx27(Img9, {
     src: dataUrl,
@@ -6935,7 +6958,10 @@ var LuminanceMappedImage = ({
                     type: "table",
                     tableValues: svgFilter.bTable,
                   }),
-                  /* @__PURE__ */ jsx28("feFuncA", { type: "table", tableValues: "0 1" }),
+                  /* @__PURE__ */ jsx28("feFuncA", {
+                    type: "table",
+                    tableValues: "0 1",
+                  }),
                 ],
               }),
             ],
@@ -7044,7 +7070,12 @@ var ShapeNoise = ({ shape, x, y, size, color: color2, opacity }) => {
       });
     case "circle":
     default:
-      return /* @__PURE__ */ jsx30("circle", { cx: x, cy: y, r: size / 2, style });
+      return /* @__PURE__ */ jsx30("circle", {
+        cx: x,
+        cy: y,
+        r: size / 2,
+        style,
+      });
   }
 };
 
@@ -7318,7 +7349,11 @@ var CNSWSpokesIntro = () => {
         y: "0",
         width: "1078",
         height: "732",
-        children: /* @__PURE__ */ jsx36("rect", { width: "1078", height: "732", fill: "#D9D9D9" }),
+        children: /* @__PURE__ */ jsx36("rect", {
+          width: "1078",
+          height: "732",
+          fill: "#D9D9D9",
+        }),
       }),
       /* @__PURE__ */ jsxs10("g", {
         mask: "url(#mask0_900_3981)",
@@ -7711,7 +7746,9 @@ var DotsPattern = ({
     style: { zIndex: -1 },
     children: [
       /* @__PURE__ */ jsx39("div", { style: backgroundStyle }),
-      /* @__PURE__ */ jsx39("div", { style: { ...patternStyle, ...animatedStyle } }),
+      /* @__PURE__ */ jsx39("div", {
+        style: { ...patternStyle, ...animatedStyle },
+      }),
     ],
   });
 };
@@ -8231,7 +8268,10 @@ var MotionMotifOverlay = ({ variant, palette, width, height }) => {
       );
     }
   }
-  return /* @__PURE__ */ jsx43(AbsoluteFill19, { style: { overflow: "hidden" }, children: tiles });
+  return /* @__PURE__ */ jsx43(AbsoluteFill19, {
+    style: { overflow: "hidden" },
+    children: tiles,
+  });
 };
 
 // src/components/backgrounds/variants/Generated/renderers/effects-solid/lightLeak/variants.ts
@@ -8559,7 +8599,13 @@ var DomOrbitRingsField = ({ palette }) => {
               index,
             );
           }),
-          /* @__PURE__ */ jsx47("circle", { cx, cy, r: 48, fill: palette.accent, opacity: 0.22 }),
+          /* @__PURE__ */ jsx47("circle", {
+            cx,
+            cy,
+            r: 48,
+            fill: palette.accent,
+            opacity: 0.22,
+          }),
           /* @__PURE__ */ jsx47("circle", {
             cx,
             cy,
@@ -8787,7 +8833,10 @@ var LitAccentLighting = ({ accent }) =>
   /* @__PURE__ */ jsxs19(Fragment4, {
     children: [
       /* @__PURE__ */ jsx50("ambientLight", { intensity: 0.25 }),
-      /* @__PURE__ */ jsx50("directionalLight", { position: [4, 6, 8], intensity: 2.2 }),
+      /* @__PURE__ */ jsx50("directionalLight", {
+        position: [4, 6, 8],
+        intensity: 2.2,
+      }),
       /* @__PURE__ */ jsx50("directionalLight", {
         position: [-5, -2, 4],
         intensity: 0.8,
@@ -8914,7 +8963,10 @@ var WebgpuMetalWaveBackground = () => {
         camera: { fov: 50, position: [0, 0, THREE_SCENE_CAMERA_Z] },
         gl: createWebGPURenderer,
         children: [
-          /* @__PURE__ */ jsx52("color", { attach: "background", args: [palette.main] }),
+          /* @__PURE__ */ jsx52("color", {
+            attach: "background",
+            args: [palette.main],
+          }),
           /* @__PURE__ */ jsx52(LitAccentLighting, { accent: palette.accent }),
           /* @__PURE__ */ jsx52(MetalWaveMesh, { palette }),
         ],
@@ -9878,7 +9930,9 @@ var AnimatedBackground = ({
     return /* @__PURE__ */ jsx59(MotionMotifBackground, {});
   }
   if (isHtmlInCanvasPresetId(animationType)) {
-    return /* @__PURE__ */ jsx59(HtmlInCanvasPresetBackground, { presetId: animationType });
+    return /* @__PURE__ */ jsx59(HtmlInCanvasPresetBackground, {
+      presetId: animationType,
+    });
   }
   if (animationType === "webgpu-metal-wave") {
     return /* @__PURE__ */ jsx59(WebgpuMetalWaveBackground, {});
@@ -9991,8 +10045,14 @@ var AnimatedBackground = ({
                 x2: "100%",
                 y2: "0%",
                 children: [
-                  /* @__PURE__ */ jsx59("stop", { offset: "0%", stopColor: resolvedColors[0] }),
-                  /* @__PURE__ */ jsx59("stop", { offset: "100%", stopColor: resolvedColors[1] }),
+                  /* @__PURE__ */ jsx59("stop", {
+                    offset: "0%",
+                    stopColor: resolvedColors[0],
+                  }),
+                  /* @__PURE__ */ jsx59("stop", {
+                    offset: "100%",
+                    stopColor: resolvedColors[1],
+                  }),
                 ],
               }),
             }),
@@ -10110,7 +10170,9 @@ var RenderBackgroundFromPlan = ({ plan }) => {
       if (!luminance) {
         return /* @__PURE__ */ jsx61(SolidBackground, {});
       }
-      return /* @__PURE__ */ jsx61(LuminanceBackgroundView, { plan: luminance });
+      return /* @__PURE__ */ jsx61(LuminanceBackgroundView, {
+        plan: luminance,
+      });
     case "noise":
       if ((generated == null ? void 0 : generated.kind) === "noise") {
         return renderGeneratedNoise(generated);
@@ -11795,8 +11857,14 @@ var BrickworkAssetAtmosphere = ({ children, className = "", style, ...texturePro
     className: `relative h-full w-full ${className}`,
     style,
     children: [
-      /* @__PURE__ */ jsx65(TextureOverlay, { variant: "grain", ...textureProps }),
-      /* @__PURE__ */ jsx65("div", { className: "relative z-10 h-full w-full", children }),
+      /* @__PURE__ */ jsx65(TextureOverlay, {
+        variant: "grain",
+        ...textureProps,
+      }),
+      /* @__PURE__ */ jsx65("div", {
+        className: "relative z-10 h-full w-full",
+        children,
+      }),
     ],
   });
 
@@ -12194,15 +12262,21 @@ var ScorelineCreaseMarkup = ({ className = "" }) =>
     className: `crease-rule ${className}`.trim(),
     "aria-hidden": true,
     children: [
-      /* @__PURE__ */ jsx70("span", { className: "crease-post crease-post--primary" }),
+      /* @__PURE__ */ jsx70("span", {
+        className: "crease-post crease-post--primary",
+      }),
       /* @__PURE__ */ jsxs25("span", {
         className: "crease-rail",
         children: [
           /* @__PURE__ */ jsx70("span", { className: "crease-rail__primary" }),
-          /* @__PURE__ */ jsx70("span", { className: "crease-rail__secondary" }),
+          /* @__PURE__ */ jsx70("span", {
+            className: "crease-rail__secondary",
+          }),
         ],
       }),
-      /* @__PURE__ */ jsx70("span", { className: "crease-post crease-post--secondary" }),
+      /* @__PURE__ */ jsx70("span", {
+        className: "crease-post crease-post--secondary",
+      }),
     ],
   });
 
@@ -12883,7 +12957,10 @@ var LadderStatsHeaderBasic = ({ headerHeight, delay = 0 }) => {
     animation: ContainerAnimations.main.itemContainer.containerIn,
     animationDelay: delay,
     children: [
-      /* @__PURE__ */ jsx73("div", { className: "mr-3 px-1", style: { width: "70%" } }),
+      /* @__PURE__ */ jsx73("div", {
+        className: "mr-3 px-1",
+        style: { width: "70%" },
+      }),
       /* @__PURE__ */ jsxs27("div", {
         className: "flex flex-1 items-center justify-evenly",
         children: [
@@ -13437,7 +13514,10 @@ var SCORELINE_CHROME = {
 };
 var NIGHT_SESSION_CHROME = {
   defaultSponsorStripKey: "nightSessionSponsorStrip",
-  decoration: /* @__PURE__ */ jsx79("div", { className: "footer-rule", "aria-hidden": true }),
+  decoration: /* @__PURE__ */ jsx79("div", {
+    className: "footer-rule",
+    "aria-hidden": true,
+  }),
 };
 var SPONSOR_FOOTER_CHROME = {
   scoreline: SCORELINE_CHROME,
@@ -13588,7 +13668,10 @@ var LadderDisplayBasic = ({ ladder: ladder3 }) => {
                   ),
                 }),
               }),
-              /* @__PURE__ */ jsx81(LadderGradeFooterBasic, { title: gradeName, delay: 0 }),
+              /* @__PURE__ */ jsx81(LadderGradeFooterBasic, {
+                title: gradeName,
+                delay: 0,
+              }),
             ],
           }),
         }),
@@ -13654,7 +13737,9 @@ var CricketLadderWithTransitions = () => {
   const ladderDataArray = castToLadderDataArray(CompositionData);
   return /* @__PURE__ */ jsx83(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx83(display_Basic_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx83(display_Basic_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -14410,7 +14495,10 @@ var ClassicTexturedSurface = ({
     },
     children: [
       showSurfaceTexture ? /* @__PURE__ */ jsx88(ClassicPanelTextureOverlay, {}) : null,
-      /* @__PURE__ */ jsx88("div", { className: "relative z-[2] h-full min-h-0 w-full", children }),
+      /* @__PURE__ */ jsx88("div", {
+        className: "relative z-[2] h-full min-h-0 w-full",
+        children,
+      }),
     ],
   });
 };
@@ -14777,7 +14865,9 @@ var CricketLadderWithTransitions2 = () => {
   const ladderDataArray = castToLadderDataArray(CompositionData);
   return /* @__PURE__ */ jsx94(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx94(display_classic_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx94(display_classic_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -14943,7 +15033,10 @@ var LadderDisplayBrickWork = ({ ladder: ladder3 }) => {
         exitAnimation: containerAnimation.containerOut,
         children: /* @__PURE__ */ jsxs38("div", {
           children: [
-            /* @__PURE__ */ jsx97(headerBrickWork_default, { title: gradeName, headerHeight }),
+            /* @__PURE__ */ jsx97(headerBrickWork_default, {
+              title: gradeName,
+              headerHeight,
+            }),
             /* @__PURE__ */ jsx97("div", {
               className: `flex-1 overflow-hidden ${BRICKWORK_ROW_STACK_CLASS}`,
               children: League.map((team, index) =>
@@ -14989,7 +15082,9 @@ var CricketLadderWithTransitions3 = () => {
   const ladderDataArray = castToLadderDataArray(CompositionData);
   return /* @__PURE__ */ jsx98(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx98(display_BrickWork_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx98(display_BrickWork_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -15111,7 +15206,10 @@ var SixersLadderRow = ({ team, delay, bgColorClass, LadderRowHeight }) => {
 // src/compositions/cricket/ladder/controller/TeamRows/_utils/components.tsx
 import { jsx as jsx100 } from "react/jsx-runtime";
 var OverflowHiddenWrapper = ({ children }) => {
-  return /* @__PURE__ */ jsx100("div", { className: "overflow-hidden", children });
+  return /* @__PURE__ */ jsx100("div", {
+    className: "overflow-hidden",
+    children,
+  });
 };
 
 // src/compositions/cricket/ladder/controller/TeamRows/row-Sixers-thunder.tsx
@@ -15359,7 +15457,9 @@ var CricketLadderWithTransitions4 = () => {
   const ladderDataArray = castToLadderDataArray(CompositionData);
   return /* @__PURE__ */ jsx104(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx104(display_Sixers_thunder_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx104(display_Sixers_thunder_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -15594,7 +15694,9 @@ var CricketLadderWithTransitions5 = () => {
   const ladderDataArray = castToLadderDataArray(CompositionData);
   return /* @__PURE__ */ jsx108(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx108(display_classic_two_column_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx108(display_classic_two_column_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -15801,7 +15903,10 @@ var LadderDisplayCNSW = ({ ladder: ladder3 }) => {
         exitAnimation: ParentContainerExitAnimation,
         children: /* @__PURE__ */ jsxs45("div", {
           children: [
-            /* @__PURE__ */ jsx113(headerCNSW_default, { title: gradeName, headerHeight }),
+            /* @__PURE__ */ jsx113(headerCNSW_default, {
+              title: gradeName,
+              headerHeight,
+            }),
             /* @__PURE__ */ jsx113("div", {
               className: "flex-1 overflow-hidden",
               children: League.map((team, index) => {
@@ -15848,7 +15953,9 @@ var CricketLadderWithTransitions6 = () => {
   const ladderDataArray = castToLadderDataArray(CompositionData);
   return /* @__PURE__ */ jsx114(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx114(display_cnsw_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx114(display_cnsw_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -16064,7 +16171,9 @@ var CricketLadderWithTransitions7 = () => {
   const ladderDataArray = castToLadderDataArray(CompositionData);
   return /* @__PURE__ */ jsx119(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx119(display_cnsw_private_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx119(display_cnsw_private_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -16681,7 +16790,9 @@ var RowMudgeeraba = ({
                 objectFit: "cover",
               },
             })
-          : /* @__PURE__ */ jsx124("div", { className: "w-full h-full bg-gray-300/20" }),
+          : /* @__PURE__ */ jsx124("div", {
+              className: "w-full h-full bg-gray-300/20",
+            }),
       }),
       /* @__PURE__ */ jsx124("div", {
         className: "flex flex-1 items-center min-w-0 truncate",
@@ -16844,7 +16955,9 @@ var CricketLadderWithTransitionsMudgeeraba = () => {
   const ladderDataArray = castToLadderDataArray(CompositionData);
   return /* @__PURE__ */ jsx126(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx126(display_Mudgeeraba_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx126(display_Mudgeeraba_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -18093,7 +18206,10 @@ var BroadcastProStatMatrixCompactGroup = ({
       className: `flex flex-nowrap items-baseline justify-start gap-0.5 ${statRowClass}`.trim(),
       children: [
         renderCompact(formatBroadcastProCompactBattingStat(player.batting), delay),
-        /* @__PURE__ */ jsx137("span", { className: "shrink-0 text-xs opacity-60", children: "&" }),
+        /* @__PURE__ */ jsx137("span", {
+          className: "shrink-0 text-xs opacity-60",
+          children: "&",
+        }),
         renderCompact(
           formatBroadcastProCompactBowlingStat(player.bowling),
           delay + BOWLING_STAT_DELAY_OFFSET,
@@ -19535,7 +19651,9 @@ var BroadcastProMatchup = ({
       style,
       children: [
         renderResultBlock("home", home),
-        /* @__PURE__ */ jsx151(BroadcastProMatchupResultTeamSeparator, { glass }),
+        /* @__PURE__ */ jsx151(BroadcastProMatchupResultTeamSeparator, {
+          glass,
+        }),
         renderResultBlock("away", away),
       ],
     });
@@ -19592,7 +19710,10 @@ var BroadcastProMatchup = ({
         className: awayCardClass,
         style: panelStyle,
         children: [
-          /* @__PURE__ */ jsx151(BroadcastProMatchupDivider, { variant: "versus", delay }),
+          /* @__PURE__ */ jsx151(BroadcastProMatchupDivider, {
+            variant: "versus",
+            delay,
+          }),
           /* @__PURE__ */ jsx151(BroadcastProCrestWell, {
             tier: "rosterAway",
             logo: away.logo,
@@ -20396,7 +20517,9 @@ var CricketLadderWithTransitionsBroadcastPro = () => {
   const ladderDataArray = castToLadderDataArray(CompositionData);
   return /* @__PURE__ */ jsx160(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx160(display_BroadcastPro_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx160(display_BroadcastPro_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -21519,7 +21642,10 @@ var BroadcastProRoundedStatMatrixCompactGroup = ({
       className: `flex flex-nowrap items-baseline justify-start gap-0.5 ${statRowClass}`.trim(),
       children: [
         renderCompact(formatBroadcastProRoundedCompactBattingStat(player.batting), delay),
-        /* @__PURE__ */ jsx170("span", { className: "shrink-0 text-xs opacity-60", children: "&" }),
+        /* @__PURE__ */ jsx170("span", {
+          className: "shrink-0 text-xs opacity-60",
+          children: "&",
+        }),
         renderCompact(
           formatBroadcastProRoundedCompactBowlingStat(player.bowling),
           delay + BOWLING_STAT_DELAY_OFFSET,
@@ -22697,7 +22823,9 @@ var BroadcastProRoundedMatchup = ({
       style,
       children: [
         renderResultBlock("home", home),
-        /* @__PURE__ */ jsx182(BroadcastProRoundedMatchupResultTeamSeparator, { glass }),
+        /* @__PURE__ */ jsx182(BroadcastProRoundedMatchupResultTeamSeparator, {
+          glass,
+        }),
         renderResultBlock("away", away),
       ],
     });
@@ -22754,7 +22882,10 @@ var BroadcastProRoundedMatchup = ({
         className: `overflow-hidden ${cellRadius} ${awayCardClass}`.trim(),
         style: panelStyle,
         children: [
-          /* @__PURE__ */ jsx182(BroadcastProRoundedMatchupDivider, { variant: "versus", delay }),
+          /* @__PURE__ */ jsx182(BroadcastProRoundedMatchupDivider, {
+            variant: "versus",
+            delay,
+          }),
           /* @__PURE__ */ jsx182(BroadcastProRoundedCrestWell, {
             tier: "rosterAway",
             logo: away.logo,
@@ -23581,7 +23712,9 @@ var CricketLadderWithTransitionsBroadcastProRounded = () => {
   const ladderDataArray = castToLadderDataArray(CompositionData);
   return /* @__PURE__ */ jsx191(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx191(display_BroadcastProRounded_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx191(display_BroadcastProRounded_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -23849,10 +23982,22 @@ var ScorelineLadderRow = ({
               children: /* @__PURE__ */ jsxs90("div", {
                 className: "ladder-row__stats",
                 children: [
-                  /* @__PURE__ */ jsx195("span", { className: "ladder-stat", children: team.P }),
-                  /* @__PURE__ */ jsx195("span", { className: "ladder-stat", children: team.W }),
-                  /* @__PURE__ */ jsx195("span", { className: "ladder-stat", children: team.L }),
-                  /* @__PURE__ */ jsx195("span", { className: "ladder-stat", children: team.BYE }),
+                  /* @__PURE__ */ jsx195("span", {
+                    className: "ladder-stat",
+                    children: team.P,
+                  }),
+                  /* @__PURE__ */ jsx195("span", {
+                    className: "ladder-stat",
+                    children: team.W,
+                  }),
+                  /* @__PURE__ */ jsx195("span", {
+                    className: "ladder-stat",
+                    children: team.L,
+                  }),
+                  /* @__PURE__ */ jsx195("span", {
+                    className: "ladder-stat",
+                    children: team.BYE,
+                  }),
                   /* @__PURE__ */ jsx195("span", {
                     className: "ladder-stat ladder-stat--pts",
                     children: team.PTS,
@@ -24037,7 +24182,9 @@ var CricketLadderWithTransitionsScoreline = () => {
   const ladderDataArray = castToLadderDataArray(CompositionData);
   return /* @__PURE__ */ jsx198(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx198(display_Scoreline_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx198(display_Scoreline_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -24231,7 +24378,10 @@ import { createContext as createContext8, useContext as useContext8 } from "reac
 import { jsx as jsx199 } from "react/jsx-runtime";
 var NightSessionEnterTimingContext = createContext8(null);
 var NightSessionEnterTimingProvider = ({ value, children }) =>
-  /* @__PURE__ */ jsx199(NightSessionEnterTimingContext.Provider, { value, children });
+  /* @__PURE__ */ jsx199(NightSessionEnterTimingContext.Provider, {
+    value,
+    children,
+  });
 var useNightSessionRowEnterTiming = () => {
   const value = useContext8(NightSessionEnterTimingContext);
   if (!value) {
@@ -24299,7 +24449,11 @@ import { Fragment as Fragment13, jsx as jsx202, jsxs as jsxs92 } from "react/jsx
 var NightSessionTeamBandLogoBg = ({ logoUrl }) =>
   /* @__PURE__ */ jsxs92(Fragment13, {
     children: [
-      /* @__PURE__ */ jsx202(Img12, { src: logoUrl, alt: "", className: "team-band-logo-preload" }),
+      /* @__PURE__ */ jsx202(Img12, {
+        src: logoUrl,
+        alt: "",
+        className: "team-band-logo-preload",
+      }),
       /* @__PURE__ */ jsx202(Img12, {
         src: logoUrl,
         alt: "",
@@ -24388,7 +24542,10 @@ var NightSessionLadderRow = ({
             animationOut: secondaryAnimation.containerOut,
             animationDelay: enterTiming.innerDelay(animationDelay, "team"),
             animationOutFrame: exitFrame,
-            children: /* @__PURE__ */ jsx203("p", { className: "ladder-team", children: teamName }),
+            children: /* @__PURE__ */ jsx203("p", {
+              className: "ladder-team",
+              children: teamName,
+            }),
           }),
           /* @__PURE__ */ jsx203(ScorelineLadderRowCell, {
             className: "ladder-cell ladder-row__cell--stats",
@@ -24399,10 +24556,22 @@ var NightSessionLadderRow = ({
             children: /* @__PURE__ */ jsxs93("div", {
               className: "ladder-stats",
               children: [
-                /* @__PURE__ */ jsx203("span", { className: "ladder-stat", children: team.P }),
-                /* @__PURE__ */ jsx203("span", { className: "ladder-stat", children: team.W }),
-                /* @__PURE__ */ jsx203("span", { className: "ladder-stat", children: team.L }),
-                /* @__PURE__ */ jsx203("span", { className: "ladder-stat", children: team.BYE }),
+                /* @__PURE__ */ jsx203("span", {
+                  className: "ladder-stat",
+                  children: team.P,
+                }),
+                /* @__PURE__ */ jsx203("span", {
+                  className: "ladder-stat",
+                  children: team.W,
+                }),
+                /* @__PURE__ */ jsx203("span", {
+                  className: "ladder-stat",
+                  children: team.L,
+                }),
+                /* @__PURE__ */ jsx203("span", {
+                  className: "ladder-stat",
+                  children: team.BYE,
+                }),
                 /* @__PURE__ */ jsx203("span", {
                   className: "ladder-stat ladder-stat--pts",
                   children: team.PTS,
@@ -24508,7 +24677,9 @@ var LadderDisplayNightSession = ({ ladder: ladder3 }) => {
                               /* @__PURE__ */ jsx205("span", { children: "W" }),
                               /* @__PURE__ */ jsx205("span", { children: "L" }),
                               /* @__PURE__ */ jsx205("span", { children: "B" }),
-                              /* @__PURE__ */ jsx205("span", { children: "Pts" }),
+                              /* @__PURE__ */ jsx205("span", {
+                                children: "Pts",
+                              }),
                             ],
                           }),
                         ],
@@ -24568,7 +24739,9 @@ var CricketLadderWithTransitionsNightSession = () => {
   const ladderDataArray = castToLadderDataArray(compositionData);
   return /* @__PURE__ */ jsx206(TransitionSeriesWrapper, {
     sequences: ladderDataArray.map((ladder3) => ({
-      content: /* @__PURE__ */ jsx206(display_NightSession_default, { ladder: ladder3 }),
+      content: /* @__PURE__ */ jsx206(display_NightSession_default, {
+        ladder: ladder3,
+      }),
       durationInFrames: calculateLadderDuration(timings),
     })),
     transitionType: transitionConfig.type,
@@ -24911,7 +25084,9 @@ var GamesDisplayBasic = ({ games, gamesPerScreen, screenIndex }) => {
           height: `${heights.footer}px`,
           maxHeight: `${heights.footer}px`,
         },
-        children: /* @__PURE__ */ jsx211(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx211(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -25184,12 +25359,16 @@ var GamesDisplayBrickWork = ({ games, gamesPerScreen, screenIndex, heights = { a
         exitAnimation: ContainerAnimations.main.parent.containerOut,
         children: /* @__PURE__ */ jsx216("div", {
           className: "flex-1 overflow-hidden",
-          children: /* @__PURE__ */ jsx216(games_list_brickWork_default, { games: displayedGames }),
+          children: /* @__PURE__ */ jsx216(games_list_brickWork_default, {
+            games: displayedGames,
+          }),
         }),
       }),
       /* @__PURE__ */ jsx216("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx216(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx216(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -25394,12 +25573,16 @@ var GamesDisplayClassic = ({ games, gamesPerScreen, screenIndex }) => {
         exitAnimation: ContainerAnimations.main.parent.containerOut,
         children: /* @__PURE__ */ jsx220("div", {
           className: "flex flex-1 flex-col gap-2 overflow-hidden",
-          children: /* @__PURE__ */ jsx220(GamesListSixersThunder, { games: displayedGames }),
+          children: /* @__PURE__ */ jsx220(GamesListSixersThunder, {
+            games: displayedGames,
+          }),
         }),
       }),
       /* @__PURE__ */ jsx220("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx220(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx220(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -25475,7 +25658,9 @@ var GamesDisplaySixersThunder = ({
       }),
       /* @__PURE__ */ jsx222("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx222(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx222(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -25704,7 +25889,9 @@ var GamesDisplayClassicTwoColumn = ({
       }),
       /* @__PURE__ */ jsx226("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx226(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx226(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -25941,7 +26128,9 @@ var GamesDisplayCNSW = ({ games, gamesPerScreen, screenIndex, heights = { asset:
       }),
       /* @__PURE__ */ jsx232("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx232(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx232(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -26130,7 +26319,9 @@ var GamesDisplayCNSWPrivate = ({
       }),
       /* @__PURE__ */ jsx236("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx236(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx236(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -26224,7 +26415,9 @@ var MudgeerabaFixtureTeamName = ({ name, animation, fitWidth, textAlign }) => {
     animation,
     className: `block w-full text-balance ${alignClass}`,
     variant: "onContainerCopy",
-    style: { fontSize: fittedFontSize != null ? fittedFontSize : TEAM_NAME_MAX_FONT_PX },
+    style: {
+      fontSize: fittedFontSize != null ? fittedFontSize : TEAM_NAME_MAX_FONT_PX,
+    },
   });
 };
 var GameCardMudgeeraba = ({ game, index }) => {
@@ -26262,7 +26455,9 @@ var GameCardMudgeeraba = ({ game, index }) => {
               objectFit: "cover",
             },
           })
-        : /* @__PURE__ */ jsx238("div", { className: "w-full h-full bg-gray-300/20" }),
+        : /* @__PURE__ */ jsx238("div", {
+            className: "w-full h-full bg-gray-300/20",
+          }),
     });
   return /* @__PURE__ */ jsx238("div", {
     className: "overflow-visible",
@@ -26426,7 +26621,9 @@ var GamesDisplayMudgeeraba = ({ games, gamesPerScreen, screenIndex }) => {
       }),
       /* @__PURE__ */ jsx240("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx240(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx240(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -26683,7 +26880,9 @@ var FixtureDisplayBroadcastPro = ({ games, gamesPerScreen, screenIndex }) => {
       /* @__PURE__ */ jsx244("div", {
         className: "flex-shrink-0",
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx244(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx244(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -26940,7 +27139,9 @@ var FixtureDisplayBroadcastProRounded = ({ games, gamesPerScreen, screenIndex })
       /* @__PURE__ */ jsx248("div", {
         className: "flex-shrink-0",
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx248(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx248(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -27215,7 +27416,10 @@ var ScorelineFixtureGrade = ({ gradeName, metaChips }) => {
   return /* @__PURE__ */ jsxs115("div", {
     className: "fixture-grade",
     children: [
-      /* @__PURE__ */ jsx250("h2", { className: "fixture-grade-name", children: gradeName }),
+      /* @__PURE__ */ jsx250("h2", {
+        className: "fixture-grade-name",
+        children: gradeName,
+      }),
       /* @__PURE__ */ jsx250("p", {
         className: "fixture-grade-meta",
         "data-empty": hasVisibleChip ? "false" : "true",
@@ -27229,7 +27433,10 @@ var ScorelineRosterGrade = ({ gradeName, metaChips }) => {
   return /* @__PURE__ */ jsxs115("div", {
     className: "roster-grade",
     children: [
-      /* @__PURE__ */ jsx250("h2", { className: "roster-grade-name", children: gradeName }),
+      /* @__PURE__ */ jsx250("h2", {
+        className: "roster-grade-name",
+        children: gradeName,
+      }),
       /* @__PURE__ */ jsx250("p", {
         className: "roster-grade-meta",
         "data-empty": hasVisibleChip ? "false" : "true",
@@ -27248,13 +27455,22 @@ var ScorelineFixtureTeamBand = ({ side, sideLabel, teamName, logoUrl, isClubTeam
         className: "team-mark",
         children: logoUrl
           ? /* @__PURE__ */ jsx250(Img14, { src: logoUrl, alt: "" })
-          : /* @__PURE__ */ jsx250("span", { className: "mark-fallback", "aria-hidden": true }),
+          : /* @__PURE__ */ jsx250("span", {
+              className: "mark-fallback",
+              "aria-hidden": true,
+            }),
       }),
       /* @__PURE__ */ jsxs115("div", {
         className: "team-copy",
         children: [
-          /* @__PURE__ */ jsx250("span", { className: "team-side-label", children: sideLabel }),
-          /* @__PURE__ */ jsx250("p", { className: "team-name", children: teamName }),
+          /* @__PURE__ */ jsx250("span", {
+            className: "team-side-label",
+            children: sideLabel,
+          }),
+          /* @__PURE__ */ jsx250("p", {
+            className: "team-name",
+            children: teamName,
+          }),
         ],
       }),
     ],
@@ -27271,16 +27487,31 @@ var ScorelineFixtureCentre = ({ date, time, ground }) =>
       /* @__PURE__ */ jsxs115("div", {
         className: "fixture-when",
         children: [
-          /* @__PURE__ */ jsx250("span", { className: "fixture-field-label", children: "When" }),
-          /* @__PURE__ */ jsx250("p", { className: "fixture-date", children: date }),
-          /* @__PURE__ */ jsx250("p", { className: "fixture-time", children: time }),
+          /* @__PURE__ */ jsx250("span", {
+            className: "fixture-field-label",
+            children: "When",
+          }),
+          /* @__PURE__ */ jsx250("p", {
+            className: "fixture-date",
+            children: date,
+          }),
+          /* @__PURE__ */ jsx250("p", {
+            className: "fixture-time",
+            children: time,
+          }),
         ],
       }),
       /* @__PURE__ */ jsxs115("div", {
         className: "fixture-where",
         children: [
-          /* @__PURE__ */ jsx250("span", { className: "fixture-field-label", children: "Venue" }),
-          /* @__PURE__ */ jsx250("p", { className: "fixture-ground", children: ground }),
+          /* @__PURE__ */ jsx250("span", {
+            className: "fixture-field-label",
+            children: "Venue",
+          }),
+          /* @__PURE__ */ jsx250("p", {
+            className: "fixture-ground",
+            children: ground,
+          }),
         ],
       }),
     ],
@@ -27289,15 +27520,24 @@ var ScorelineFixtureCentreVs = () =>
   /* @__PURE__ */ jsx250("div", {
     className: "fixture-centre",
     "aria-hidden": true,
-    children: /* @__PURE__ */ jsx250("span", { className: "fixture-vs", children: "V" }),
+    children: /* @__PURE__ */ jsx250("span", {
+      className: "fixture-vs",
+      children: "V",
+    }),
   });
 var ScorelineFixtureMatchup = ({ home, away, centre }) =>
   /* @__PURE__ */ jsxs115("div", {
     className: "fixture-matchup",
     children: [
-      /* @__PURE__ */ jsx250(ScorelineFixtureTeamBand, { side: "home", ...home }),
+      /* @__PURE__ */ jsx250(ScorelineFixtureTeamBand, {
+        side: "home",
+        ...home,
+      }),
       centre != null ? centre : /* @__PURE__ */ jsx250(ScorelineFixtureCentreVs, {}),
-      /* @__PURE__ */ jsx250(ScorelineFixtureTeamBand, { side: "away", ...away }),
+      /* @__PURE__ */ jsx250(ScorelineFixtureTeamBand, {
+        side: "away",
+        ...away,
+      }),
     ],
   });
 var ScorelineFixtureSeparator = () =>
@@ -27433,7 +27673,10 @@ var GamesListScoreline = ({ games }) =>
         React30.Fragment,
         {
           children: [
-            /* @__PURE__ */ jsx252(game_card_Scoreline_default, { game, index }),
+            /* @__PURE__ */ jsx252(game_card_Scoreline_default, {
+              game,
+              index,
+            }),
             index < games.length - 1 ? /* @__PURE__ */ jsx252(ScorelineFixtureSeparator, {}) : null,
           ],
         },
@@ -27469,7 +27712,9 @@ var FixtureDisplayScoreline = ({ games, gamesPerScreen, screenIndex }) => {
             height: `${mainContentHeight}px`,
             maxHeight: `${mainContentHeight}px`,
           },
-          children: /* @__PURE__ */ jsx253(games_list_Scoreline_default, { games: displayedGames }),
+          children: /* @__PURE__ */ jsx253(games_list_Scoreline_default, {
+            games: displayedGames,
+          }),
         }),
       }),
       /* @__PURE__ */ jsx253(CricketSponsorFooter, {
@@ -27574,11 +27819,17 @@ var NightSessionOpponentSide = ({ side, sideLabel, teamName, logoUrl, isClubTeam
         className: `fixture-opponent__cell fixture-opponent__cell--mark team-mark team-band team-band--${side}`,
         "data-has-crest": hasCrest ? "true" : "false",
         children: [
-          /* @__PURE__ */ jsx255("span", { className: "mark-fallback", "aria-hidden": true }),
+          /* @__PURE__ */ jsx255("span", {
+            className: "mark-fallback",
+            "aria-hidden": true,
+          }),
           hasCrest ? /* @__PURE__ */ jsx255(Img15, { src: logoUrl, alt: "" }) : null,
         ],
       }),
-      /* @__PURE__ */ jsx255("span", { className: "team-side-label", children: sideLabel }),
+      /* @__PURE__ */ jsx255("span", {
+        className: "team-side-label",
+        children: sideLabel,
+      }),
       /* @__PURE__ */ jsx255("p", {
         className: `team-name fixture-opponent__cell fixture-opponent__cell--name team-band team-band--${side}`,
         "data-club-team": isClubTeam ? "true" : "false",
@@ -27673,7 +27924,10 @@ var GameCardNightSession = ({ game, index }) => {
             children: /* @__PURE__ */ jsxs119("div", {
               className: "match-context gap-2",
               children: [
-                /* @__PURE__ */ jsx255("p", { className: "context-venue", children: venue }),
+                /* @__PURE__ */ jsx255("p", {
+                  className: "context-venue",
+                  children: venue,
+                }),
                 /* @__PURE__ */ jsx255("p", {
                   className: "context-right fixture-time-slot",
                   "data-empty": timeLabel ? "false" : "true",
@@ -28372,7 +28626,11 @@ var PlayersDisplayBasic = ({ players, title = "", footerLabel = "", sponsors }) 
             children: /* @__PURE__ */ jsxs124("div", {
               className: "flex w-full shrink-0 flex-col overflow-hidden rounded-lg",
               children: [
-                /* @__PURE__ */ jsx268(BasicStrongBand, { label: title, radius: "top", delay: 0 }),
+                /* @__PURE__ */ jsx268(BasicStrongBand, {
+                  label: title,
+                  radius: "top",
+                  delay: 0,
+                }),
                 /* @__PURE__ */ jsx268(AnimatedContainer, {
                   type: "full",
                   className: "flex w-full shrink-0 flex-col p-2",
@@ -28413,7 +28671,9 @@ var PlayersDisplayBasic = ({ players, title = "", footerLabel = "", sponsors }) 
           height: `${heights.footer}px`,
           maxHeight: `${heights.footer}px`,
         },
-        children: /* @__PURE__ */ jsx268(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx268(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -28683,7 +28943,10 @@ var PlayerRowBrickWork = ({ player, index, rowHeight }) => {
       exitFrame: animationOutFrame,
       children: [
         isFeaturedRow(index) &&
-          /* @__PURE__ */ jsx272(DiagonalEnergyAccent, { edge: "trailing", shape: "diagonalBand" }),
+          /* @__PURE__ */ jsx272(DiagonalEnergyAccent, {
+            edge: "trailing",
+            shape: "diagonalBand",
+          }),
         /* @__PURE__ */ jsx272("div", {
           className: "relative z-10",
           children: /* @__PURE__ */ jsx272(PlayerRowNameLogoWrapperValue_default, {
@@ -28754,7 +29017,9 @@ var PlayersDisplayBrickWork = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx273("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx273(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx273(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -28937,7 +29202,9 @@ var PlayersDisplayClassic = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx277("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx277(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx277(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -29124,7 +29391,9 @@ var PlayersDisplayClassicTwoColumn = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx281("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx281(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx281(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -29584,7 +29853,10 @@ var Top5Players4 = () => {
   }
   const transformedData = transformPlayerData(castToPlayerDataArray(playersData), compositionId);
   const title = getStandardTitle(compositionId);
-  return /* @__PURE__ */ jsx288(display_SixersThunder_default, { players: transformedData, title });
+  return /* @__PURE__ */ jsx288(display_SixersThunder_default, {
+    players: transformedData,
+    title,
+  });
 };
 var SixersThunder2 = () => {
   return /* @__PURE__ */ jsx288(Top5Players4, {});
@@ -29777,7 +30049,9 @@ var PlayersDisplayCNSW = ({ players, sponsors, title }) => {
       }),
       /* @__PURE__ */ jsx292("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx292(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx292(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -29977,7 +30251,9 @@ var PlayersDisplayCNSWPrivate = ({ players, sponsors, title }) => {
       }),
       /* @__PURE__ */ jsx296("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx296(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx296(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -30158,7 +30434,9 @@ var PlayersDisplayMudgeeraba = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx299("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx299(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx299(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -30475,7 +30753,9 @@ var PlayersDisplayBroadcastPro = ({ players, sponsors }) => {
       /* @__PURE__ */ jsx301("div", {
         className: "flex-shrink-0",
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx301(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx301(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -30792,7 +31072,9 @@ var PlayersDisplayBroadcastProRounded = ({ players, sponsors }) => {
       /* @__PURE__ */ jsx303("div", {
         className: "flex-shrink-0",
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx303(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx303(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -30892,14 +31174,20 @@ var ScorelineLeaderRow = ({
               className: "leader-mark",
               "data-has-crest": logoUrl ? "true" : "false",
               children: [
-                /* @__PURE__ */ jsx305("span", { className: "mark-fallback", "aria-hidden": true }),
+                /* @__PURE__ */ jsx305("span", {
+                  className: "mark-fallback",
+                  "aria-hidden": true,
+                }),
                 logoUrl ? /* @__PURE__ */ jsx305(Img16, { src: logoUrl, alt: "" }) : null,
               ],
             }),
             /* @__PURE__ */ jsxs145("div", {
               className: "leader-copy",
               children: [
-                /* @__PURE__ */ jsx305("p", { className: "leader-name", children: name }),
+                /* @__PURE__ */ jsx305("p", {
+                  className: "leader-name",
+                  children: name,
+                }),
                 /* @__PURE__ */ jsxs145("div", {
                   className: "leader-team-block",
                   children: [
@@ -30907,7 +31195,10 @@ var ScorelineLeaderRow = ({
                       className: "leader-team-label",
                       children: "Played for",
                     }),
-                    /* @__PURE__ */ jsx305("p", { className: "leader-team", children: team }),
+                    /* @__PURE__ */ jsx305("p", {
+                      className: "leader-team",
+                      children: team,
+                    }),
                   ],
                 }),
               ],
@@ -31173,7 +31464,10 @@ var NightSessionLeaderRow = ({
               className: "leader-mark__surface",
               "data-has-crest": logoUrl ? "true" : "false",
               children: [
-                /* @__PURE__ */ jsx309("span", { className: "mark-fallback", "aria-hidden": true }),
+                /* @__PURE__ */ jsx309("span", {
+                  className: "mark-fallback",
+                  "aria-hidden": true,
+                }),
                 logoUrl ? /* @__PURE__ */ jsx309(Img17, { src: logoUrl, alt: "" }) : null,
               ],
             }),
@@ -31185,8 +31479,14 @@ var NightSessionLeaderRow = ({
             animationDelay: enterTiming.innerDelay(animationDelay, "team"),
             exitFrame: rowExitFrame,
             children: [
-              /* @__PURE__ */ jsx309("p", { className: "leader-name", children: name }),
-              /* @__PURE__ */ jsx309("p", { className: "leader-team", children: team }),
+              /* @__PURE__ */ jsx309("p", {
+                className: "leader-name",
+                children: name,
+              }),
+              /* @__PURE__ */ jsx309("p", {
+                className: "leader-team",
+                children: team,
+              }),
             ],
           }),
           isBatter(player)
@@ -31203,7 +31503,9 @@ var NightSessionLeaderRow = ({
                     className: "leader-balls",
                     children: [
                       "(",
-                      /* @__PURE__ */ jsx309("span", { children: player.balls }),
+                      /* @__PURE__ */ jsx309("span", {
+                        children: player.balls,
+                      }),
                       ")",
                     ],
                   }),
@@ -31225,7 +31527,9 @@ var NightSessionLeaderRow = ({
                     className: "leader-overs",
                     children: [
                       "(",
-                      /* @__PURE__ */ jsx309("span", { children: player.overs }),
+                      /* @__PURE__ */ jsx309("span", {
+                        children: player.overs,
+                      }),
                       ")",
                     ],
                   }),
@@ -32474,7 +32778,11 @@ var ResultsDisplayBasic = ({ results: results3, resultsPerScreen, screenIndex })
                 height: `${rowHeight}px`,
                 marginBottom: index === 0 ? "10px" : 0,
               },
-              children: /* @__PURE__ */ jsx328(row_Basic_default2, { match, index, rowHeight }),
+              children: /* @__PURE__ */ jsx328(row_Basic_default2, {
+                match,
+                index,
+                rowHeight,
+              }),
             },
             match.gameID,
           ),
@@ -32482,7 +32790,9 @@ var ResultsDisplayBasic = ({ results: results3, resultsPerScreen, screenIndex })
       }),
       /* @__PURE__ */ jsx328("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx328(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx328(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -33159,7 +33469,9 @@ var ResultsDisplayBrickWork = ({ results: results3, resultsPerScreen, screenInde
       }),
       /* @__PURE__ */ jsx336("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx336(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx336(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -33586,7 +33898,9 @@ var ResultsDisplaySixersThunder = ({ results: results3, resultsPerScreen, screen
       }),
       /* @__PURE__ */ jsx343("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx343(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx343(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -34084,7 +34398,9 @@ var ResultsDisplayClassic = ({ results: results3, resultsPerScreen, screenIndex 
       }),
       /* @__PURE__ */ jsx350("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx350(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx350(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -34352,7 +34668,9 @@ var ResultsDisplayClassicTwoColumn = ({ results: results3, resultsPerScreen, scr
       }),
       /* @__PURE__ */ jsx355("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx355(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx355(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -34871,7 +35189,11 @@ var ResultsDisplayCNSW = ({ results: results3, resultsPerScreen, screenIndex }) 
               style: {
                 marginBottom: index === 0 ? "10px" : 0,
               },
-              children: /* @__PURE__ */ jsx362(row_CNSW_default2, { match, index, rowHeight }),
+              children: /* @__PURE__ */ jsx362(row_CNSW_default2, {
+                match,
+                index,
+                rowHeight,
+              }),
             },
             match.gameID,
           ),
@@ -34879,7 +35201,9 @@ var ResultsDisplayCNSW = ({ results: results3, resultsPerScreen, screenIndex }) 
       }),
       /* @__PURE__ */ jsx362("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx362(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx362(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -35193,7 +35517,9 @@ var ResultsDisplayCNSWPrivate = ({ results: results3, resultsPerScreen, screenIn
       }),
       /* @__PURE__ */ jsx367("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx367(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx367(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -35295,7 +35621,9 @@ var MudgeerabaSingleTeamHeader = ({ team, teamLogo, delay, outerContainer }) => 
             animation: { ...TextAnimations.copyIn, delay: delay + 15 },
             variant: "onContainerCopy",
             className: "truncate",
-            style: { fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family },
+            style: {
+              fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family,
+            },
             children: team.name,
           }),
         }),
@@ -35336,7 +35664,9 @@ var MudgeerabaSingleTeamHeader = ({ team, teamLogo, delay, outerContainer }) => 
                 animation: { ...TextAnimations.copyIn, delay: delay + 25 },
                 variant: "onContainerCopyNoBg",
                 className: "text-3xl font-bold whitespace-nowrap",
-                style: { fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family },
+                style: {
+                  fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family,
+                },
                 children: scoreDisplay,
               }),
             }),
@@ -35432,7 +35762,11 @@ var PlayerStatsSingleTeamOnlyMudgeeraba = ({
         className: "flex w-full relative",
         children: [
           showBatting &&
-            /* @__PURE__ */ jsx370(StatsColumn, { players: batters, isBatting: true, delay }),
+            /* @__PURE__ */ jsx370(StatsColumn, {
+              players: batters,
+              isBatting: true,
+              delay,
+            }),
           showBowling &&
             /* @__PURE__ */ jsx370(StatsColumn, {
               players: bowlers,
@@ -35471,7 +35805,9 @@ var MudgeerabaStatusFooter = ({ result, delay, outerContainer }) => {
         animation: { ...TextAnimations.copyIn, delay: delay + 10 },
         variant: "onContainerCopyNoBg",
         className: "text-2xl font-bold text-center break-words",
-        style: { fontFamily: (_a = fontClasses.title) == null ? void 0 : _a.family },
+        style: {
+          fontFamily: (_a = fontClasses.title) == null ? void 0 : _a.family,
+        },
         children: resultText,
       }),
     }),
@@ -35631,7 +35967,11 @@ var PlayerStatsSingleTeamOnlyMudgeerabaClubOnly = ({
       className: "flex w-full h-full relative flex-col gap-4",
       children: [
         showBatting &&
-          /* @__PURE__ */ jsx373(StatsRow, { players: batters, isBatting: true, delay }),
+          /* @__PURE__ */ jsx373(StatsRow, {
+            players: batters,
+            isBatting: true,
+            delay,
+          }),
         showBowling &&
           /* @__PURE__ */ jsx373(StatsRow, {
             players: bowlers,
@@ -35743,7 +36083,12 @@ var MatchRowMudgeeraba = ({ match, index, rowHeight }) => {
       animationDelay: delay,
       exitAnimation: containerAnimation.containerOut,
       exitFrame: animationOutFrame,
-      children: /* @__PURE__ */ jsx375(Card, { match, index, rowHeight, delay }),
+      children: /* @__PURE__ */ jsx375(Card, {
+        match,
+        index,
+        rowHeight,
+        delay,
+      }),
     }),
   });
 };
@@ -35785,7 +36130,9 @@ var ResultsDisplayMudgeeraba = ({ results: results3, resultsPerScreen, screenInd
       }),
       /* @__PURE__ */ jsx376("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx376(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx376(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -35937,7 +36284,9 @@ var ResultsDisplayBroadcastPro = ({ results: results3, resultsPerScreen, screenI
       /* @__PURE__ */ jsx380("div", {
         className: "flex-shrink-0",
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx380(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx380(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -36102,7 +36451,9 @@ var ResultsDisplayBroadcastProRounded = ({ results: results3, resultsPerScreen, 
       /* @__PURE__ */ jsx384("div", {
         className: "flex-shrink-0",
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx384(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx384(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -36363,7 +36714,10 @@ var ScorelineTeamBand = ({
         : /* @__PURE__ */ jsxs196("div", {
             className: "team-mark",
             children: [
-              /* @__PURE__ */ jsx387("span", { className: "mark-fallback", "aria-hidden": true }),
+              /* @__PURE__ */ jsx387("span", {
+                className: "mark-fallback",
+                "aria-hidden": true,
+              }),
               hasCrest ? /* @__PURE__ */ jsx387(Img18, { src: logoUrl, alt: "" }) : null,
             ],
           }),
@@ -36380,7 +36734,10 @@ var ScorelineTeamBand = ({
                     children: scores.prior,
                   })
                 : null,
-              /* @__PURE__ */ jsx387("span", { className: "score", children: scores.current }),
+              /* @__PURE__ */ jsx387("span", {
+                className: "score",
+                children: scores.current,
+              }),
             ],
           }),
           /* @__PURE__ */ jsx387("span", {
@@ -36399,12 +36756,18 @@ var ScorelineTeamBand = ({
   const identity = /* @__PURE__ */ jsxs196("div", {
     className: "team-identity",
     children: [
-      /* @__PURE__ */ jsx387("h2", { className: "team-name", children: team.name }),
+      /* @__PURE__ */ jsx387("h2", {
+        className: "team-name",
+        children: team.name,
+      }),
       showTeamRole
         ? /* @__PURE__ */ jsxs196("span", {
             className: "team-role",
             children: [
-              /* @__PURE__ */ jsx387("span", { className: "club-role", children: "Our Team" }),
+              /* @__PURE__ */ jsx387("span", {
+                className: "club-role",
+                children: "Our Team",
+              }),
               /* @__PURE__ */ jsx387("span", {
                 className: "opposition-role",
                 children: "Opposition",
@@ -36464,7 +36827,10 @@ var ScorelineBattingRow = ({ row, rank }) => {
     className: "performance-row",
     "data-rank": rank,
     children: [
-      /* @__PURE__ */ jsx387("span", { className: "performance-player", children: row.player }),
+      /* @__PURE__ */ jsx387("span", {
+        className: "performance-player",
+        children: row.player,
+      }),
       /* @__PURE__ */ jsxs196("span", {
         className: "performance-figure",
         children: [
@@ -36494,7 +36860,10 @@ var ScorelineBowlingRow = ({ row, rank }) => {
     className: "performance-row",
     "data-rank": rank,
     children: [
-      /* @__PURE__ */ jsx387("span", { className: "performance-player", children: row.player }),
+      /* @__PURE__ */ jsx387("span", {
+        className: "performance-player",
+        children: row.player,
+      }),
       /* @__PURE__ */ jsxs196("span", {
         className: "performance-figure",
         children: [
@@ -36525,7 +36894,10 @@ var ScorelinePerformancePanels = ({
     "data-state": hasBatting ? "filled" : "empty",
     children: [
       showPerformanceHeadings
-        ? /* @__PURE__ */ jsx387("h3", { className: "performance-heading", children: "Batting" })
+        ? /* @__PURE__ */ jsx387("h3", {
+            className: "performance-heading",
+            children: "Batting",
+          })
         : null,
       battingRows.map((row, index) =>
         /* @__PURE__ */ jsx387(
@@ -36544,7 +36916,10 @@ var ScorelinePerformancePanels = ({
     "data-state": hasBowling ? "filled" : "empty",
     children: [
       showPerformanceHeadings
-        ? /* @__PURE__ */ jsx387("h3", { className: "performance-heading", children: "Bowling" })
+        ? /* @__PURE__ */ jsx387("h3", {
+            className: "performance-heading",
+            children: "Bowling",
+          })
         : null,
       bowlingRows.map((row, index) =>
         /* @__PURE__ */ jsx387(
@@ -36575,11 +36950,17 @@ var ScorelineMatchContext = ({ type, round, ground }) => {
         className: "context-left",
         children: [
           /* @__PURE__ */ jsx387("span", { children: type }),
-          /* @__PURE__ */ jsx387("span", { className: "context-separator", "aria-hidden": true }),
+          /* @__PURE__ */ jsx387("span", {
+            className: "context-separator",
+            "aria-hidden": true,
+          }),
           /* @__PURE__ */ jsx387("span", { children: round }),
         ],
       }),
-      /* @__PURE__ */ jsx387("p", { className: "context-venue", children: venue }),
+      /* @__PURE__ */ jsx387("p", {
+        className: "context-venue",
+        children: venue,
+      }),
     ],
   });
 };
@@ -36839,7 +37220,11 @@ var ResultsDisplayScoreline = ({ results: results3, resultsPerScreen, screenInde
               {
                 children: [
                   index > 0 ? /* @__PURE__ */ jsx391(ScorelineMatchSeparator, {}) : null,
-                  /* @__PURE__ */ jsx391(row_Scoreline_default2, { match, index, rowHeight: 0 }),
+                  /* @__PURE__ */ jsx391(row_Scoreline_default2, {
+                    match,
+                    index,
+                    rowHeight: 0,
+                  }),
                 ],
               },
               match.gameID,
@@ -36962,7 +37347,10 @@ var NightSessionTeamBand = ({
               }),
           /* @__PURE__ */ jsx393("div", {
             className: "team-identity",
-            children: /* @__PURE__ */ jsx393("h2", { className: "team-name", children: team.name }),
+            children: /* @__PURE__ */ jsx393("h2", {
+              className: "team-name",
+              children: team.name,
+            }),
           }),
           /* @__PURE__ */ jsxs199("p", {
             className: "team-score",
@@ -36977,7 +37365,10 @@ var NightSessionTeamBand = ({
                         children: scores.prior,
                       })
                     : null,
-                  /* @__PURE__ */ jsx393("span", { className: "score", children: scores.current }),
+                  /* @__PURE__ */ jsx393("span", {
+                    className: "score",
+                    children: scores.current,
+                  }),
                 ],
               }),
               /* @__PURE__ */ jsx393("span", {
@@ -36985,7 +37376,12 @@ var NightSessionTeamBand = ({
                 "data-empty": oversValue ? "false" : "true",
                 children: oversValue
                   ? /* @__PURE__ */ jsxs199(Fragment18, {
-                      children: [/* @__PURE__ */ jsx393("span", { children: oversValue }), " ov"],
+                      children: [
+                        /* @__PURE__ */ jsx393("span", {
+                          children: oversValue,
+                        }),
+                        " ov",
+                      ],
                     })
                   : null,
               }),
@@ -37118,7 +37514,10 @@ var NightSessionResultsMatchContent = ({
           side: "home",
           bandLogoBackground,
         }),
-        /* @__PURE__ */ jsx395("div", { className: "comparison-band__spine", "aria-hidden": true }),
+        /* @__PURE__ */ jsx395("div", {
+          className: "comparison-band__spine",
+          "aria-hidden": true,
+        }),
         /* @__PURE__ */ jsx395(NightSessionTeamBand, {
           team: match.awayTeam,
           matchType: match.type,
@@ -37136,7 +37535,10 @@ var NightSessionResultsMatchContent = ({
   const resultBridge = /* @__PURE__ */ jsxs200("div", {
     className: "result-bridge outcome-bridge",
     children: [
-      /* @__PURE__ */ jsx395("div", { className: "outcome-bridge__rule", "aria-hidden": true }),
+      /* @__PURE__ */ jsx395("div", {
+        className: "outcome-bridge__rule",
+        "aria-hidden": true,
+      }),
       /* @__PURE__ */ jsx395("p", {
         className: "result-statement",
         "data-length": resultLength,
@@ -37148,7 +37550,10 @@ var NightSessionResultsMatchContent = ({
     className: "performance-panel",
     "data-state": hasBatting ? "filled" : "empty",
     children: [
-      /* @__PURE__ */ jsx395("h3", { className: "performance-heading", children: "Batting" }),
+      /* @__PURE__ */ jsx395("h3", {
+        className: "performance-heading",
+        children: "Batting",
+      }),
       battingRows.map((row, index) =>
         /* @__PURE__ */ jsx395(
           ScorelineBattingRow,
@@ -37165,7 +37570,10 @@ var NightSessionResultsMatchContent = ({
     className: "performance-panel",
     "data-state": hasBowling ? "filled" : "empty",
     children: [
-      /* @__PURE__ */ jsx395("h3", { className: "performance-heading", children: "Bowling" }),
+      /* @__PURE__ */ jsx395("h3", {
+        className: "performance-heading",
+        children: "Bowling",
+      }),
       bowlingRows.map((row, index) =>
         /* @__PURE__ */ jsx395(
           ScorelineBowlingRow,
@@ -37192,11 +37600,17 @@ var NightSessionResultsMatchContent = ({
         className: "context-left",
         children: [
           /* @__PURE__ */ jsx395("span", { children: match.type }),
-          /* @__PURE__ */ jsx395("span", { className: "context-separator", "aria-hidden": true }),
+          /* @__PURE__ */ jsx395("span", {
+            className: "context-separator",
+            "aria-hidden": true,
+          }),
           /* @__PURE__ */ jsx395("span", { children: match.round }),
         ],
       }),
-      /* @__PURE__ */ jsx395("p", { className: "context-venue", children: venue }),
+      /* @__PURE__ */ jsx395("p", {
+        className: "context-venue",
+        children: venue,
+      }),
     ],
   });
   return /* @__PURE__ */ jsxs200("section", {
@@ -37823,7 +38237,11 @@ var TeamStats10 = ({
     className: `flex-1 px-8 py-4 flex flex-col ${className}`,
     children: [
       showBatting &&
-        /* @__PURE__ */ jsx403(StatSection10, { players: batters, isBatting: true, delay }),
+        /* @__PURE__ */ jsx403(StatSection10, {
+          players: batters,
+          isBatting: true,
+          delay,
+        }),
       showBowling &&
         /* @__PURE__ */ jsx403(StatSection10, {
           players: bowlers,
@@ -38158,7 +38576,11 @@ var BasicResultSingleCardShell = ({ topMeta, bottomMeta, delay = 0, children }) 
   return /* @__PURE__ */ jsxs207("div", {
     className: "w-full min-w-0 shrink-0 overflow-hidden rounded-lg",
     children: [
-      /* @__PURE__ */ jsx410(BasicDualMetaBand, { bandRadius: "top", values: topMeta, delay }),
+      /* @__PURE__ */ jsx410(BasicDualMetaBand, {
+        bandRadius: "top",
+        values: topMeta,
+        delay,
+      }),
       /* @__PURE__ */ jsx410(AnimatedContainer, {
         type: "full",
         className: "flex w-full min-w-0 shrink-0 flex-col gap-4 overflow-hidden px-2 py-6",
@@ -39334,7 +39756,9 @@ var ClassicSingleResultTwoColumns = ({ match }) => {
         className: "w-full flex flex-col justify-center ",
         style: { minHeight: `${heights.asset}px` },
         children: isAccountClub
-          ? /* @__PURE__ */ jsx431(card_classic_two_columns_ClubOnly_default, { match })
+          ? /* @__PURE__ */ jsx431(card_classic_two_columns_ClubOnly_default, {
+              match,
+            })
           : /* @__PURE__ */ jsx431(card_classic_two_columns_default, { match }),
       }),
       /* @__PURE__ */ jsx431("div", {
@@ -39367,7 +39791,9 @@ var ResultSingleClassicTwoColumns = () => {
   const displayDurationPerMatch = calculateDisplayDurationPerMatch(timings, frameOptions);
   const matchResults = castToMatchResults2(resultData);
   const sequences = matchResults.map((match) => ({
-    content: /* @__PURE__ */ jsx432(display_classic_two_columns_default, { match }),
+    content: /* @__PURE__ */ jsx432(display_classic_two_columns_default, {
+      match,
+    }),
     durationInFrames: displayDurationPerMatch,
   }));
   return /* @__PURE__ */ jsx432(TransitionSeriesWrapper, {
@@ -40206,7 +40632,9 @@ var MudgeerabaSingleTeamHeader2 = ({ team, teamLogo, delay, outerContainer }) =>
             animation: { ...TextAnimations.copyIn, delay: delay + 15 },
             variant: "onContainerCopy",
             className: "truncate",
-            style: { fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family },
+            style: {
+              fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family,
+            },
             children: team.name,
           }),
         }),
@@ -40248,7 +40676,9 @@ var MudgeerabaSingleTeamHeader2 = ({ team, teamLogo, delay, outerContainer }) =>
                 animation: { ...TextAnimations.copyIn, delay: delay + 25 },
                 variant: "onContainerCopyNoBg",
                 className: "text-3xl font-bold whitespace-nowrap",
-                style: { fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family },
+                style: {
+                  fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family,
+                },
                 children: scoreDisplay,
               }),
             }),
@@ -40614,7 +41044,9 @@ var ResultSingleBroadcastPro = () => {
     content: /* @__PURE__ */ jsx453("div", {
       className: "h-full w-full",
       style: { height: `${compositionHeight}px` },
-      children: /* @__PURE__ */ jsx453(display_BroadcastPro_default4, { match }),
+      children: /* @__PURE__ */ jsx453(display_BroadcastPro_default4, {
+        match,
+      }),
     }),
     durationInFrames: displayDurationPerMatch,
   }));
@@ -40717,7 +41149,9 @@ var ResultSingleBroadcastProRounded = () => {
     content: /* @__PURE__ */ jsx456("div", {
       className: "h-full w-full",
       style: { height: `${compositionHeight}px` },
-      children: /* @__PURE__ */ jsx456(display_BroadcastProRounded_default4, { match }),
+      children: /* @__PURE__ */ jsx456(display_BroadcastProRounded_default4, {
+        match,
+      }),
     }),
     durationInFrames: displayDurationPerMatch,
   }));
@@ -41139,7 +41573,10 @@ var NightSessionResultSingleContent = ({
                     }),
                   })
                 : null,
-              /* @__PURE__ */ jsx461("p", { className: "context-venue", children: venue }),
+              /* @__PURE__ */ jsx461("p", {
+                className: "context-venue",
+                children: venue,
+              }),
             ],
           }),
         ],
@@ -41204,7 +41641,9 @@ var ResultSingleNightSession = () => {
     content: /* @__PURE__ */ jsx463("div", {
       className: "h-full w-full",
       style: { height: compositionHeight },
-      children: /* @__PURE__ */ jsx463(display_NightSession_default4, { match }),
+      children: /* @__PURE__ */ jsx463(display_NightSession_default4, {
+        match,
+      }),
     }),
     durationInFrames: displayDurationPerMatch,
   }));
@@ -41493,7 +41932,10 @@ var TwoMetaValuesNoWrapper = ({ values }) => {
     backgroundColor: "none",
     animation: animations.container.main.itemContainer.containerIn,
     animationDelay: DEFAULT_METADATA_ANIMATION_DELAY,
-    children: /* @__PURE__ */ jsx468(TwoMetaValuesValues, { values, variant: "onContainerTitle" }),
+    children: /* @__PURE__ */ jsx468(TwoMetaValuesValues, {
+      values,
+      variant: "onContainerTitle",
+    }),
   });
 };
 var TwoMetaValuesValues = ({ values, variant = DEFAULT_METADATA_VARIANT }) => {
@@ -41648,7 +42090,9 @@ var NoRosterData = () => {
       alignItems: "center",
       color: "white",
     },
-    children: /* @__PURE__ */ jsx471("h1", { children: "No Roster Data Available" }),
+    children: /* @__PURE__ */ jsx471("h1", {
+      children: "No Roster Data Available",
+    }),
   });
 };
 var no_data_default6 = NoRosterData;
@@ -41813,7 +42257,9 @@ var CricketRosterWithTransitions2 = () => {
         {
           durationInFrames: calculateRosterDuration(timings),
           className: "flex flex-col justify-center",
-          children: /* @__PURE__ */ jsx475(display_sixers_thunder_default, { roster: rosterItem }),
+          children: /* @__PURE__ */ jsx475(display_sixers_thunder_default, {
+            roster: rosterItem,
+          }),
         },
         i,
       ),
@@ -41907,7 +42353,9 @@ var CricketRosterWithTransitions3 = () => {
         {
           durationInFrames: calculateRosterDuration(timings),
           className: "flex flex-col justify-center",
-          children: /* @__PURE__ */ jsx477(display_classic_default3, { roster: rosterItem }),
+          children: /* @__PURE__ */ jsx477(display_classic_default3, {
+            roster: rosterItem,
+          }),
         },
         i,
       ),
@@ -42086,7 +42534,9 @@ var RosterDisplayMudgeeraba = ({ roster }) => {
                     logoSize: ACCOUNT_TEAM_LOGO_SIZE,
                     variant: "onContainerCopyNoBg",
                   }),
-                  /* @__PURE__ */ jsx480(VS, { variant: "onContainerCopyNoBg" }),
+                  /* @__PURE__ */ jsx480(VS, {
+                    variant: "onContainerCopyNoBg",
+                  }),
                   /* @__PURE__ */ jsx480(LargeTeamHeader2, {
                     roster,
                     logoSize: AGAINST_TEAM_LOGO_SIZE,
@@ -42143,7 +42593,9 @@ var CricketRosterWithTransitionsMudgeeraba = () => {
           durationInFrames: calculateRosterDuration(timings),
           className: "flex flex-col justify-center",
           children: [
-            /* @__PURE__ */ jsx481(display_Mudgeeraba_default5, { roster: rosterItem }),
+            /* @__PURE__ */ jsx481(display_Mudgeeraba_default5, {
+              roster: rosterItem,
+            }),
             /* @__PURE__ */ jsx481(sponsors_default, { roster: rosterItem }),
           ],
         },
@@ -42322,7 +42774,9 @@ var RosterDisplayBrickWork = ({ roster }) => {
               /* @__PURE__ */ jsx485("div", {
                 className: "min-w-0",
                 style: { flex: "6 0 0" },
-                children: /* @__PURE__ */ jsx485(playerList_brickWork_default, { roster }),
+                children: /* @__PURE__ */ jsx485(playerList_brickWork_default, {
+                  roster,
+                }),
               }),
               /* @__PURE__ */ jsxs257("div", {
                 className: "flex flex-col gap-2 justify-center min-w-0",
@@ -42393,7 +42847,9 @@ var CricketRosterBrickWork = () => {
           durationInFrames: calculateRosterDuration(timings),
           className: "flex flex-col justify-center",
           children: [
-            /* @__PURE__ */ jsx486(display_BrickWork_default4, { roster: rosterItem }),
+            /* @__PURE__ */ jsx486(display_BrickWork_default4, {
+              roster: rosterItem,
+            }),
             /* @__PURE__ */ jsx486(sponsors_default, { roster: rosterItem }),
           ],
         },
@@ -42784,11 +43240,15 @@ var CricketRosterBroadcastPro = () => {
           className: "flex flex-col",
           style: { height: `${compositionHeight}px` },
           children: [
-            /* @__PURE__ */ jsx490(display_BroadcastPro_default5, { roster: rosterItem }),
+            /* @__PURE__ */ jsx490(display_BroadcastPro_default5, {
+              roster: rosterItem,
+            }),
             /* @__PURE__ */ jsx490("div", {
               className: "flex shrink-0 flex-col justify-center",
               style: { height: `${heights.footer}px` },
-              children: /* @__PURE__ */ jsx490(sponsors_default, { roster: rosterItem }),
+              children: /* @__PURE__ */ jsx490(sponsors_default, {
+                roster: rosterItem,
+              }),
             }),
           ],
         },
@@ -43190,11 +43650,15 @@ var CricketRosterBroadcastProRounded = () => {
           className: "flex flex-col",
           style: { height: `${compositionHeight}px` },
           children: [
-            /* @__PURE__ */ jsx494(display_BroadcastProRounded_default5, { roster: rosterItem }),
+            /* @__PURE__ */ jsx494(display_BroadcastProRounded_default5, {
+              roster: rosterItem,
+            }),
             /* @__PURE__ */ jsx494("div", {
               className: "flex shrink-0 flex-col justify-center",
               style: { height: `${heights.footer}px` },
-              children: /* @__PURE__ */ jsx494(sponsors_default, { roster: rosterItem }),
+              children: /* @__PURE__ */ jsx494(sponsors_default, {
+                roster: rosterItem,
+              }),
             }),
           ],
         },
@@ -43236,8 +43700,15 @@ var ScorelineRosterRow = ({ index, name, badges }) =>
       /* @__PURE__ */ jsxs267("div", {
         className: "roster-row",
         children: [
-          /* @__PURE__ */ jsx495("span", { className: "roster-index", children: index }),
-          /* @__PURE__ */ jsx495("p", { className: "roster-player", title: name, children: name }),
+          /* @__PURE__ */ jsx495("span", {
+            className: "roster-index",
+            children: index,
+          }),
+          /* @__PURE__ */ jsx495("p", {
+            className: "roster-player",
+            title: name,
+            children: name,
+          }),
           /* @__PURE__ */ jsx495("div", {
             className: "roster-badges",
             hidden: badges.length === 0,
@@ -43260,9 +43731,18 @@ var ScorelineRosterEmptyRow = ({ message }) =>
         className: "roster-row",
         "data-empty-roster": "true",
         children: [
-          /* @__PURE__ */ jsx495("span", { className: "roster-index", hidden: true }),
-          /* @__PURE__ */ jsx495("p", { className: "roster-player", children: message }),
-          /* @__PURE__ */ jsx495("div", { className: "roster-badges", hidden: true }),
+          /* @__PURE__ */ jsx495("span", {
+            className: "roster-index",
+            hidden: true,
+          }),
+          /* @__PURE__ */ jsx495("p", {
+            className: "roster-player",
+            children: message,
+          }),
+          /* @__PURE__ */ jsx495("div", {
+            className: "roster-badges",
+            hidden: true,
+          }),
         ],
       }),
       /* @__PURE__ */ jsx495("div", {
@@ -43325,7 +43805,9 @@ var ScorelineRosterContent = ({ roster, availableHeight }) => {
               "data-density": lineup.kind === "players" ? lineup.density : void 0,
               children:
                 lineup.kind === "empty"
-                  ? /* @__PURE__ */ jsx496(ScorelineRosterEmptyRow, { message: lineup.message })
+                  ? /* @__PURE__ */ jsx496(ScorelineRosterEmptyRow, {
+                      message: lineup.message,
+                    })
                   : lineup.rows.map((row) =>
                       /* @__PURE__ */ jsx496(
                         ScorelineRosterRow,
@@ -43426,7 +43908,9 @@ var CricketRosterScoreline = () => {
         Series10.Sequence,
         {
           durationInFrames: calculateRosterDuration(timings),
-          children: /* @__PURE__ */ jsx498(display_Scoreline_default5, { roster: rosterItem }),
+          children: /* @__PURE__ */ jsx498(display_Scoreline_default5, {
+            roster: rosterItem,
+          }),
         },
         i,
       ),
@@ -43531,7 +44015,10 @@ var NightSessionRosterTeamBlock = ({ side, teamName, logoUrl, isClubTeam }) => {
       /* @__PURE__ */ jsxs271("div", {
         className: "roster-team-mark roster-cell roster-team-mark--hero team-mark",
         children: [
-          /* @__PURE__ */ jsx500("span", { className: "mark-fallback", "aria-hidden": true }),
+          /* @__PURE__ */ jsx500("span", {
+            className: "mark-fallback",
+            "aria-hidden": true,
+          }),
           hasCrest ? /* @__PURE__ */ jsx500(Img20, { src: logoUrl, alt: "" }) : null,
         ],
       }),
@@ -43703,7 +44190,9 @@ var CricketRosterNightSession = () => {
         Series11.Sequence,
         {
           durationInFrames: calculateRosterDuration(timings),
-          children: /* @__PURE__ */ jsx502(display_NightSession_default5, { roster: rosterItem }),
+          children: /* @__PURE__ */ jsx502(display_NightSession_default5, {
+            roster: rosterItem,
+          }),
         },
         i,
       ),
@@ -44025,7 +44514,11 @@ var PerformancesDisplayBasic = ({
           children: /* @__PURE__ */ jsxs275("div", {
             className: "flex w-full shrink-0 flex-col overflow-hidden rounded-lg",
             children: [
-              /* @__PURE__ */ jsx506(BasicStrongBand, { label: title, radius: "top", delay: 0 }),
+              /* @__PURE__ */ jsx506(BasicStrongBand, {
+                label: title,
+                radius: "top",
+                delay: 0,
+              }),
               /* @__PURE__ */ jsx506(AnimatedContainer, {
                 type: "full",
                 className: "flex w-full shrink-0 flex-col p-2",
@@ -44249,7 +44742,9 @@ var PerformancesList = () => {
       }),
       /* @__PURE__ */ jsx507("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx507(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx507(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -44380,7 +44875,10 @@ var PerformanceRowBrickWork = ({ performance, index, rowHeight }) => {
       exitFrame: animationOutFrame,
       children: [
         isFeaturedRow(index) &&
-          /* @__PURE__ */ jsx509(DiagonalEnergyAccent, { edge: "trailing", shape: "diagonalBand" }),
+          /* @__PURE__ */ jsx509(DiagonalEnergyAccent, {
+            edge: "trailing",
+            shape: "diagonalBand",
+          }),
         /* @__PURE__ */ jsx509("div", {
           className: "relative z-10",
           children: /* @__PURE__ */ jsx509(StandardPerformanceRowBrickWork_default, {
@@ -44533,7 +45031,9 @@ var PerformancesListBrickWork = () => {
       }),
       /* @__PURE__ */ jsx511("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx511(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx511(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -44778,7 +45278,9 @@ var PerformancesListClassic = () => {
       }),
       /* @__PURE__ */ jsx515("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx515(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx515(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -45264,7 +45766,9 @@ var PerformancesListCNSW = () => {
       }),
       /* @__PURE__ */ jsx523("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx523(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx523(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -45510,7 +46014,9 @@ var PerformancesListCNSWPrivate = () => {
       }),
       /* @__PURE__ */ jsx527("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx527(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx527(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -45760,7 +46266,9 @@ var PerformancesListSixersThunder = () => {
       }),
       /* @__PURE__ */ jsx531("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx531(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx531(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -46002,7 +46510,9 @@ var PerformancesListMudgeeraba = () => {
       }),
       /* @__PURE__ */ jsx534("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx534(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx534(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -46267,7 +46777,9 @@ var PerformancesListBroadcastPro = () => {
       /* @__PURE__ */ jsx536("div", {
         className: "flex-shrink-0",
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx536(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx536(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -46532,7 +47044,9 @@ var PerformancesListBroadcastProRounded = () => {
       /* @__PURE__ */ jsx538("div", {
         className: "flex-shrink-0",
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx538(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx538(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -47657,7 +48171,9 @@ var TeamOfTheWeekDisplayBasic = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx554("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx554(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx554(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -47720,7 +48236,10 @@ var TeamOfTheWeekList = () => {
     return /* @__PURE__ */ jsx556(NoDataPlaceholder, {});
   }
   const players = castToTeamOfTheWeekPlayers(teamOfTheWeekData);
-  return /* @__PURE__ */ jsx556(display_Basic_default5, { players, sponsors: sponsors.primary });
+  return /* @__PURE__ */ jsx556(display_Basic_default5, {
+    players,
+    sponsors: sponsors.primary,
+  });
 };
 var Basic7 = () => {
   return /* @__PURE__ */ jsx556(TeamOfTheWeekList, {});
@@ -47918,7 +48437,9 @@ var TeamOfTheWeekDisplayClassic = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx558("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx558(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx558(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -48139,7 +48660,9 @@ var TeamOfTheWeekDisplayBrickWork = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx561("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx561(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx561(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -48295,7 +48818,9 @@ var TeamOfTheWeekDisplayCNSW = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx565("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx565(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx565(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -48312,7 +48837,10 @@ var TeamOfTheWeekCNSW = () => {
     return /* @__PURE__ */ jsx566(NoDataPlaceholder, {});
   }
   const players = castToTeamOfTheWeekPlayers(teamOfTheWeekData);
-  return /* @__PURE__ */ jsx566(display_CNSW_default4, { players, sponsors: sponsors.primary });
+  return /* @__PURE__ */ jsx566(display_CNSW_default4, {
+    players,
+    sponsors: sponsors.primary,
+  });
 };
 var CNSW8 = () => {
   return /* @__PURE__ */ jsx566(TeamOfTheWeekCNSW, {});
@@ -48431,7 +48959,9 @@ var TeamOfTheWeekDisplayCNSWPrivate = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx568("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx568(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx568(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -48647,7 +49177,9 @@ var TeamOfTheWeekDisplaySixersThunder = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx571("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx571(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx571(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -48855,7 +49387,9 @@ var TeamOfTheWeekDisplayClassicTwoColumn = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx574("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx574(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx574(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -49089,7 +49623,9 @@ var TeamOfTheWeekDisplayMudgeeraba = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx577("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx577(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx577(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -49307,7 +49843,9 @@ var TeamOfTheWeekDisplayBroadcastPro = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx581("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx581(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx581(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -49517,7 +50055,9 @@ var TeamOfTheWeekDisplayBroadcastProRounded = ({ players, sponsors }) => {
       }),
       /* @__PURE__ */ jsx584("div", {
         style: { height: `${heights.footer}px` },
-        children: /* @__PURE__ */ jsx584(SponsorFooter, { sponsors: footerSponsors }),
+        children: /* @__PURE__ */ jsx584(SponsorFooter, {
+          sponsors: footerSponsors,
+        }),
       }),
     ],
   });
@@ -49667,7 +50207,10 @@ var ScorelineTotwRow = ({ player, animation, animationDelay, exitAnimation, exit
             className: "totw-mark",
             "data-has-crest": logoUrl ? "true" : "false",
             children: [
-              /* @__PURE__ */ jsx586("span", { className: "mark-fallback", "aria-hidden": true }),
+              /* @__PURE__ */ jsx586("span", {
+                className: "mark-fallback",
+                "aria-hidden": true,
+              }),
               logoUrl ? /* @__PURE__ */ jsx586(Img24, { src: logoUrl, alt: "" }) : null,
             ],
           }),
@@ -49690,7 +50233,10 @@ var ScorelineTotwRow = ({ player, animation, animationDelay, exitAnimation, exit
                     className: "totw-team-label",
                     children: "Played for",
                   }),
-                  /* @__PURE__ */ jsx586("p", { className: "totw-team", children: teamName }),
+                  /* @__PURE__ */ jsx586("p", {
+                    className: "totw-team",
+                    children: teamName,
+                  }),
                 ],
               }),
             ],
@@ -49916,7 +50462,10 @@ var NightSessionTotwRow = ({
                     title: playerName,
                     children: playerName,
                   }),
-                  /* @__PURE__ */ jsx589("p", { className: "totw-team", children: teamName }),
+                  /* @__PURE__ */ jsx589("p", {
+                    className: "totw-team",
+                    children: teamName,
+                  }),
                 ],
               }),
               /* @__PURE__ */ jsxs328(NightSessionAnimatedCopy, {
@@ -50503,7 +51052,9 @@ var LiteGradeHeaderMudgeeraba = ({ gradeName, delay = 0 }) => {
       animation: { ...copyIn, delay: delay + 5 },
       variant: "onContainerCopy",
       className: "text-center truncate w-full",
-      style: { fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family },
+      style: {
+        fontFamily: (_a = fontClasses.copy) == null ? void 0 : _a.family,
+      },
       children: gradeName,
     }),
   });
@@ -50534,7 +51085,10 @@ var LiteGradeHeaderScoreline = ({ gradeName }) => {
   }
   return /* @__PURE__ */ jsx605("div", {
     className: "match-grade shrink-0",
-    children: /* @__PURE__ */ jsx605("p", { className: "match-grade-name", children: label2 }),
+    children: /* @__PURE__ */ jsx605("p", {
+      className: "match-grade-name",
+      children: label2,
+    }),
   });
 };
 
@@ -50580,8 +51134,12 @@ var MatchSide = ({ align, name, logo, scores, delay, copyIn }) => {
       /* @__PURE__ */ jsx606("div", {
         className: `flex w-full items-center gap-3 ${isEnd ? "justify-start" : "justify-end"}`,
         children: isEnd
-          ? /* @__PURE__ */ jsxs331(Fragment28, { children: [logoMark, scoreMark] })
-          : /* @__PURE__ */ jsxs331(Fragment28, { children: [scoreMark, logoMark] }),
+          ? /* @__PURE__ */ jsxs331(Fragment28, {
+              children: [logoMark, scoreMark],
+            })
+          : /* @__PURE__ */ jsxs331(Fragment28, {
+              children: [scoreMark, logoMark],
+            }),
       }),
       /* @__PURE__ */ jsx606(ResultTeamName, {
         value: name.toUpperCase(),
@@ -50741,8 +51299,12 @@ var TeamHalf = ({
         className: scoreRowClass,
         children:
           separator === "trailing"
-            ? /* @__PURE__ */ jsxs332(Fragment29, { children: [scoreMark, logoMark] })
-            : /* @__PURE__ */ jsxs332(Fragment29, { children: [logoMark, scoreMark] }),
+            ? /* @__PURE__ */ jsxs332(Fragment29, {
+                children: [scoreMark, logoMark],
+              })
+            : /* @__PURE__ */ jsxs332(Fragment29, {
+                children: [logoMark, scoreMark],
+              }),
       }),
     ],
   });
@@ -51383,7 +51945,10 @@ var ClassicSeparatedResultsLiteProfile = ({ sequence, config }) => {
                   fixtureIndex > 0 && FixtureSeparator
                     ? /* @__PURE__ */ jsx617(FixtureSeparator, { fixtureIndex })
                     : null,
-                  /* @__PURE__ */ jsx617(MatchCard2, { match, index: fixtureIndex }),
+                  /* @__PURE__ */ jsx617(MatchCard2, {
+                    match,
+                    index: fixtureIndex,
+                  }),
                 ],
               },
               match.gameID,
@@ -51429,9 +51994,14 @@ var ClassicTwoColumnResultsLiteProfile = ({ sequence, config }) => {
                 {
                   children: [
                     fixtureIndex > 0 && FixtureSeparator
-                      ? /* @__PURE__ */ jsx618(FixtureSeparator, { fixtureIndex })
+                      ? /* @__PURE__ */ jsx618(FixtureSeparator, {
+                          fixtureIndex,
+                        })
                       : null,
-                    /* @__PURE__ */ jsx618(MatchCard2, { match, index: fixtureIndex }),
+                    /* @__PURE__ */ jsx618(MatchCard2, {
+                      match,
+                      index: fixtureIndex,
+                    }),
                   ],
                 },
                 match.gameID,
@@ -51469,7 +52039,10 @@ var MudgeerabaSeparatedResultsLiteProfile = ({ sequence, config }) => {
                   fixtureIndex > 0 && FixtureSeparator
                     ? /* @__PURE__ */ jsx619(FixtureSeparator, { fixtureIndex })
                     : null,
-                  /* @__PURE__ */ jsx619(MatchCard2, { match, index: fixtureIndex }),
+                  /* @__PURE__ */ jsx619(MatchCard2, {
+                    match,
+                    index: fixtureIndex,
+                  }),
                 ],
               },
               match.gameID,
@@ -51695,7 +52268,10 @@ var LiteMatchCardCNSW = ({ match, teamsBlockHeight, delay, showClubResultStateme
   });
 };
 var LiteMatchCardCNSWClubOnly = (props) =>
-  /* @__PURE__ */ jsx622(LiteMatchCardCNSW, { ...props, showClubResultStatement: true });
+  /* @__PURE__ */ jsx622(LiteMatchCardCNSW, {
+    ...props,
+    showClubResultStatement: true,
+  });
 
 // src/compositions/cricket/resultsLite/layout/LiteMatchRow-CNSW.tsx
 import { jsx as jsx623, jsxs as jsxs343 } from "react/jsx-runtime";
@@ -51976,7 +52552,10 @@ var PlaceholderComposition = () => {
   return /* @__PURE__ */ jsxs347(AbsoluteFill40, {
     className: "bg-black bg-opacity-50 flex flex-col items-center justify-center p-8 text-white",
     children: [
-      /* @__PURE__ */ jsx630("h1", { className: "text-3xl mb-0.5", children: title }),
+      /* @__PURE__ */ jsx630("h1", {
+        className: "text-3xl mb-0.5",
+        children: title,
+      }),
       /* @__PURE__ */ jsxs347("h2", {
         className: "text-2xl mb-4",
         children: [template, " Template"],

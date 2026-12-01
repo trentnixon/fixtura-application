@@ -1,4 +1,4 @@
-import { getProductionCompositionMeta, loadPreviewTemplateComponent } from "./chunk-5AWG3ZKN.mjs";
+import { getProductionCompositionMeta, loadPreviewTemplateComponent } from "./chunk-I2ZQHXZZ.mjs";
 import { ScorelineBundledStyles } from "./chunk-MRLK2PVV.mjs";
 import { NightSessionBundledStyles } from "./chunk-6PUNQAWY.mjs";
 import { TEMPLATE_IDS, isTemplateId } from "./chunk-YK56TEJF.mjs";

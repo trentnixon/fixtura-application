@@ -1219,7 +1219,10 @@ var BroadcastProMainHeader = () => {
     Title: titleBlock,
   };
   if (hideSecondaryLine) {
-    return /* @__PURE__ */ jsx5(VerticalHeaderLogoTitle, { ...headerProps, Name: null });
+    return /* @__PURE__ */ jsx5(VerticalHeaderLogoTitle, {
+      ...headerProps,
+      Name: null,
+    });
   }
   return /* @__PURE__ */ jsx5(VerticalHeaderLogoTitleName, {
     ...headerProps,

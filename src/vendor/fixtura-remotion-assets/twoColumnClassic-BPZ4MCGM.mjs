@@ -363,7 +363,10 @@ var ClassicOutro = ({ doesAccountHaveSponsors }) => {
   const sequences = groups.map((group) => ({
     content: /* @__PURE__ */ jsx2(AbsoluteFill, {
       className: "flex flex-col justify-center items-center",
-      children: /* @__PURE__ */ jsx2(SponsorGrid, { sponsors: group, LogoAnimations }),
+      children: /* @__PURE__ */ jsx2(SponsorGrid, {
+        sponsors: group,
+        LogoAnimations,
+      }),
     }),
     durationInFrames: GRID_SETTINGS.sequenceDurationInFrames,
   }));
@@ -473,7 +476,9 @@ var TwoColumn = ({
             : "none",
         children: RouteToComposition(),
       }),
-      /* @__PURE__ */ jsx4(VerticalProgressTimer, { FRAMES: FPS_MAIN != null ? FPS_MAIN : 0 }),
+      /* @__PURE__ */ jsx4(VerticalProgressTimer, {
+        FRAMES: FPS_MAIN != null ? FPS_MAIN : 0,
+      }),
     ],
   });
   return /* @__PURE__ */ jsx4(AbsoluteFill2, {
@@ -490,7 +495,9 @@ var TwoColumn = ({
         children:
           effectiveHeaderPosition === "left"
             ? /* @__PURE__ */ jsxs(Fragment, { children: [SidePane, MainPane] })
-            : /* @__PURE__ */ jsxs(Fragment, { children: [MainPane, SidePane] }),
+            : /* @__PURE__ */ jsxs(Fragment, {
+                children: [MainPane, SidePane],
+              }),
       }),
     }),
   });
