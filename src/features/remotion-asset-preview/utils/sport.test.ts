@@ -37,6 +37,9 @@ describe("getExampleDatasetPathForSport", () => {
     expect(getExampleDatasetPathForSport("Cricket", "CricketUpcoming")).toBe(
       "/dummyAssetData/Cricket/Cricket_upcoming.json",
     );
+    expect(getExampleDatasetPathForSport("Cricket", "CricketResultsLite")).toBe(
+      "/dummyAssetData/Cricket/Cricket_ResultsLite.json",
+    );
   });
 
   it("falls back to ladder when composition id is unknown", () => {

@@ -145,7 +145,10 @@ function TemplateBuilderContentEditable({ accountId }: { accountId: string }) {
   const organisationContextQ = useAccountOrganisationContext(accountId, { enabled: segmentOk });
   const sponsorsQ = useAccountSponsors(accountId);
   const templateModesQuery = useTemplateModesUi();
-  const templateTexturesQuery = useTemplateTexturesUi({ enabled: segmentOk });
+  const templateTexturesQuery = useTemplateTexturesUi({
+    accountId,
+    enabled: segmentOk,
+  });
 
   const templateOptionIdForCatalog = useMemo(() => {
     if (!segmentOk) return null;

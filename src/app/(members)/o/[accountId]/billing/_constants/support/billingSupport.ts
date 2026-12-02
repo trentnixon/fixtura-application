@@ -1,1 +1,1 @@
-export const BILLING_SUPPORT_EMAIL = "support@fixtura.com.au";
+export const BILLING_SUPPORT_EMAIL = "admin@fixtura.com.au";

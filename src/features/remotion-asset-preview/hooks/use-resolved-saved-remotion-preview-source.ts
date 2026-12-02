@@ -55,7 +55,10 @@ export function useResolvedSavedRemotionPreviewSource({
     templateOptionId,
   });
 
-  const templateTexturesQuery = useTemplateTexturesUi({ enabled: queryEnabled });
+  const templateTexturesQuery = useTemplateTexturesUi({
+    accountId,
+    enabled: queryEnabled,
+  });
 
   const catalogPayload = useMemo(() => {
     const data = catalogQuery.data;

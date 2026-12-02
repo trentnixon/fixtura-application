@@ -54,6 +54,7 @@ import {
   getLegacyBackgroundMigrationMessage,
   getSavedUseBackgroundRequiresMigration,
 } from "./_utils/template-builder-legacy-background-migration";
+import { visibleLuminanceItemsForAccount } from "./_utils/template-builder-luminance-items";
 import {
   clearUnavailableImageBackground,
   type TemplateBuilderMediaPreviewState,
@@ -76,6 +77,7 @@ import {
 } from "./_utils/template-builder-select-value";
 import {
   groupTemplateTexturesByCategory,
+  visibleTextureItemsForAccount,
   type TemplateBuilderTexturePickerItem,
 } from "./_utils/template-builder-texture-catalog";
 
@@ -383,7 +385,23 @@ export function TemplateBuilderEditor({
     [categoryOptions, payload.categories],
   );
 
-  const textureCatalogItems = useMemo(() => textureCatalog ?? [], [textureCatalog]);
+  const luminanceItems = useMemo(
+    () =>
+      visibleLuminanceItemsForAccount({
+        items: payload.luminances ?? [],
+        accountId,
+      }),
+    [accountId, payload.luminances],
+  );
+
+  const textureCatalogItems = useMemo(
+    () =>
+      visibleTextureItemsForAccount({
+        items: textureCatalog ?? [],
+        accountId,
+      }),
+    [accountId, textureCatalog],
+  );
   const textureCategoryGroups = useMemo(
     () => groupTemplateTexturesByCategory(textureCatalogItems),
     [textureCatalogItems],
@@ -525,7 +543,7 @@ export function TemplateBuilderEditor({
           return (
             <TemplateBuilderLuminanceCardPicker
               key={field}
-              items={payload.luminances ?? []}
+              items={luminanceItems}
               selectedId={draftState.templateLuminanceId}
               onSelect={(id) => updateField("templateLuminanceId", id)}
             />
@@ -638,6 +656,7 @@ export function TemplateBuilderEditor({
     [
       branding,
       categoryItems,
+      luminanceItems,
       changedFieldSet,
       draftState,
       onTexturesRetry,

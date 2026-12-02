@@ -115,9 +115,17 @@ export interface TemplateGradientItem {
   direction: string | null;
 }
 
+export interface TemplateLuminanceAccountRef {
+  id: number;
+}
+
 export interface TemplateLuminanceItem {
   id: number;
   name: string | null;
+  /** Absent on older catalog payloads; treat missing as public. */
+  isPrivate?: boolean;
+  /** Owning account when the plate is private. Null or absent for shared plates. */
+  acc_client_account?: TemplateLuminanceAccountRef | null;
   image: MediaSummary | null;
 }
 
@@ -164,6 +172,10 @@ export interface TemplateTextureCatalogItem {
   name: string | null;
   opacity: number | null;
   blendMode: string | null;
+  /** Absent on older catalog payloads; treat missing as public. */
+  isPrivate?: boolean;
+  /** Owning account when the texture is private. Null or absent for shared textures. */
+  acc_client_account?: TemplateLuminanceAccountRef | null;
   texture: MediaSummary | null;
 }
 

@@ -6,6 +6,7 @@ import {
   mapTemplateTextureUiItemToPickerItem,
   mapTemplateTexturesUiToPickerItems,
   resolveTemplateTextureCatalogItem,
+  visibleTextureItemsForAccount,
 } from "./template-builder-texture-catalog";
 
 import type { TemplateTextureCatalogItem } from "@/types/api/all-template-options";
@@ -83,6 +84,69 @@ describe("mapCatalogTexturesToPickerItems", () => {
     expect(mapCatalogTexturesToPickerItems(catalogItems)).toEqual([
       { id: 5, name: "Legacy", category: null, opacity: 0.3, blendMode: "multiply", texture: null },
     ]);
+  });
+});
+
+describe("visibleTextureItemsForAccount", () => {
+  it("keeps a public texture and a private texture owned by account 705", () => {
+    const items = mapTemplateTexturesUiToPickerItems([
+      {
+        id: 1,
+        name: "Paper Grain",
+        category: "Paper",
+        opacity: 0.5,
+        blendMode: "multiply",
+        isPrivate: false,
+        acc_client_account: null,
+        texture: null,
+      },
+      {
+        id: 4,
+        name: "Club turf",
+        category: "Turf",
+        opacity: 0.5,
+        blendMode: "multiply",
+        isPrivate: true,
+        acc_client_account: { id: 705 },
+        texture: null,
+      },
+      {
+        id: 8,
+        name: "Other club turf",
+        category: "Turf",
+        opacity: 0.5,
+        blendMode: "multiply",
+        isPrivate: true,
+        acc_client_account: { id: 412 },
+        texture: null,
+      },
+    ]);
+
+    expect(items[0]).toMatchObject({ isPrivate: false, acc_client_account: null });
+    expect(items[1]).toMatchObject({
+      isPrivate: true,
+      acc_client_account: { id: 705 },
+    });
+
+    const visible = visibleTextureItemsForAccount({ items, accountId: "705" });
+    expect(visible.map((item) => item.id)).toEqual([1, 4]);
+  });
+
+  it("hides a private texture with no owning account", () => {
+    const items = mapTemplateTexturesUiToPickerItems([
+      {
+        id: 4,
+        name: "Club turf",
+        category: "Turf",
+        opacity: 0.5,
+        blendMode: "multiply",
+        isPrivate: true,
+        acc_client_account: null,
+        texture: null,
+      },
+    ]);
+
+    expect(visibleTextureItemsForAccount({ items, accountId: "705" })).toEqual([]);
   });
 });
 

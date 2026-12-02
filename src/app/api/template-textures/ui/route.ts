@@ -10,7 +10,7 @@ import { getStrapiUrl } from "@/lib/config/env";
  * BFF: GET /api/template-textures/ui → Strapi published template textures for UI selection.
  * @see src/app/sandbox/data-lab/.doc/requests/template-textures-ui-endpoint-handoff.md
  */
-export async function GET() {
+export async function GET(request: Request) {
   const strapiUrl = getStrapiUrl();
   const cookieStore = await cookies();
   const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
@@ -23,8 +23,18 @@ export async function GET() {
     return NextResponse.json({ error: "Service unavailable" }, { status: 503 });
   }
 
+  const rawAccountId = new URL(request.url).searchParams.get("accountId");
+  let accountQuery = "";
+  if (rawAccountId !== null && rawAccountId !== "") {
+    const parsed = Number(rawAccountId);
+    if (!Number.isInteger(parsed) || parsed <= 0 || String(parsed) !== rawAccountId) {
+      return NextResponse.json({ error: "Invalid account id" }, { status: 400 });
+    }
+    accountQuery = `?accountId=${encodeURIComponent(String(parsed))}`;
+  }
+
   try {
-    const strapiRes = await fetch(`${strapiUrl}/api/template-textures/ui`, {
+    const strapiRes = await fetch(`${strapiUrl}/api/template-textures/ui${accountQuery}`, {
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: "application/json",
