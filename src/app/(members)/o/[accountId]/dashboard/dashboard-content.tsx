@@ -25,6 +25,7 @@ import { useTemplateCategoriesListForSelection } from "@/lib/api/hooks/account/u
 import { DashboardAssetPreviewPanel } from "./_components/dashboard-asset-preview-panel";
 import { DashboardBillingRouteCard } from "./_components/dashboard-billing-route-card";
 import { DashboardBrandingRouteCard } from "./_components/dashboard-branding-route-card";
+import { DashboardCategorySection } from "./_components/dashboard-category-section";
 import { DashboardHeader } from "./_components/dashboard-header";
 import { DashboardKpiStrip } from "./_components/dashboard-kpi-strip";
 import { DashboardLoadingSkeleton } from "./_components/dashboard-loading-skeleton";
@@ -84,20 +85,25 @@ export function DashboardContent({ accountId }: { accountId: string }) {
   }
 
   return (
-    <div className="grid gap-12">
-      <div className="mt-0 grid gap-6">
+    <div className="grid gap-8">
+      <div className="mt-0 grid gap-4">
         <DashboardHeader accountId={accountId} model={model} />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[7fr_3fr] lg:items-start">
           <div className="flex min-w-0 flex-col gap-6">
-            <DashboardAssetPreviewPanel
-              accountId={accountId}
-              sport={model.sport}
-              branding={model.branding}
-              logoUrl={model.logoUrl}
-              templateCategoryCatalog={templateCategoryCatalog}
-              debugPlacement="none"
-            />
-            <DashboardBrandingRouteCard accountId={accountId} logoUrl={model.logoUrl} />
+            <DashboardCategorySection
+              title="Brand & templates"
+              description="Preview how compositions look with your branding and adjust logo and colours."
+            >
+              <DashboardAssetPreviewPanel
+                accountId={accountId}
+                sport={model.sport}
+                branding={model.branding}
+                logoUrl={model.logoUrl}
+                templateCategoryCatalog={templateCategoryCatalog}
+                debugPlacement="none"
+              />
+              <DashboardBrandingRouteCard accountId={accountId} logoUrl={model.logoUrl} />
+            </DashboardCategorySection>
             <DashboardVisionRouteCard accountId={accountId} />
           </div>
           <div className="flex min-w-0 flex-col gap-6">

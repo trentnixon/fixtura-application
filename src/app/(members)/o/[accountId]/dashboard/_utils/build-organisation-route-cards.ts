@@ -37,6 +37,8 @@ export type BrandingRouteCardView = {
   title: string;
   description: string;
   logoUrl: string | null;
+  /** When false, header already shows logo — omit large logo panel in UI. */
+  showLogoPanel: boolean;
   paletteSwatches: BrandingRoutePaletteSwatch[];
 };
 
@@ -127,11 +129,13 @@ export function buildBrandingRouteCard({
 }): BrandingRouteCardView {
   const paletteSwatches = extractBrandingPaletteSwatches(branding);
   const resolvedLogoUrl = logoUrl?.trim() || branding?.onboardingLogo?.url?.trim() || null;
+  const showLogoPanel = resolvedLogoUrl == null;
 
   return {
     title: "Look & feel",
-    description: "Logo and brand colours.",
+    description: showLogoPanel ? "Logo and brand colours." : "Brand colours for your templates.",
     logoUrl: resolvedLogoUrl,
+    showLogoPanel,
     paletteSwatches,
   };
 }

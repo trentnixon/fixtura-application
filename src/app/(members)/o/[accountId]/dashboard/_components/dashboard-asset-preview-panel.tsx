@@ -33,6 +33,7 @@ import { accountScopedRoutes } from "@/lib/config/account-routes";
 
 import { DashboardAssetPreviewBrandingDebug } from "./dashboard-asset-preview-branding-debug";
 import { DashboardOverviewCarousel } from "./dashboard-overview-carousel";
+import { DASHBOARD_LOOK_AND_FEEL_OUTLINE_CTA_CLASS } from "../_consts/look-and-feel-outline-cta";
 
 import type { AccountBrandingData } from "@/types/api/account";
 import type { TemplateCategoryCatalogItem } from "@/types/api/all-template-options";
@@ -158,68 +159,70 @@ export function DashboardAssetPreviewPanel({
             : remotionAssetPreview;
 
   return (
-    <div className="flex min-w-0 flex-col px-6 py-6">
-      <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 space-y-1">
-          <TypographyH4 className="text-sm font-semibold">Asset preview</TypographyH4>
-          <TypographyMuted className="text-xs">
-            Live preview of your branded compositions.
-          </TypographyMuted>
-        </div>
-        <Play className="text-primary size-5 shrink-0" aria-hidden />
-      </div>
-
-      <div className="mt-6 flex flex-col">
-        <div className="w-full min-w-0 py-2">
-          <DashboardOverviewCarousel
-            remotionPreviewState={previewState}
-            displayMode="thumbnails"
-            brandingSettingsDebug={debugPlacement === "carousel" ? brandingSettingsDebug : null}
-            title={previewTitle}
-            compact={compactPreview}
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
-          {shouldShowAssetPicker ? (
-            <ImageOptionsAssetsPicker
-              accountId={accountId}
-              compact
-              inline
-              isSelect
-              hideSelectLabel
-              hideStatusSummary
-              organisationSport={sport}
-            />
-          ) : null}
-          <Button
-            variant="outline"
-            size="sm"
-            className="border-primary text-primary hover:bg-primary/10 hover:text-primary ml-auto"
-            asChild
-          >
-            <Link
-              href={accountScopedRoutes.templateBuilder(accountId)}
-              onClick={() =>
-                captureUserAction("dashboard_route_clicked", {
-                  destination: "template_builder",
-                  accountId,
-                })
-              }
-            >
-              Change template
-            </Link>
-          </Button>
-        </div>
-
-        {debugPlacement === "below" ? (
-          <div className="border-border bg-muted/35 mt-4 shrink-0 space-y-2 rounded-lg border p-3">
-            <p className="text-muted-foreground text-[0.65rem] font-semibold tracking-wide uppercase">
-              User settings (debug)
-            </p>
-            {brandingSettingsDebug}
+    <div className="bg-background min-w-0 rounded-lg border p-5">
+      <div className="flex min-w-0 flex-col">
+        <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0 space-y-1">
+            <TypographyH4 className="text-sm font-semibold">Asset preview</TypographyH4>
+            <TypographyMuted className="text-xs">
+              Live preview of your branded compositions.
+            </TypographyMuted>
           </div>
-        ) : null}
+          <Play className="text-primary size-5 shrink-0" aria-hidden />
+        </div>
+
+        <div className="mt-4 flex flex-col">
+          <div className="w-full min-w-0 py-2">
+            <DashboardOverviewCarousel
+              remotionPreviewState={previewState}
+              displayMode="thumbnails"
+              brandingSettingsDebug={debugPlacement === "carousel" ? brandingSettingsDebug : null}
+              title={previewTitle}
+              compact={compactPreview}
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
+            {shouldShowAssetPicker ? (
+              <ImageOptionsAssetsPicker
+                accountId={accountId}
+                compact
+                inline
+                isSelect
+                hideSelectLabel
+                hideStatusSummary
+                organisationSport={sport}
+              />
+            ) : null}
+            <Button
+              variant="outline"
+              size="sm"
+              className={`${DASHBOARD_LOOK_AND_FEEL_OUTLINE_CTA_CLASS} ml-auto`}
+              asChild
+            >
+              <Link
+                href={accountScopedRoutes.templateBuilder(accountId)}
+                onClick={() =>
+                  captureUserAction("dashboard_route_clicked", {
+                    destination: "template_builder",
+                    accountId,
+                  })
+                }
+              >
+                Change template
+              </Link>
+            </Button>
+          </div>
+
+          {debugPlacement === "below" ? (
+            <div className="border-border bg-muted/35 mt-4 shrink-0 space-y-2 rounded-lg border p-3">
+              <p className="text-muted-foreground text-[0.65rem] font-semibold tracking-wide uppercase">
+                User settings (debug)
+              </p>
+              {brandingSettingsDebug}
+            </div>
+          ) : null}
+        </div>
       </div>
     </div>
   );
