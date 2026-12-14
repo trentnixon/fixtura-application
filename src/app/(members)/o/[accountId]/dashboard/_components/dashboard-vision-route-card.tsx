@@ -1,16 +1,16 @@
 "use client";
 
 import { IconEye } from "@tabler/icons-react";
-import Link from "next/link";
 
 import { TypographyH4, TypographyMuted } from "@/components/typography";
-import { Button } from "@/components/ui/button";
 import { captureUserAction } from "@/lib/analytics";
 import { useSeasonHubRecon, useSeasonHubStats } from "@/lib/api/hooks/season-hub";
 import { accountScopedRoutes } from "@/lib/config/account-routes";
 import { useSeasonHubQueriesEnabled } from "@/lib/support/use-season-hub-queries-enabled";
 
+import { DashboardCardOutlineCta } from "./dashboard-card-cta";
 import { TrackingSummary } from "../../season/_components/shared/tracking-summary";
+import { DASHBOARD_CTA_LABELS } from "../_consts/dashboard-cta-labels";
 
 /** `container.header.stacked-actions.default` — header, content, wrapping action row. */
 export function DashboardVisionRouteCard({ accountId }: { accountId: string }) {
@@ -49,20 +49,19 @@ export function DashboardVisionRouteCard({ accountId }: { accountId: string }) {
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap justify-end gap-2">
-        <Button variant="outline" size="sm" asChild disabled={isPending}>
-          <Link
-            href={accountScopedRoutes.season(accountId)}
-            onClick={() =>
-              captureUserAction("dashboard_route_clicked", {
-                destination: "vision",
-                accountId,
-              })
-            }
-          >
-            Open Vision
-          </Link>
-        </Button>
+      <div className="mt-4 flex justify-end">
+        <DashboardCardOutlineCta
+          href={accountScopedRoutes.season(accountId)}
+          disabled={isPending}
+          onNavigate={() =>
+            captureUserAction("dashboard_route_clicked", {
+              destination: "vision",
+              accountId,
+            })
+          }
+        >
+          {DASHBOARD_CTA_LABELS.vision}
+        </DashboardCardOutlineCta>
       </div>
     </div>
   );

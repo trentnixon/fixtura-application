@@ -1,12 +1,18 @@
 import { IconChartBar } from "@tabler/icons-react";
-import Link from "next/link";
 
 import { MetricComparisonCard } from "@/components/cards";
-import { TypographyH4, TypographyMuted } from "@/components/typography";
-import { Button } from "@/components/ui/button";
+import { TypographyMuted } from "@/components/typography";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  BRANDING_CONTAINER_HEADER_CLASS_NAME,
+  BrandingContainerHeaderTitle,
+} from "@/features/branding/components/branding-container-header-title";
 import { captureUserAction } from "@/lib/analytics";
 import { accountScopedRoutes } from "@/lib/config/account-routes";
+import { cn } from "@/lib/utils";
+
+import { DashboardCardPrimaryCta } from "./dashboard-card-cta";
+import { DASHBOARD_CTA_LABELS } from "../_consts/dashboard-cta-labels";
 
 import type { AccountAnalyticsOverviewMeta, AccountAnalyticsRollup } from "@/types/api/account";
 
@@ -98,29 +104,29 @@ export function DashboardKpiStrip({
       className="h-full"
       data-card="card.metric.comparison-card"
       layout="card"
+      headerClassName={cn(BRANDING_CONTAINER_HEADER_CLASS_NAME, "border-b border-white/15")}
       titleRowClassName="items-start"
       title={
-        <div className="min-w-0 space-y-1">
-          <TypographyH4 className="text-sm font-semibold">Render summary</TypographyH4>
-          <TypographyMuted className="text-xs">{summaryByline(analyticsMeta)}</TypographyMuted>
-        </div>
+        <BrandingContainerHeaderTitle
+          icon={<IconChartBar className="size-5" aria-hidden />}
+          title="Render summary"
+          description={summaryByline(analyticsMeta)}
+        />
       }
-      icon={<IconChartBar className="text-primary size-5 shrink-0" aria-hidden />}
       body={body}
       footer={
-        <Button variant="brand" className="w-full" asChild disabled={isPending}>
-          <Link
-            href={bundlesHref}
-            onClick={() =>
-              captureUserAction("dashboard_route_clicked", {
-                destination: "bundles",
-                accountId,
-              })
-            }
-          >
-            View bundles
-          </Link>
-        </Button>
+        <DashboardCardPrimaryCta
+          href={bundlesHref}
+          disabled={isPending}
+          onNavigate={() =>
+            captureUserAction("dashboard_route_clicked", {
+              destination: "bundles",
+              accountId,
+            })
+          }
+        >
+          {DASHBOARD_CTA_LABELS.bundles}
+        </DashboardCardPrimaryCta>
       }
     />
   );

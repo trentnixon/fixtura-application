@@ -39,6 +39,7 @@ type ImageOptionsAssetsPickerProps = {
   hideSelectLabel?: boolean;
   /** Hide the "Showing X of Y Image Options assets" status line. */
   hideStatusSummary?: boolean;
+  className?: string;
 };
 
 /** Self-contained: loads assets, sport filter, TanStack selection, grouped select, list, and detail. */
@@ -51,6 +52,7 @@ export function ImageOptionsAssetsPicker({
   organisationSport = null,
   hideSelectLabel = false,
   hideStatusSummary = false,
+  className,
 }: ImageOptionsAssetsPickerProps) {
   const lockSportFilterTo =
     organisationSport != null && organisationSport.trim() !== "" ? organisationSport : null;
@@ -77,7 +79,7 @@ export function ImageOptionsAssetsPicker({
   });
 
   return (
-    <div className={cn(inline ? "grid max-w-md min-w-[18rem] gap-1" : "space-y-4")}>
+    <div className={cn(inline ? "grid max-w-md min-w-[18rem] gap-1" : "space-y-4", className)}>
       {hideStatusSummary ? null : (
         <p className={cn("text-muted-foreground text-xs", inline && "order-2")} role="status">
           {effectiveSportFilter !== ALL_SPORTS_KEY

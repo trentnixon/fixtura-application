@@ -93,7 +93,7 @@ export function DashboardContent({ accountId }: { accountId: string }) {
           <div className="flex min-w-0 flex-col gap-6">
             <DashboardCategorySection
               title="Brand & templates"
-              description="Preview how compositions look with your branding and adjust logo and colours."
+              description="Preview how compositions look with your branding; adjust logo and colours from Look & feel."
             >
               <DashboardAssetPreviewPanel
                 accountId={accountId}
@@ -103,8 +103,8 @@ export function DashboardContent({ accountId }: { accountId: string }) {
                 templateCategoryCatalog={templateCategoryCatalog}
                 debugPlacement="none"
               />
-              <DashboardBrandingRouteCard accountId={accountId} logoUrl={model.logoUrl} />
             </DashboardCategorySection>
+            <DashboardBillingRouteCard accountId={accountId} />
             <DashboardCategorySection
               title="Coverage & activity"
               description="Season coverage in Vision; daily render and download activity below."
@@ -113,7 +113,7 @@ export function DashboardContent({ accountId }: { accountId: string }) {
             </DashboardCategorySection>
           </div>
           <div className="flex min-w-0 flex-col gap-6">
-            <DashboardBillingRouteCard accountId={accountId} />
+            <DashboardBrandingRouteCard accountId={accountId} logoUrl={model.logoUrl} />
             <DashboardKpiStrip
               accountId={accountId}
               isPending={analytics.isPending}

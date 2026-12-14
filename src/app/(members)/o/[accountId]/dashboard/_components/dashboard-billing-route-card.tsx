@@ -1,12 +1,10 @@
 "use client";
 
 import { IconCreditCard } from "@tabler/icons-react";
-import Link from "next/link";
 
 import { MetricComparisonCard } from "@/components/cards";
 import { TypographyDataLabel, TypographyH4, TypographyMuted } from "@/components/typography";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { captureUserAction } from "@/lib/analytics";
 import {
@@ -20,6 +18,7 @@ import {
 } from "@/lib/api/hooks/account/useAccountBillingOrders";
 import { cn } from "@/lib/utils";
 
+import { DashboardCardOutlineCta } from "./dashboard-card-cta";
 import { useBillingProductStateSnapshot } from "../../billing/_hooks/useBillingProductStateSnapshot";
 import { billingProductStateBadgeSurfaceClass } from "../../billing/_utils/overview/billingProductStateDisplay";
 import { buildBillingRouteCard } from "../_utils/build-organisation-route-cards";
@@ -192,10 +191,11 @@ export function DashboardBillingRouteCard({ accountId }: { accountId: string }) 
       body={body}
       footer={
         view ? (
-          <Button variant="brand" className="w-full" asChild disabled={isPending}>
-            <Link
+          <div className="flex justify-end">
+            <DashboardCardOutlineCta
               href={view.href}
-              onClick={() =>
+              disabled={isPending}
+              onNavigate={() =>
                 captureUserAction("dashboard_route_clicked", {
                   destination: "billing",
                   accountId,
@@ -203,8 +203,8 @@ export function DashboardBillingRouteCard({ accountId }: { accountId: string }) 
               }
             >
               {view.ctaLabel}
-            </Link>
-          </Button>
+            </DashboardCardOutlineCta>
+          </div>
         ) : null
       }
     />

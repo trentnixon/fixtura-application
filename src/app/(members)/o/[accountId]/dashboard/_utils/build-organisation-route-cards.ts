@@ -114,7 +114,7 @@ export function buildSponsorsRouteCard({
     title: "Sponsors",
     description: "Sponsor pool, placements, and assignments.",
     href: accountScopedRoutes.manageSponsors(accountId),
-    ctaLabel: "Manage sponsors",
+    ctaLabel: "Open sponsors",
     poolCount: sponsorItems.length,
     activeCount,
   };

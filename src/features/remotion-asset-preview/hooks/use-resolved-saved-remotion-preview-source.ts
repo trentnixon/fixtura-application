@@ -14,6 +14,7 @@ import { readUseBackgroundFromAccountBranding } from "../utils/read-use-backgrou
 import { resolveRemotionPreviewTextureCatalog } from "../utils/resolve-remotion-preview-texture-catalog";
 import { readTemplateOptionIdFromBranding } from "../utils/resolve-saved-branding-for-remotion-preview";
 
+import type { RemotionPreviewDraft } from "../types/remotion-preview-draft";
 import type { AssembleAccountRemotionPreviewSource } from "../utils/assemble-account-remotion-preview";
 import type { AccountBrandingData, AccountMediaLibraryImage } from "@/types/api/account";
 import type { TemplateCategoryCatalogItem } from "@/types/api/all-template-options";
@@ -26,6 +27,8 @@ export type UseResolvedSavedRemotionPreviewSourceInput = {
   branding: AccountBrandingData | null;
   previewImage?: AccountMediaLibraryImage | null;
   templateCategoryCatalog?: TemplateCategoryCatalogItem[] | null;
+  /** Shallow merge onto catalog-derived draft (e.g. dashboard quick template swap). */
+  draftOverride?: Partial<RemotionPreviewDraft> | null;
 };
 
 export type UseResolvedSavedRemotionPreviewSourceResult = {
@@ -34,6 +37,10 @@ export type UseResolvedSavedRemotionPreviewSourceResult = {
   catalogError: string | null;
   /** Draft-applied branding — same basis as template builder preview mode slug. */
   previewBranding: AccountBrandingData | null;
+  /** Catalog-derived draft before optional override (null while catalog loads). */
+  savedPreviewDraft: RemotionPreviewDraft | null;
+  /** Effective draft after optional override (null while catalog loads). */
+  previewDraft: RemotionPreviewDraft | null;
   useBackground: string | null;
 };
 
@@ -46,6 +53,7 @@ export function useResolvedSavedRemotionPreviewSource({
   branding,
   previewImage = null,
   templateCategoryCatalog = null,
+  draftOverride = null,
 }: UseResolvedSavedRemotionPreviewSourceInput): UseResolvedSavedRemotionPreviewSourceResult {
   const templateOptionId = useMemo(() => readTemplateOptionIdFromBranding(branding), [branding]);
   const queryEnabled = Boolean(accountId);
@@ -90,20 +98,33 @@ export function useResolvedSavedRemotionPreviewSource({
     [catalogPayload],
   );
 
+  const previewDraft = useMemo((): RemotionPreviewDraft | null => {
+    if (draft == null) return null;
+    if (draftOverride == null) return draft;
+    return { ...draft, ...draftOverride };
+  }, [draft, draftOverride]);
+
   const previewBranding = useMemo(() => {
     if (branding === null) return null;
-    if (catalogPayload == null || draft == null) return branding;
+    if (catalogPayload == null || previewDraft == null) return branding;
     return (
       applyRemotionPreviewDraftToBranding({
         branding,
         catalog: catalogPayload,
         categoryOptions: templateCategoryCatalog,
-        draft,
+        draft: previewDraft,
         previewImage,
         textureCatalog,
       }) ?? branding
     );
-  }, [branding, catalogPayload, draft, previewImage, templateCategoryCatalog, textureCatalog]);
+  }, [
+    branding,
+    catalogPayload,
+    previewDraft,
+    previewImage,
+    templateCategoryCatalog,
+    textureCatalog,
+  ]);
 
   const useBackground = useMemo(
     () => readUseBackgroundFromAccountBranding(previewBranding ?? branding),
@@ -119,11 +140,11 @@ export function useResolvedSavedRemotionPreviewSource({
       textureCatalog,
     };
 
-    if (catalogPayload != null && draft != null) {
+    if (catalogPayload != null && previewDraft != null) {
       return {
         kind: "draft",
         ...common,
-        draft,
+        draft: previewDraft,
         templateOptionsCatalog: catalogPayload,
       };
     }
@@ -132,7 +153,14 @@ export function useResolvedSavedRemotionPreviewSource({
       kind: "saved",
       ...common,
     };
-  }, [branding, catalogPayload, draft, previewImage, templateCategoryCatalog, textureCatalog]);
+  }, [
+    branding,
+    catalogPayload,
+    previewDraft,
+    previewImage,
+    templateCategoryCatalog,
+    textureCatalog,
+  ]);
 
   const catalogError = useMemo(() => {
     if (catalogQuery.isError) {
@@ -156,5 +184,13 @@ export function useResolvedSavedRemotionPreviewSource({
     return "ready";
   }, [catalogError, catalogPayload, catalogQuery.isPending]);
 
-  return { source, status, catalogError, previewBranding, useBackground };
+  return {
+    source,
+    status,
+    catalogError,
+    previewBranding,
+    savedPreviewDraft: draft,
+    previewDraft,
+    useBackground,
+  };
 }

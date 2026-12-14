@@ -3,18 +3,23 @@
 import { IconPalette } from "@tabler/icons-react";
 import Link from "next/link";
 
-import { TypographyH4, TypographyMuted } from "@/components/typography";
-import { Button } from "@/components/ui/button";
+import { TypographyMuted } from "@/components/typography";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  BRANDING_CONTAINER_HEADER_CLASS_NAME,
+  BrandingContainerHeaderTitle,
+} from "@/features/branding/components/branding-container-header-title";
 import { captureUserAction } from "@/lib/analytics";
 import {
   isAccountBrandingGatewayRedirect,
   useAccountBranding,
 } from "@/lib/api/hooks/account/useAccountBranding";
 import { accountScopedRoutes } from "@/lib/config/account-routes";
+import { cn } from "@/lib/utils";
 
-import { DASHBOARD_LOOK_AND_FEEL_OUTLINE_CTA_CLASS } from "../_consts/look-and-feel-outline-cta";
+import { DashboardCardPrimaryCta } from "./dashboard-card-cta";
+import { DASHBOARD_CTA_LABELS } from "../_consts/dashboard-cta-labels";
 import { buildBrandingRouteCard } from "../_utils/build-organisation-route-cards";
 
 import type { BrandingRoutePaletteSwatch } from "../_utils/build-organisation-route-cards";
@@ -50,13 +55,39 @@ function BrandPaletteSwatches({ swatches }: { swatches: BrandingRoutePaletteSwat
   );
 }
 
+function BrandingCardFooter({
+  accountId,
+  brandingHref,
+  isPending,
+}: {
+  accountId: string;
+  brandingHref: string;
+  isPending: boolean;
+}) {
+  return (
+    <div className="px-5 py-4">
+      <DashboardCardPrimaryCta
+        href={brandingHref}
+        disabled={isPending}
+        onNavigate={() =>
+          captureUserAction("dashboard_route_clicked", {
+            destination: "branding",
+            accountId,
+          })
+        }
+      >
+        {DASHBOARD_CTA_LABELS.lookAndFeel}
+      </DashboardCardPrimaryCta>
+    </div>
+  );
+}
+
 function BrandingFlushSkeleton({ showLogoPanel }: { showLogoPanel: boolean }) {
   if (!showLogoPanel) {
     return (
       <div className="space-y-3 px-5 py-4">
         <Skeleton className="h-3 w-24" />
         <Skeleton className="h-16 w-full" />
-        <Skeleton className="h-8 w-28" />
       </div>
     );
   }
@@ -67,7 +98,6 @@ function BrandingFlushSkeleton({ showLogoPanel }: { showLogoPanel: boolean }) {
         <div key={index} className="space-y-3 px-5 py-4">
           <Skeleton className="h-3 w-24" />
           <Skeleton className={index === 0 ? "h-36 w-full" : "h-16 w-full"} />
-          <Skeleton className="h-8 w-28" />
         </div>
       ))}
     </div>
@@ -97,18 +127,14 @@ export function DashboardBrandingRouteCard({
   const brandingHref = accountScopedRoutes.branding(accountId);
 
   return (
-    <div className="bg-background rounded-lg border">
-      <div className="px-5 py-4">
-        <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0 space-y-1">
-            <TypographyH4 className="text-sm font-semibold">{view.title}</TypographyH4>
-            <TypographyMuted className="text-xs">{view.description}</TypographyMuted>
-          </div>
-          <IconPalette className="text-primary size-5 shrink-0" stroke={1.5} aria-hidden />
-        </div>
+    <div className="bg-background overflow-hidden rounded-lg border">
+      <div className={cn(BRANDING_CONTAINER_HEADER_CLASS_NAME, "border-b border-white/15")}>
+        <BrandingContainerHeaderTitle
+          icon={<IconPalette className="size-5" stroke={1.5} aria-hidden />}
+          title={view.title}
+          description={view.description}
+        />
       </div>
-
-      <Separator />
 
       {isPending ? (
         <BrandingFlushSkeleton showLogoPanel={showLogoPanel} />
@@ -140,26 +166,6 @@ export function DashboardBrandingRouteCard({
             ) : (
               <TypographyMuted className="mt-3 flex-1 text-sm">Not configured yet</TypographyMuted>
             )}
-            <div className="mt-4 flex justify-end">
-              <Button
-                variant="outline"
-                size="xs"
-                className={DASHBOARD_LOOK_AND_FEEL_OUTLINE_CTA_CLASS}
-                asChild
-              >
-                <Link
-                  href={brandingHref}
-                  onClick={() =>
-                    captureUserAction("dashboard_route_clicked", {
-                      destination: "branding",
-                      accountId,
-                    })
-                  }
-                >
-                  Update branding
-                </Link>
-              </Button>
-            </div>
           </div>
         </div>
       ) : (
@@ -172,28 +178,11 @@ export function DashboardBrandingRouteCard({
           ) : (
             <TypographyMuted className="mt-3 flex-1 text-sm">Not configured yet</TypographyMuted>
           )}
-          <div className="mt-4 flex justify-end">
-            <Button
-              variant="outline"
-              size="xs"
-              className={DASHBOARD_LOOK_AND_FEEL_OUTLINE_CTA_CLASS}
-              asChild
-            >
-              <Link
-                href={brandingHref}
-                onClick={() =>
-                  captureUserAction("dashboard_route_clicked", {
-                    destination: "branding",
-                    accountId,
-                  })
-                }
-              >
-                Update branding
-              </Link>
-            </Button>
-          </div>
         </div>
       )}
+
+      <Separator />
+      <BrandingCardFooter accountId={accountId} brandingHref={brandingHref} isPending={isPending} />
     </div>
   );
 }

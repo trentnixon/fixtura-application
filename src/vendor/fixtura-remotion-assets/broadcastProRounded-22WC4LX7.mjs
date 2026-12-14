@@ -1343,7 +1343,10 @@ var BroadcastProRoundedMainHeader = () => {
     Title: titleBlock,
   };
   if (hideSecondaryLine) {
-    return /* @__PURE__ */ jsx6(VerticalHeaderLogoTitle, { ...headerProps, Name: null });
+    return /* @__PURE__ */ jsx6(VerticalHeaderLogoTitle, {
+      ...headerProps,
+      Name: null,
+    });
   }
   return /* @__PURE__ */ jsx6(VerticalHeaderLogoTitleName, {
     ...headerProps,
@@ -1360,7 +1363,9 @@ var BroadcastProRoundedMainHeader = () => {
 // src/templates/variants/broadcastProRounded/components/BroadcastProRoundedMain.tsx
 import { jsx as jsx7 } from "react/jsx-runtime";
 var BroadcastProRoundedMain = () => {
-  return /* @__PURE__ */ jsx7(OneColumn, { Header: BroadcastProRoundedMainHeader });
+  return /* @__PURE__ */ jsx7(OneColumn, {
+    Header: BroadcastProRoundedMainHeader,
+  });
 };
 
 // src/templates/variants/broadcastProRounded/animations.ts

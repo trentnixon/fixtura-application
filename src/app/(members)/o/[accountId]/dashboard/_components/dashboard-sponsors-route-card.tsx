@@ -1,11 +1,13 @@
 "use client";
 
 import { IconMoneybag } from "@tabler/icons-react";
-import Link from "next/link";
 
+import {
+  MANAGE_SPONSORS_CONTAINER_HEADER_CLASS_NAME,
+  ManageSponsorsContainerHeaderTitle,
+} from "@/app/(members)/o/[accountId]/manage-sponsors/_components/shared/manage-sponsors-container-header-title";
 import { MetricComparisonCard } from "@/components/cards";
-import { TypographyH4, TypographyMuted } from "@/components/typography";
-import { Button } from "@/components/ui/button";
+import { TypographyMuted } from "@/components/typography";
 import { Skeleton } from "@/components/ui/skeleton";
 import { captureUserAction } from "@/lib/analytics";
 import {
@@ -14,6 +16,7 @@ import {
 } from "@/lib/api/hooks/account/useAccountSponsors";
 import { cn } from "@/lib/utils";
 
+import { DashboardCardPrimaryCta } from "./dashboard-card-cta";
 import { buildSponsorsRouteCard } from "../_utils/build-organisation-route-cards";
 
 function ComparisonMetricCell({ label, value }: { label: string; value: number }) {
@@ -103,29 +106,29 @@ export function DashboardSponsorsRouteCard({ accountId }: { accountId: string })
       className="h-full"
       data-card="card.metric.comparison-card"
       layout="card"
+      headerClassName={cn(MANAGE_SPONSORS_CONTAINER_HEADER_CLASS_NAME, "border-b border-white/15")}
       titleRowClassName="items-start"
       title={
-        <div className="min-w-0 space-y-1">
-          <TypographyH4 className="text-sm font-semibold">{view.title}</TypographyH4>
-          <TypographyMuted className="text-xs">{view.description}</TypographyMuted>
-        </div>
+        <ManageSponsorsContainerHeaderTitle
+          icon={<IconMoneybag className="size-5" stroke={1.5} aria-hidden />}
+          title={view.title}
+          description={view.description}
+        />
       }
-      icon={<IconMoneybag className="text-primary size-5 shrink-0" stroke={1.5} aria-hidden />}
       body={body}
       footer={
-        <Button variant="brand" className="w-full" asChild disabled={isPending}>
-          <Link
-            href={view.href}
-            onClick={() =>
-              captureUserAction("dashboard_route_clicked", {
-                destination: "sponsors",
-                accountId,
-              })
-            }
-          >
-            {view.ctaLabel}
-          </Link>
-        </Button>
+        <DashboardCardPrimaryCta
+          href={view.href}
+          disabled={isPending}
+          onNavigate={() =>
+            captureUserAction("dashboard_route_clicked", {
+              destination: "sponsors",
+              accountId,
+            })
+          }
+        >
+          {view.ctaLabel}
+        </DashboardCardPrimaryCta>
       }
     />
   );
