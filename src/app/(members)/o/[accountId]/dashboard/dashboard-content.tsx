@@ -22,11 +22,14 @@ import {
 } from "@/lib/api/hooks/account/useAccountSettings";
 import { useTemplateCategoriesListForSelection } from "@/lib/api/hooks/account/useTemplateCategoriesListForSelection";
 
+import { DashboardActivityTable } from "./_components/dashboard-activity-table";
 import { DashboardAssetPreviewPanel } from "./_components/dashboard-asset-preview-panel";
 import { DashboardBillingRouteCard } from "./_components/dashboard-billing-route-card";
 import { DashboardBrandingRouteCard } from "./_components/dashboard-branding-route-card";
+import { DashboardCategorySection } from "./_components/dashboard-category-section";
 import { DashboardHeader } from "./_components/dashboard-header";
 import { DashboardKpiStrip } from "./_components/dashboard-kpi-strip";
+import { DashboardLoadingSkeleton } from "./_components/dashboard-loading-skeleton";
 import { DashboardSponsorsRouteCard } from "./_components/dashboard-sponsors-route-card";
 import { DashboardVisionRouteCard } from "./_components/dashboard-vision-route-card";
 import { buildDashboardViewModel } from "./dashboard-view-model";
@@ -78,25 +81,39 @@ export function DashboardContent({ accountId }: { accountId: string }) {
     captureUserAction("dashboard_viewed", { accountId });
   }, [accountId, me.isPending, me.isSuccess, settings.isPending, settings.isSuccess]);
 
+  if (me.isPending || settings.isPending) {
+    return <DashboardLoadingSkeleton />;
+  }
+
   return (
-    <div className="grid gap-12">
-      <div className="mt-0 grid gap-6">
+    <div className="grid gap-8">
+      <div className="mt-0 grid gap-4">
         <DashboardHeader accountId={accountId} model={model} />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[7fr_3fr] lg:items-start">
           <div className="flex min-w-0 flex-col gap-6">
-            <DashboardAssetPreviewPanel
-              accountId={accountId}
-              sport={model.sport}
-              branding={model.branding}
-              logoUrl={model.logoUrl}
-              templateCategoryCatalog={templateCategoryCatalog}
-              debugPlacement="none"
-            />
-            <DashboardBrandingRouteCard accountId={accountId} logoUrl={model.logoUrl} />
-            <DashboardVisionRouteCard accountId={accountId} />
+            <DashboardCategorySection
+              title="Brand & templates"
+              description="Preview how compositions look with your branding; adjust logo and colours from Look & feel."
+            >
+              <DashboardAssetPreviewPanel
+                accountId={accountId}
+                sport={model.sport}
+                branding={model.branding}
+                logoUrl={model.logoUrl}
+                templateCategoryCatalog={templateCategoryCatalog}
+                debugPlacement="none"
+              />
+            </DashboardCategorySection>
+            <DashboardBillingRouteCard accountId={accountId} />
+            <DashboardCategorySection
+              title="Coverage & activity"
+              description="Season coverage in Vision; daily render and download activity below."
+            >
+              <DashboardVisionRouteCard accountId={accountId} />
+            </DashboardCategorySection>
           </div>
           <div className="flex min-w-0 flex-col gap-6">
-            <DashboardBillingRouteCard accountId={accountId} />
+            <DashboardBrandingRouteCard accountId={accountId} logoUrl={model.logoUrl} />
             <DashboardKpiStrip
               accountId={accountId}
               isPending={analytics.isPending}
@@ -106,6 +123,11 @@ export function DashboardContent({ accountId }: { accountId: string }) {
             <DashboardSponsorsRouteCard accountId={accountId} />
           </div>
         </div>
+        <DashboardActivityTable
+          isPending={analytics.isPending}
+          series={model.series}
+          totalRenders={model.rollup?.totalRenders ?? 0}
+        />
       </div>
     </div>
   );

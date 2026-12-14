@@ -1,14 +1,26 @@
 import { describe, expect, it } from "vitest";
 
-import { buildBillingRouteCard } from "./build-organisation-route-cards";
+import { buildBillingRouteCard, buildBrandingRouteCard } from "./build-organisation-route-cards";
 
 import type {
   AccountBillingOrderDto,
   AccountBillingOrderHistoryDto,
   AccountBillingSubscriptionTierDto,
   AccountBillingSummaryV1,
+  AccountBrandingData,
   BillingSummaryCurrentPlan,
 } from "@/types/api/account";
+
+function minimalBranding(over: Partial<AccountBrandingData> = {}): AccountBrandingData {
+  return {
+    id: 1,
+    template: null,
+    theme: null,
+    template_option: null,
+    onboardingLogo: null,
+    ...over,
+  };
+}
 
 function baseSummary(over: Partial<AccountBillingSummaryV1> = {}): AccountBillingSummaryV1 {
   return {
@@ -221,6 +233,47 @@ describe("buildBillingRouteCard", () => {
     expect(expired.href).toBe("/o/575/billing");
     expect(expired.ctaLabel).toBe("Create subscription");
     expect(noBilling.href).toBe("/o/575/billing");
+  });
+
+  it("hides logo panel when organisation logo url is provided", () => {
+    const view = buildBrandingRouteCard({
+      branding: minimalBranding(),
+      logoUrl: "https://cdn.example/logo.png",
+    });
+
+    expect(view.showLogoPanel).toBe(false);
+    expect(view.logoUrl).toBe("https://cdn.example/logo.png");
+    expect(view.description).toContain("Brand colours");
+  });
+
+  it("shows logo panel when no logo is resolved", () => {
+    const view = buildBrandingRouteCard({
+      branding: minimalBranding(),
+      logoUrl: null,
+    });
+
+    expect(view.showLogoPanel).toBe(true);
+    expect(view.logoUrl).toBeNull();
+    expect(view.description).toContain("Logo");
+  });
+
+  it("hides logo panel when only onboarding logo fallback exists", () => {
+    const view = buildBrandingRouteCard({
+      branding: minimalBranding({
+        onboardingLogo: {
+          id: 1,
+          url: "https://cdn.example/onboarding.png",
+          width: null,
+          height: null,
+          mime: null,
+          alternativeText: null,
+        },
+      }),
+      logoUrl: null,
+    });
+
+    expect(view.showLogoPanel).toBe(false);
+    expect(view.logoUrl).toBe("https://cdn.example/onboarding.png");
   });
 
   it("sets ending notice when subscription cancels at period end", () => {

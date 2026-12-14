@@ -1,6 +1,7 @@
 "use client";
 
 import { Thumbnail } from "@remotion/player";
+import { useEffect, useRef } from "react";
 
 import {
   REMOTION_PREVIEW_COMPOSITION_HEIGHT,
@@ -8,10 +9,12 @@ import {
   REMOTION_PREVIEW_FPS,
 } from "@/components/remotion/_constants/remotion-player";
 import "@/components/remotion/remotion-preview.css";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { FixturaTemplateScene } from "@/vendor/fixtura-remotion-assets/preview";
 
 import type { FixturaDataset } from "@/vendor/fixtura-remotion-assets/preview";
+import type { RenderLoading, ThumbnailRef } from "@remotion/player";
 
 /** Composition-sized frame so the still has non-zero height without relying on a tall flex ancestor (Embla viewport is often `h-auto`). */
 const defaultAspectFrameClassName =
@@ -30,7 +33,22 @@ export type RemotionThumbnailStillProps = {
    * When set, skips the full-width aspect frame + absolute inset layout.
    */
   previewRootClassName?: string;
+  renderLoading?: RenderLoading;
+  onRenderStateChange?: (phase: "waiting" | "resume") => void;
 };
+
+function defaultThumbnailRenderLoading({
+  previewRootClassName,
+}: {
+  previewRootClassName?: string;
+}): RenderLoading {
+  return function ThumbnailRenderLoading() {
+    if (previewRootClassName != null) {
+      return <Skeleton className={cn("h-full w-full rounded-[inherit]", previewRootClassName)} />;
+    }
+    return <Skeleton className="absolute inset-0 h-full w-full rounded-[inherit]" />;
+  };
+}
 
 export function RemotionThumbnailStill({
   data,
@@ -40,9 +58,35 @@ export function RemotionThumbnailStill({
   className,
   aspectFrameClassName,
   previewRootClassName,
+  renderLoading,
+  onRenderStateChange,
 }: RemotionThumbnailStillProps) {
+  const thumbnailRef = useRef<ThumbnailRef>(null);
+
+  useEffect(() => {
+    if (onRenderStateChange == null) return;
+    const node = thumbnailRef.current;
+    if (node == null) return;
+
+    const onWaiting = () => onRenderStateChange("waiting");
+    const onResume = () => onRenderStateChange("resume");
+
+    node.addEventListener("waiting", onWaiting);
+    node.addEventListener("resume", onResume);
+
+    return () => {
+      node.removeEventListener("waiting", onWaiting);
+      node.removeEventListener("resume", onResume);
+    };
+  }, [frameKey, onRenderStateChange]);
+
+  const resolvedRenderLoading =
+    renderLoading ??
+    defaultThumbnailRenderLoading(previewRootClassName != null ? { previewRootClassName } : {});
+
   const thumbnail = (
     <Thumbnail
+      ref={thumbnailRef}
       key={frameKey}
       component={FixturaTemplateScene}
       durationInFrames={durationInFrames}
@@ -52,6 +96,7 @@ export function RemotionThumbnailStill({
       inputProps={{ data }}
       frameToDisplay={frameToDisplay}
       style={{ width: "100%", height: "100%" }}
+      renderLoading={resolvedRenderLoading}
     />
   );
 

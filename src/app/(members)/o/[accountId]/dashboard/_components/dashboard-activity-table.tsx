@@ -9,8 +9,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
 import type { AccountAnalyticsOverviewSeriesPoint } from "@/types/api/account";
+
+/** Essential columns on narrow viewports; full set from `md` up (FEAT-03). */
+const EXTENDED_COLUMN_CLASS = "hidden md:table-cell";
 
 type DashboardActivityTableProps = {
   isPending: boolean;
@@ -67,10 +71,12 @@ export function DashboardActivityTable({
               <TableHead className="text-right">Renders</TableHead>
               <TableHead className="text-right">Complete</TableHead>
               <TableHead className="text-right">Downloads</TableHead>
-              <TableHead className="text-right">Game results</TableHead>
-              <TableHead className="text-right">Upcoming</TableHead>
-              <TableHead className="text-right">Grades</TableHead>
-              <TableHead className="text-right">AI</TableHead>
+              <TableHead className={cn("text-right", EXTENDED_COLUMN_CLASS)}>
+                Game results
+              </TableHead>
+              <TableHead className={cn("text-right", EXTENDED_COLUMN_CLASS)}>Upcoming</TableHead>
+              <TableHead className={cn("text-right", EXTENDED_COLUMN_CLASS)}>Grades</TableHead>
+              <TableHead className={cn("text-right", EXTENDED_COLUMN_CLASS)}>AI</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -82,10 +88,18 @@ export function DashboardActivityTable({
                 <TableCell className="text-right tabular-nums">{row.renders}</TableCell>
                 <TableCell className="text-right tabular-nums">{row.completeRenders}</TableCell>
                 <TableCell className="text-right tabular-nums">{row.downloads}</TableCell>
-                <TableCell className="text-right tabular-nums">{row.gameResults}</TableCell>
-                <TableCell className="text-right tabular-nums">{row.upcomingGames}</TableCell>
-                <TableCell className="text-right tabular-nums">{row.grades}</TableCell>
-                <TableCell className="text-right tabular-nums">{row.aiArticles}</TableCell>
+                <TableCell className={cn("text-right tabular-nums", EXTENDED_COLUMN_CLASS)}>
+                  {row.gameResults}
+                </TableCell>
+                <TableCell className={cn("text-right tabular-nums", EXTENDED_COLUMN_CLASS)}>
+                  {row.upcomingGames}
+                </TableCell>
+                <TableCell className={cn("text-right tabular-nums", EXTENDED_COLUMN_CLASS)}>
+                  {row.grades}
+                </TableCell>
+                <TableCell className={cn("text-right tabular-nums", EXTENDED_COLUMN_CLASS)}>
+                  {row.aiArticles}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

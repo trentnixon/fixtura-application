@@ -36,6 +36,13 @@ function findAccountRow(
   return me.data.accounts.find((a) => a.id === id);
 }
 
+export function resolveExternalOrganisationHref(
+  orgDetails: AccountOrganisationDetails | null,
+): string | null {
+  const href = orgDetails?.href?.trim();
+  return href || null;
+}
+
 function fallbackNameFromAccountRow(row: AccountSummary | undefined): string | null {
   if (!row) return null;
   const org = row.accountOrganisationDetails?.Name?.trim();

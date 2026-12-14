@@ -1,8 +1,6 @@
 "use client";
 
-import { Play } from "lucide-react";
-import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import {
   ImageOptionsAssetsPicker,
@@ -10,8 +8,7 @@ import {
 } from "@/components/pickers/assets-list-for-selection";
 import { DEFAULT_REMOTION_SANDBOX_COMPOSITION_ID } from "@/components/remotion/_constants/remotion-composition";
 import { isRemotionSandboxCricketCompositionId } from "@/components/remotion/_constants/remotion-datasets";
-import { TypographyH4, TypographyMuted } from "@/components/typography";
-import { Button } from "@/components/ui/button";
+import { TypographyMuted } from "@/components/typography";
 import {
   isCricketSport,
   resolveTemplateModeSlugFromBranding,
@@ -32,7 +29,11 @@ import { useTemplateModesUi } from "@/lib/api/hooks/template-modes/useTemplateMo
 import { accountScopedRoutes } from "@/lib/config/account-routes";
 
 import { DashboardAssetPreviewBrandingDebug } from "./dashboard-asset-preview-branding-debug";
-import { DashboardOverviewCarousel } from "./dashboard-overview-carousel";
+import { DashboardAssetPreviewHeroStage } from "./dashboard-asset-preview-hero-stage";
+import { DashboardCardOutlineCta } from "./dashboard-card-cta";
+import { DashboardQuickTemplatePicker } from "./dashboard-quick-template-picker";
+import { DashboardUnsavedTemplatePreviewBadge } from "./dashboard-unsaved-template-preview-badge";
+import { DASHBOARD_CTA_LABELS } from "../_consts/dashboard-cta-labels";
 
 import type { AccountBrandingData } from "@/types/api/account";
 import type { TemplateCategoryCatalogItem } from "@/types/api/all-template-options";
@@ -58,13 +59,21 @@ export function DashboardAssetPreviewPanel({
   templateCategoryCatalog = [],
   debugPlacement = "carousel",
   showAssetPicker = true,
-  previewTitle = null,
-  compactPreview = true,
+  previewTitle: _previewTitle = null,
+  compactPreview: _compactPreview = true,
 }: DashboardAssetPreviewPanelProps) {
+  const [quickTemplateCategoryId, setQuickTemplateCategoryId] = useState<number | null>(null);
+
   const imageOptions = useImageOptionsAssetsPicker({
     accountId,
     ...(sport != null && sport.trim() !== "" ? { lockSportFilterTo: sport } : {}),
   });
+
+  const draftOverride = useMemo(
+    () =>
+      quickTemplateCategoryId != null ? { templateCategoryId: quickTemplateCategoryId } : null,
+    [quickTemplateCategoryId],
+  );
 
   const exampleCompositionId = useMemo(() => {
     const fromAsset = imageOptions.selected?.CompositionID;
@@ -88,12 +97,14 @@ export function DashboardAssetPreviewPanel({
     status: savedSourceStatus,
     catalogError,
     previewBranding,
+    savedPreviewDraft,
     useBackground,
   } = useResolvedSavedRemotionPreviewSource({
     accountId,
     branding,
     previewImage: selectedItem?.image ?? null,
     templateCategoryCatalog,
+    draftOverride,
   });
 
   const usesImage = useBackground === "Image";
@@ -136,6 +147,8 @@ export function DashboardAssetPreviewPanel({
   );
 
   const shouldShowAssetPicker = showAssetPicker && isCricketSport(sport);
+  const selectedAssetLabel =
+    imageOptions.selected?.Name?.trim() || imageOptions.selected?.CompositionID?.trim() || null;
   const previewState =
     savedSourceStatus === "catalog-error"
       ? {
@@ -157,70 +170,85 @@ export function DashboardAssetPreviewPanel({
             ? { ...remotionAssetPreview, status: "loading" as const, data: null }
             : remotionAssetPreview;
 
+  const savedTemplateCategoryId = savedPreviewDraft?.templateCategoryId ?? null;
+  const hasUnsavedTemplatePreview =
+    quickTemplateCategoryId != null && quickTemplateCategoryId !== savedTemplateCategoryId;
+
   return (
-    <div className="flex min-w-0 flex-col px-6 py-6">
-      <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 space-y-1">
-          <TypographyH4 className="text-sm font-semibold">Asset preview</TypographyH4>
-          <TypographyMuted className="text-xs">
-            Live preview of your branded compositions.
-          </TypographyMuted>
-        </div>
-        <Play className="text-primary size-5 shrink-0" aria-hidden />
-      </div>
-
-      <div className="mt-6 flex flex-col">
-        <div className="w-full min-w-0 py-2">
-          <DashboardOverviewCarousel
-            remotionPreviewState={previewState}
-            displayMode="thumbnails"
-            brandingSettingsDebug={debugPlacement === "carousel" ? brandingSettingsDebug : null}
-            title={previewTitle}
-            compact={compactPreview}
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
-          {shouldShowAssetPicker ? (
-            <ImageOptionsAssetsPicker
-              accountId={accountId}
-              compact
-              inline
-              isSelect
-              hideSelectLabel
-              hideStatusSummary
-              organisationSport={sport}
-            />
-          ) : null}
-          <Button
-            variant="outline"
-            size="sm"
-            className="border-primary text-primary hover:bg-primary/10 hover:text-primary ml-auto"
-            asChild
-          >
-            <Link
-              href={accountScopedRoutes.templateBuilder(accountId)}
-              onClick={() =>
-                captureUserAction("dashboard_route_clicked", {
-                  destination: "template_builder",
-                  accountId,
-                })
-              }
-            >
-              Change template
-            </Link>
-          </Button>
-        </div>
-
-        {debugPlacement === "below" ? (
-          <div className="border-border bg-muted/35 mt-4 shrink-0 space-y-2 rounded-lg border p-3">
-            <p className="text-muted-foreground text-[0.65rem] font-semibold tracking-wide uppercase">
-              User settings (debug)
-            </p>
-            {brandingSettingsDebug}
+    <div className="bg-background min-w-0 overflow-hidden rounded-lg border">
+      <div className="border-border bg-muted/30 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b px-5 py-3">
+        <div className="min-w-0 space-y-0.5">
+          <div className="flex flex-wrap items-center gap-2">
+            {selectedAssetLabel ? (
+              <p className="truncate text-sm font-medium">{selectedAssetLabel}</p>
+            ) : (
+              <p className="text-sm font-medium">Branded compositions</p>
+            )}
+            {hasUnsavedTemplatePreview ? <DashboardUnsavedTemplatePreviewBadge /> : null}
           </div>
-        ) : null}
+          {shouldShowAssetPicker ? (
+            <TypographyMuted className="text-xs">
+              Choose an asset type to refresh the preview.
+            </TypographyMuted>
+          ) : (
+            <TypographyMuted className="text-xs">
+              Sample preview for your organisation.
+            </TypographyMuted>
+          )}
+        </div>
+        <DashboardCardOutlineCta
+          href={accountScopedRoutes.templateBuilder(accountId)}
+          onNavigate={() =>
+            captureUserAction("dashboard_route_clicked", {
+              destination: "template_builder",
+              accountId,
+            })
+          }
+        >
+          {DASHBOARD_CTA_LABELS.templateBuilder}
+        </DashboardCardOutlineCta>
       </div>
+
+      {shouldShowAssetPicker || templateCategoryCatalog.some((category) => !category.isPrivate) ? (
+        <div className="border-border border-b px-5 py-3">
+          <div className="flex flex-wrap items-end gap-3">
+            {shouldShowAssetPicker ? (
+              <ImageOptionsAssetsPicker
+                accountId={accountId}
+                compact
+                inline
+                isSelect
+                hideSelectLabel
+                hideStatusSummary
+                organisationSport={sport}
+                className="max-w-none min-w-[18rem] flex-1"
+              />
+            ) : null}
+            <DashboardQuickTemplatePicker
+              accountId={accountId}
+              categories={templateCategoryCatalog}
+              savedCategoryId={savedTemplateCategoryId}
+              value={quickTemplateCategoryId}
+              onChange={setQuickTemplateCategoryId}
+              disabled={savedSourceStatus !== "ready"}
+              inline
+            />
+          </div>
+        </div>
+      ) : null}
+
+      <div className="bg-muted/20 flex min-h-[min(56vh,460px)] items-center justify-center overflow-x-clip px-5 py-5">
+        <DashboardAssetPreviewHeroStage state={previewState} />
+      </div>
+
+      {debugPlacement === "below" || debugPlacement === "carousel" ? (
+        <div className="border-border bg-muted/35 shrink-0 space-y-2 border-t p-5">
+          <p className="text-muted-foreground text-[0.65rem] font-semibold tracking-wide uppercase">
+            User settings (debug)
+          </p>
+          {brandingSettingsDebug}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -41,7 +41,9 @@ var OneColumn = ({ Header }) => {
           },
           children: RouteToComposition(),
         }),
-        /* @__PURE__ */ jsx(ProgressTimer, { FRAMES: FPS_MAIN != null ? FPS_MAIN : 0 }),
+        /* @__PURE__ */ jsx(ProgressTimer, {
+          FRAMES: FPS_MAIN != null ? FPS_MAIN : 0,
+        }),
       ],
     }),
   });

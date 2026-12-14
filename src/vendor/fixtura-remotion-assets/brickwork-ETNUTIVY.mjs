@@ -431,7 +431,10 @@ var BrickworkOutro = ({ doesAccountHaveSponsors }) => {
   const sequences = groups.map((group) => ({
     content: /* @__PURE__ */ jsx2(AbsoluteFill, {
       className: "flex flex-col justify-center items-center",
-      children: /* @__PURE__ */ jsx2(SponsorGrid, { sponsors: group, LogoAnimations }),
+      children: /* @__PURE__ */ jsx2(SponsorGrid, {
+        sponsors: group,
+        LogoAnimations,
+      }),
     }),
     durationInFrames: GRID_SETTINGS.sequenceDurationInFrames,
   }));
