@@ -22,6 +22,7 @@ import {
 } from "@/lib/api/hooks/account/useAccountSettings";
 import { useTemplateCategoriesListForSelection } from "@/lib/api/hooks/account/useTemplateCategoriesListForSelection";
 
+import { DashboardActivityTable } from "./_components/dashboard-activity-table";
 import { DashboardAssetPreviewPanel } from "./_components/dashboard-asset-preview-panel";
 import { DashboardBillingRouteCard } from "./_components/dashboard-billing-route-card";
 import { DashboardBrandingRouteCard } from "./_components/dashboard-branding-route-card";
@@ -104,7 +105,12 @@ export function DashboardContent({ accountId }: { accountId: string }) {
               />
               <DashboardBrandingRouteCard accountId={accountId} logoUrl={model.logoUrl} />
             </DashboardCategorySection>
-            <DashboardVisionRouteCard accountId={accountId} />
+            <DashboardCategorySection
+              title="Coverage & activity"
+              description="Season coverage in Vision; daily render and download activity below."
+            >
+              <DashboardVisionRouteCard accountId={accountId} />
+            </DashboardCategorySection>
           </div>
           <div className="flex min-w-0 flex-col gap-6">
             <DashboardBillingRouteCard accountId={accountId} />
@@ -117,6 +123,11 @@ export function DashboardContent({ accountId }: { accountId: string }) {
             <DashboardSponsorsRouteCard accountId={accountId} />
           </div>
         </div>
+        <DashboardActivityTable
+          isPending={analytics.isPending}
+          series={model.series}
+          totalRenders={model.rollup?.totalRenders ?? 0}
+        />
       </div>
     </div>
   );
