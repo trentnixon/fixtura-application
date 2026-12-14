@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import { buildPageMetadata } from "@/lib/metadata/buildMetadata";
 
+import { DashboardLoadingSkeleton } from "./_components/dashboard-loading-skeleton";
 import { DashboardContent } from "./dashboard-content";
 
 export const metadata = buildPageMetadata({
@@ -17,13 +18,7 @@ export default async function DashboardPage({
   const { accountId } = await params;
 
   return (
-    <Suspense
-      fallback={
-        <p className="text-muted-foreground px-4 py-6 text-sm sm:px-6 lg:px-8">
-          Loading dashboard…
-        </p>
-      }
-    >
+    <Suspense fallback={<DashboardLoadingSkeleton />}>
       <DashboardContent accountId={accountId} />
     </Suspense>
   );

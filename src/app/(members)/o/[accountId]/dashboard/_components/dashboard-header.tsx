@@ -13,7 +13,7 @@ const LOGO_SIZE_PX = 96;
 /** Matches kitchen-sink `page.header.brand.leading`: mark left, title stack, status badges right. */
 type DashboardHeaderProps = {
   accountId: string;
-  model: Pick<DashboardViewModel, "organisationName" | "logoUrl" | "analytics" | "settings">;
+  model: Pick<DashboardViewModel, "organisationName" | "logoUrl" | "analytics" | "settings" | "sport">;
 };
 
 export function DashboardHeader({ accountId, model }: DashboardHeaderProps) {
@@ -26,10 +26,12 @@ export function DashboardHeader({ accountId, model }: DashboardHeaderProps) {
         ? model.analytics.meta.staleness
         : null;
 
+  const headerMeta = [model.sport, freshness].filter((part): part is string => Boolean(part));
+
   return (
-    <header className="border-border border-b pb-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-        <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
+    <header className="border-border border-b pb-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           {model.logoUrl ? (
             <Link
               href={brandLogoHref}
@@ -54,16 +56,18 @@ export function DashboardHeader({ accountId, model }: DashboardHeaderProps) {
               <span className="text-[11px] font-medium tracking-wide">Add logo</span>
             </Link>
           )}
-          <div className="min-w-0 space-y-2">
+          <div className="min-w-0 space-y-0.5">
             <TypographyPageTitle className="text-3xl font-bold tracking-tight sm:text-4xl">
               {model.organisationName}
             </TypographyPageTitle>
-            {freshness ? (
-              <TypographyMuted className="text-xs leading-5">{freshness}</TypographyMuted>
+            {headerMeta.length > 0 ? (
+              <TypographyMuted className="text-sm leading-tight">
+                {headerMeta.join(" · ")}
+              </TypographyMuted>
             ) : null}
           </div>
         </div>
-        <DashboardAccountStatusStrip accountId={accountId} model={model} className="sm:pt-1" />
+        <DashboardAccountStatusStrip accountId={accountId} model={model} className="sm:shrink-0" />
       </div>
     </header>
   );

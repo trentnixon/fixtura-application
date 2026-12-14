@@ -27,6 +27,7 @@ import { DashboardBillingRouteCard } from "./_components/dashboard-billing-route
 import { DashboardBrandingRouteCard } from "./_components/dashboard-branding-route-card";
 import { DashboardHeader } from "./_components/dashboard-header";
 import { DashboardKpiStrip } from "./_components/dashboard-kpi-strip";
+import { DashboardLoadingSkeleton } from "./_components/dashboard-loading-skeleton";
 import { DashboardSponsorsRouteCard } from "./_components/dashboard-sponsors-route-card";
 import { DashboardVisionRouteCard } from "./_components/dashboard-vision-route-card";
 import { buildDashboardViewModel } from "./dashboard-view-model";
@@ -77,6 +78,10 @@ export function DashboardContent({ accountId }: { accountId: string }) {
     viewedRef.current = true;
     captureUserAction("dashboard_viewed", { accountId });
   }, [accountId, me.isPending, me.isSuccess, settings.isPending, settings.isSuccess]);
+
+  if (me.isPending || settings.isPending) {
+    return <DashboardLoadingSkeleton />;
+  }
 
   return (
     <div className="grid gap-12">
