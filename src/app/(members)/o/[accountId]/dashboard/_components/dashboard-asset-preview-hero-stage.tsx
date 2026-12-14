@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { TypographyMuted } from "@/components/typography";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import { RemotionThumbnailStill } from "@/features/remotion-asset-preview";
 import {
@@ -170,24 +171,29 @@ function ReadyHeroStage({
 
         {showFilmstrip ? (
           <div className="flex w-full min-w-0 justify-center lg:w-auto lg:shrink-0">
-            <div
+            <ScrollArea
+              orientation="both"
+              aria-label="Preview frames"
+              verticalScrollBarClassName="hidden lg:flex"
+              horizontalScrollBarClassName="lg:hidden"
+              viewportClassName="max-lg:snap-x max-lg:snap-proximity [&>div]:!block"
               className={cn(
                 "max-w-full min-w-0",
-                "max-lg:-mx-5 max-lg:w-full max-lg:px-5",
-                "lg:w-[5.5rem]",
+                "max-lg:-mx-5 max-lg:w-full max-lg:px-5 max-lg:pb-1",
+                "lg:h-[min(52vh,420px)] lg:w-[5.5rem] lg:pr-1",
               )}
             >
               <div
                 className={cn(
-                  "flex snap-x snap-proximity [scrollbar-width:thin] justify-center gap-2.5 p-1",
-                  "max-lg:overflow-x-auto",
-                  "lg:max-h-[min(52vh,420px)] lg:snap-none lg:flex-col lg:justify-start lg:overflow-x-hidden lg:overflow-y-auto",
+                  "flex justify-center gap-2.5 p-1",
+                  "max-lg:w-max max-lg:flex-row",
+                  "lg:w-full lg:flex-col lg:justify-start",
                 )}
                 style={{ scrollPaddingInline: "0.25rem" }}
               >
                 {filmstripItems}
               </div>
-            </div>
+            </ScrollArea>
           </div>
         ) : null}
       </div>
